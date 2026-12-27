@@ -69,6 +69,8 @@ Un router puede dar una dirección nueva a la impresora después de reiniciarse,
 ! En un PC con procesador ARM, como muchos Copilot+ PC, el instalador del fabricante puede fallar. Usa **Agregar dispositivo**.
 ? La impresora nueva imprime una página de prueba.
 
+~ printers-settings.png | Página Impresoras y escáneres de Configuración de Windows 11 (captura en inglés, con el botón Agregar dispositivo)
+
 == Si sigue sin conexión
 Conecta la impresora de red por USB, aunque sea para una página. Si imprime, la impresora funciona y el fallo está en la Wi-Fi: repite la configuración de red desde la propia impresora. Si tampoco imprime por USB en otro ordenador, contacta con el fabricante.
 
@@ -141,6 +143,8 @@ sfc /scannow
 4. Reinicia el PC y vuelve a intentar la actualización.
 ? SFC termina diciendo que no encontró infracciones de integridad, o que encontró archivos dañados y los reparó. Si dice que no pudo reparar algunos, reinicia y ejecuta los dos comandos una vez más.
 
+~ windows-update-history.png | Página Windows Update de Configuración (captura en inglés, con el enlace Historial de actualizaciones)
+
 == Si la actualización sigue fallando
 Busca en la web de Microsoft el código de error que apuntaste junto con el número de la actualización, que empieza por KB. Si solo falla una, descárgala del Catálogo de Microsoft Update e instálala a mano. Si fallan todas, haz una copia de tus archivos antes de intentar una instalación de reparación.
 
@@ -193,6 +197,8 @@ Windows necesita espacio libre para sus archivos temporales. Un disco casi lleno
 2. Selecciona **Protección contra virus y amenazas** y luego **Opciones de examen**.
 3. Elige **Examen completo** y pulsa **Examinar ahora**. Puedes seguir usando el PC, aunque irá más lento.
 ? El examen termina sin amenazas actuales.
+
+~ startup-apps.png | Lista de aplicaciones de inicio en Configuración de Windows 11 (captura en inglés)
 
 == Si sigue lento
 Abre el Administrador de tareas, selecciona **Rendimiento** y luego tu disco. Si pone **HDD**, es un disco mecánico. Cambiarlo por un SSD suele notarse más que cualquier ajuste. Si ya es un SSD, apunta qué proceso sigue ocupado y busca ese nombre.
@@ -256,6 +262,8 @@ Si usas OneDrive, puedes seguir viendo los archivos en el PC sin que ocupen espa
 3. Ponlo para que se ejecute cada mes, y pon **Descargas** en **Nunca** si guardas cosas ahí.
 ? El Sensor de almacenamiento aparece como **Activado**.
 
+~ storage-cleanup.png | Página Almacenamiento de Configuración de Windows 11 (captura en inglés)
+
 == Si el disco se vuelve a llenar
 Mira la página Almacenamiento una semana después y compara las categorías. La que haya crecido te dice dónde buscar. Si tu PC tiene un disco de 128 GB o menos, la solución duradera es un SSD más grande o un disco externo para fotos y vídeos.
 
@@ -315,6 +323,8 @@ Los efectos añadidos por el controlador pueden bloquear el sonido.
 6. Si sigue sin sonar, descarga el controlador de audio de tu modelo exacto desde la web del fabricante.
 ? El dispositivo aparece en la lista sin un triángulo amarillo.
 
+~ sound-settings.png | Página Sonido de Configuración de Windows 11 (captura en inglés, con la lista de dispositivos de salida)
+
 == Si sigue sin sonido
 Conecta unos auriculares USB o Bluetooth, que no usan el chip de sonido del PC. Si suenan, lo más probable es que esté dañado el sonido integrado o su conector. Unos auriculares USB o un pequeño adaptador lo resuelven por poco dinero.
 
@@ -372,6 +382,8 @@ Si el dispositivo conecta, pero se corta:
 2. Desconecta los discos y concentradores USB 3.0 que estén cerca del dispositivo o del adaptador. Los mal apantallados pueden interferir.
 3. Si usas un adaptador Bluetooth USB pequeño, pásalo a un puerto delantero o a un cable alargador corto.
 ? La conexión se mantiene estable varios minutos.
+
+~ bluetooth-devices.png | Página Bluetooth y dispositivos de Configuración de Windows 11 (captura en inglés)
 
 == Si el Bluetooth sigue sin funcionar
 Empareja el dispositivo con un móvil. Si allí también falla, el averiado es el dispositivo. Si funciona, lo más probable es que falle el Bluetooth del PC. Un adaptador USB cuesta poco y evita una reparación. Antes de usarlo, deshabilita el integrado en el Administrador de dispositivos.

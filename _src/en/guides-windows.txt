@@ -69,6 +69,8 @@ Routers can give a printer a new address after a restart. Windows keeps sending 
 ! On a PC with an ARM processor, such as many Copilot+ PCs, the manufacturer's installer may fail. Use **Add device** instead.
 ? The new entry prints a test page.
 
+~ printers-settings.png | Printers and scanners page in Windows 11 Settings, with Add device button
+
 == If it is still offline
 Connect a network printer by USB, even for one page. If it prints, the printer works and the fault is in the Wi-Fi connection: run the printer's own network setup again. If it also fails by USB on a second computer, contact the manufacturer.
 
@@ -141,6 +143,8 @@ sfc /scannow
 4. Restart the PC and try the update again.
 ? SFC ends with "did not find any integrity violations" or "found corrupt files and successfully repaired them". If it says it could not fix some files, restart and run both commands once more.
 
+~ windows-update-history.png | Windows Update page in Windows 11 Settings, with the Update history link
+
 == If the update still fails
 Search Microsoft's website for the error code you wrote down, together with the update number that starts with KB. If only one update fails, download that KB from the Microsoft Update Catalog and install it by hand. If every update fails, back up your files before you try a Windows repair installation.
 
@@ -193,6 +197,8 @@ Windows needs free space for temporary files. A nearly full drive slows everythi
 2. Select **Virus & threat protection**, then **Scan options**.
 3. Choose **Full scan** and select **Scan now**. You can keep using the PC, but it will be slower during the scan.
 ? The scan finishes with no current threats.
+
+~ startup-apps.png | Startup apps list in Windows 11 Settings, with toggles for each app
 
 == If it is still slow
 Open Task Manager, select **Performance** and then your disk. If it says **HDD**, the PC has a mechanical drive. Replacing it with an SSD usually makes a bigger difference than any setting. If it already has an SSD, note which process stays busy and search for that name.
@@ -256,6 +262,8 @@ If you use OneDrive, files can stay visible on the PC without taking space.
 3. Set it to run every month, and set **Downloads** to **Never** if you keep things there.
 ? Storage Sense shows **On**.
 
+~ storage-cleanup.png | Storage page in Windows 11 Settings, showing space used by each category
+
 == If the drive fills up again
 Check the Storage page a week later and compare the categories. The one that grew tells you where to look. If your PC has a 128 GB drive or smaller, a larger SSD or an external drive for photos and videos is the lasting solution.
 
@@ -315,6 +323,8 @@ Extra effects from the sound driver can block sound.
 6. If it is still silent, download the audio driver for your exact model from the PC maker's website.
 ? The device appears in the list without a yellow triangle.
 
+~ sound-settings.png | Sound page in Windows 11 Settings, with output device list
+
 == If there is still no sound
 Connect USB or Bluetooth headphones. They do not use the PC's built-in sound chip. If they work, the built-in sound hardware or its socket is probably damaged, and USB headphones or a small USB sound adapter solve it cheaply.
 
@@ -372,6 +382,8 @@ If the device connects but stutters or drops:
 2. Unplug USB 3.0 drives and hubs near the device or a Bluetooth adapter. Poorly shielded ones can disturb Bluetooth.
 3. If you use a small USB Bluetooth adapter, move it to a front port or a short extension cable.
 ? The connection stays stable for several minutes.
+
+~ bluetooth-devices.png | Bluetooth and devices page in Windows 11 Settings, with the Add device button
 
 == If Bluetooth still does not work
 Pair the device with a phone. If it fails there too, the device is faulty. If it works, the PC's Bluetooth hardware is the likely cause. A USB Bluetooth adapter is inexpensive and avoids a repair. Disable the built-in adapter in Device Manager before you use one.
