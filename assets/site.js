@@ -76,7 +76,7 @@
       .fromTo('.line .run', { '--draw': 0 }, { '--draw': 1, duration: .8, stagger: .08 }, '-=.4');
   }
 
-  // Hero background: a slow mesh gradient in the site's own colours (Paper Shaders, MIT).
+  // Hero background: a slow mesh gradient in the site's own colours (Paper Shaders, Apache 2.0).
   // Colours follow the theme. If WebGL fails, the hero keeps its plain background.
   const bg = document.querySelector('.hero-bg');
   if (bg && !still) {
