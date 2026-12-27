@@ -1,4 +1,4 @@
 ﻿User-agent: *
 Allow: /
 
-Sitemap: https://gohanaguas25.github.io/sitemap.xml
+Sitemap: https://techfixdesk.github.io/sitemap.xml
