@@ -59,7 +59,7 @@ a:hover { color: var(--cable); }
 .run a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .run span { display: block; color: var(--soft); font-weight: 400; margin-top: .2rem; max-width: 44rem; }
 .line .run { padding-top: 1.25rem; }
-.line .run::before { content: ""; position: absolute; left: 1.1875rem; top: -1.7rem; height: 3rem; width: .375rem; background: var(--cable); }
+.line .run::before { content: ""; position: absolute; left: 1.1875rem; top: -1.7rem; height: 3rem; width: .375rem; background: var(--cable); transform: scaleY(var(--draw, 1)); transform-origin: top; }
 .empty { opacity: .35; } .empty .run::before { display: none; }
 
 /* Guide */

@@ -60,4 +60,19 @@
     });
     filter();
   }
+
+  // Motion (Lenis + GSAP, loaded before this file). Skipped for visitors who ask for reduced motion.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && window.Lenis) {
+    const lenis = new Lenis({ duration: 1.05 });
+    const frame = t => { lenis.raf(t); requestAnimationFrame(frame); };
+    requestAnimationFrame(frame);
+  }
+  if (!still && window.gsap && document.querySelector('.lines')) {
+    // One load sequence: the headline rises, then each topic's cable runs down.
+    gsap.timeline({ defaults: { ease: 'power2.out' } })
+      .from('.hero h1, .hero p', { y: 18, opacity: 0, duration: .7, stagger: .08 })
+      .from('.line h2', { y: 12, opacity: 0, duration: .5, stagger: .08 }, '-=.3')
+      .fromTo('.line .run', { '--draw': 0 }, { '--draw': 1, duration: .8, stagger: .08 }, '-=.4');
+  }
 })();

@@ -14,7 +14,7 @@ BASE = "https://techfixdesk.github.io"
 NAME = "Tech Fix Desk"
 UPDATED = "2026-12-27"
 ISSUES = "https://github.com/TechFixDesk/techfixdesk.github.io/issues"
-ASSET_V = "5"
+ASSET_V = "6"
 LANGS = ("en", "es")
 
 T = {
@@ -221,6 +221,8 @@ def shell(lang, title, desc, path, content, cat="", extra="", index=True, site_n
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/style.css?v={ASSET_V}">
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/lenis.min.js" defer></script>
 <script src="/assets/site.js?v={ASSET_V}" defer></script>{extra}
 </head>
 <body{body_cls}>
