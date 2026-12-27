@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Wi-Fi se desconecta sola en Windows 11 | Tech Fix Desk</title>
+<meta name="description" content="Evita los cortes de Wi-Fi en Windows 11: averigua si falla el PC o el router, desactiva el ahorro de energía, cambia de banda y repara el controlador.">
+<link rel="canonical" href="https://techfixdesk.github.io/es/wifi/wifi-keeps-disconnecting-windows-11.html">
+<link rel="alternate" hreflang="en" href="https://techfixdesk.github.io/wifi/wifi-keeps-disconnecting-windows-11.html"><link rel="alternate" hreflang="es" href="https://techfixdesk.github.io/es/wifi/wifi-keeps-disconnecting-windows-11.html"><link rel="alternate" hreflang="x-default" href="https://techfixdesk.github.io/wifi/wifi-keeps-disconnecting-windows-11.html">
+<meta property="og:title" content="La Wi-Fi se desconecta sola en Windows 11">
+<meta property="og:description" content="Evita los cortes de Wi-Fi en Windows 11: averigua si falla el PC o el router, desactiva el ahorro de energía, cambia de banda y repara el controlador.">
+<meta property="og:url" content="https://techfixdesk.github.io/es/wifi/wifi-keeps-disconnecting-windows-11.html">
+<meta property="og:site_name" content="Tech Fix Desk">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=5">
+<script src="/assets/site.js?v=5" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "La Wi-Fi se desconecta sola en Windows 11", "description": "Evita los cortes de Wi-Fi en Windows 11: averigua si falla el PC o el router, desactiva el ahorro de energía, cambia de banda y repara el controlador.", "inLanguage": "es", "dateModified": "2026-12-27", "mainEntityOfPage": "https://techfixdesk.github.io/es/wifi/wifi-keeps-disconnecting-windows-11.html", "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
+</head>
+<body class="c-wifi">
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/es/">Tech Fix Desk</a>
+<nav aria-label="Temas"><a class="c-windows" href="/es/windows/">Windows</a><a class="c-wifi" href="/es/wifi/" aria-current=page>Wi-Fi</a><a class="c-microsoft-365" href="/es/microsoft-365/">Microsoft 365</a><a class="c-security" href="/es/security/">Seguridad</a></nav>
+<div class="tools">
+<button type="button" class="theme" id="theme" aria-label="Theme">Auto</button>
+<a class="lang" href="/wifi/wifi-keeps-disconnecting-windows-11.html" hreflang="en" lang="en">English</a>
+</div>
+</div></header>
+<main id="main">
+<div class="wrap guide">
+<article>
+<header><p class="crumb"><a href="/es/">Todos los problemas</a> / <a href="/es/wifi/">Wi-Fi</a></p>
+<h1>La Wi-Fi se desconecta sola en Windows 11</h1>
+<dl class="facts"><div><dt>Tiempo</dt><dd>De 10 a 40 minutos</dd></div><div><dt>Requiere administrador</dt><dd>Para los arreglos 3 a 5</dd></div><div><dt>Actualizado</dt><dd><time datetime="2026-12-27">27 de diciembre de 2026</time></dd></div></dl></header>
+<div class="prose"><p>Cuando la Wi-Fi se corta y vuelve, o el router ha perdido al PC, o el PC ha apagado su propia Wi-Fi para ahorrar energía. El primer paso te dice cuál de los dos, para que no pierdas tiempo con el equivocado.</p>
+<h2>Antes de empezar</h2>
+<ul>
+<li>Cuando se corte en el PC, mira un móvil conectado a la misma Wi-Fi. Si también se queda sin internet, ve directo al arreglo 2: el problema es el router.</li>
+<li>Si usas una VPN, desconéctala y prueba sin ella.</li>
+<li>Ten a mano la contraseña de la Wi-Fi.</li>
+</ul></div>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">Arreglos, en orden</h2><ol><li><a href="#fix-1">Mide los cortes</a> <span>15 min</span></li><li><a href="#fix-2">Reinicia el módem y el router</a> <span>5 min</span></li><li><a href="#fix-3">Impide que Windows apague el adaptador</a> <span>3 min</span></li><li><a href="#fix-4">Olvida la red y restablece sus ajustes</a> <span>10 min</span></li><li><a href="#fix-5">Repara el controlador de Wi-Fi</a> <span>10 min</span></li></ol><p>Para en cuanto uno funcione.</p></nav>
+<div class="fixes"><section class="fix" id="fix-1"><h2><span class="plug" aria-hidden="true">1</span><span class="sr">Arreglo 1: </span>Mide los cortes</h2><p class="time">Tiempo: 15 min</p><ol>
+<li>Busca la dirección de tu router. Abre el Símbolo del sistema desde Inicio y ejecuta:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>ipconfig | findstr /i &quot;puerta&quot;</code></pre><button type="button">Copiar</button></div>
+<ol start="2">
+<li>Envía mensajes continuos a esa dirección. Cambia el número por el tuyo:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>ping -t 192.168.1.1</code></pre><button type="button">Copiar</button></div>
+<ol start="3">
+<li>Abre otro Símbolo del sistema y haz lo mismo con una dirección de internet:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>ping -t 8.8.8.8</code></pre><button type="button">Copiar</button></div>
+<ol start="4">
+<li>Espera a que haya un corte y mira las dos ventanas. Pulsa <kbd>Ctrl</kbd> + <kbd>C</kbd> para parar.</li>
+</ol>
+<div class="result"><strong>Deberías ver</strong><p>Si las dos muestran «Tiempo de espera agotado», el PC perdió el router: sigue con el arreglo 3. Si solo lo hace la segunda, la Wi-Fi está bien y se cortó internet: usa el arreglo 2.</p></div></section><section class="fix" id="fix-2"><h2><span class="plug" aria-hidden="true">2</span><span class="sr">Arreglo 2: </span>Reinicia el módem y el router</h2><p class="time">Tiempo: 5 min</p><ol>
+<li>Desenchufa el router, y también el módem si es otro aparato.</li>
+<li>Espera al menos 30 segundos.</li>
+<li>Enchufa primero el módem y espera a que sus luces dejen de parpadear. Después enchufa el router.</li>
+<li>Espera unos minutos y conéctate otra vez.</li>
+<li>Si el PC ve dos redes del mismo router, una de 2,4 GHz y otra de 5 GHz, prueba la otra. La de 5 GHz es más rápida y está menos saturada. La de 2,4 GHz llega más lejos.</li>
+</ol>
+<div class="result"><strong>Deberías ver</strong><p>La conexión aguanta más tiempo que antes.</p></div></section><section class="fix" id="fix-3"><h2><span class="plug" aria-hidden="true">3</span><span class="sr">Arreglo 3: </span>Impide que Windows apague el adaptador</h2><p class="time">Tiempo: 3 min</p><ol>
+<li>Haz clic derecho en <strong>Inicio</strong> y elige <strong>Administrador de dispositivos</strong>.</li>
+<li>Despliega <strong>Adaptadores de red</strong> y haz doble clic en el que lleve Wi-Fi, Wireless o 802.11 en el nombre.</li>
+<li>Abre la pestaña <strong>Administración de energía</strong>.</li>
+<li>Quita la marca de <strong>Permitir que el equipo apague este dispositivo para ahorrar energía</strong> y pulsa <strong>Aceptar</strong>.</li>
+</ol>
+<div class="warn"><strong>Cuidado</strong><p>Muchos portátiles recientes no tienen esta pestaña. Es normal: pasa al siguiente arreglo.</p></div>
+<div class="result"><strong>Deberías ver</strong><p>La Wi-Fi sigue activa cuando no tocas el PC y también después de suspenderlo.</p></div></section><section class="fix" id="fix-4"><h2><span class="plug" aria-hidden="true">4</span><span class="sr">Arreglo 4: </span>Olvida la red y restablece sus ajustes</h2><p class="time">Tiempo: 10 min</p><div class="warn"><strong>Cuidado</strong><p><code>ipconfig /release</code> te desconecta hasta que termine <code>/renew</code>. No lo uses en un ordenador que controles a distancia. Si pusiste una dirección IP fija a mano, apúntala antes: el restablecimiento la borra.</p></div>
+<ol>
+<li>Abre <strong>Configuración &gt; Red e Internet &gt; Wi-Fi &gt; Administrar redes conocidas</strong>.</li>
+<li>Selecciona tu red y elige <strong>Olvidar</strong>. Conéctate de nuevo con la contraseña.</li>
+<li>Si se sigue cortando, abre el Símbolo del sistema como administrador y ejecuta estos comandos en orden:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>netsh winsock reset
+netsh int ip reset
+ipconfig /release
+ipconfig /renew
+ipconfig /flushdns</code></pre><button type="button">Copiar</button></div>
+<ol start="4">
+<li>Reinicia el PC.</li>
+</ol>
+<div class="result"><strong>Deberías ver</strong><p>Te conectas después de reiniciar y ya no hay cortes.</p></div></section><section class="fix" id="fix-5"><h2><span class="plug" aria-hidden="true">5</span><span class="sr">Arreglo 5: </span>Repara el controlador de Wi-Fi</h2><p class="time">Tiempo: 10 min</p><ol>
+<li>En <strong>Administrador de dispositivos &gt; Adaptadores de red</strong>, haz clic derecho en el adaptador Wi-Fi y elige <strong>Propiedades &gt; Controlador</strong>.</li>
+<li>Si los cortes empezaron tras una actualización, elige <strong>Revertir al controlador anterior</strong>.</li>
+<li>Si está gris, descarga el controlador Wi-Fi de tu modelo desde la web del fabricante del PC. Hazlo antes del paso 4, mientras tengas internet.</li>
+<li>Haz clic derecho en el adaptador, elige <strong>Desinstalar dispositivo</strong> y reinicia. Windows lo instala otra vez.</li>
+<li>Instala el controlador que descargaste.</li>
+</ol>
+<div class="result"><strong>Deberías ver</strong><p>El adaptador no muestra avisos y la conexión es estable.</p></div></section></div>
+<div class="prose end"><h2>Si se sigue cortando</h2>
+<p>Lleva el PC junto al router. Si ahí es estable, la señal es débil donde sueles usarlo: pon el router en un lugar despejado o añade un punto de red mallada. Si se corta incluso al lado del router y los demás aparatos van bien, un adaptador Wi-Fi USB es una forma barata de confirmar que falla el integrado.</p></div>
+<aside class="proof"><h2>Cómo se ha comprobado esta guía</h2><p>Los pasos vienen de las instrucciones publicadas por Microsoft y de la práctica habitual de soporte. Aún no se han ejecutado de principio a fin en un PC de prueba.</p><ul><li><a href="https://support.microsoft.com/es-es/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows">Solucionar problemas de conexión Wi-Fi en Windows</a></li></ul>
+<p>¿Un paso no coincide con tu pantalla? <a href="https://github.com/TechFixDesk/techfixdesk.github.io/issues">Avísanos</a>.</p></aside>
+<section class="related"><h2>Más problemas de Wi-Fi</h2><ul class="run"><li data-words="Conectado, pero sin internet La Wi-Fi dice que está conectada, pero no hay internet sin internet protegida globo dns limitado hotel proxy vpn 169.254 wifi"><a href="/es/wifi/connected-no-internet.html">Conectado, pero sin internet</a></li><li data-words="La Wi-Fi va lenta Wi-Fi lenta: encuentra el cuello de botella velocidad internet lento 5ghz 2.4ghz canal buffering router mesh repetidor wifi"><a href="/es/wifi/slow-wifi.html">La Wi-Fi va lenta</a></li></ul></section>
+</article></div>
+</main>
+<footer><div class="wrap">
+<p>Tech Fix Desk es un sitio independiente. No tiene relación con Microsoft.</p>
+<nav aria-label="Acerca de"><a href="/es/about.html">Acerca de</a><a href="/es/contact.html">Contacto</a><a href="/es/privacy.html">Privacidad y cookies</a><a href="/es/terms.html">Condiciones</a></nav>
+</div></footer>
+<script id="i18n" type="application/json">{"copy": "Copiar", "copied": "Copiado", "ctrl": "Pulsa Ctrl+C", "n": "{n} guías coinciden", "one": "1 guía coincide", "none": "Ninguna guía coincide. Prueba con una palabra, como «impresora» o «sonido».", "theme_auto": "Tema: automático", "theme_light": "Tema: claro", "theme_dark": "Tema: oscuro", "stop": ["el", "la", "los", "las", "de", "del", "un", "una", "mi", "mis", "pc", "no", "con", "que", "se", "es", "en", "y", "a", "va", "me", "problema"]}</script>
+</body>
+</html>

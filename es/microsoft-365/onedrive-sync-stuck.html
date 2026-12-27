@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneDrive se queda sincronizando | Tech Fix Desk</title>
+<meta name="description" content="Haz que OneDrive vuelva a sincronizar: encuentra el archivo que lo bloquea, corrige nombres y rutas largas, revisa el espacio y restablécelo sin perder archivos.">
+<link rel="canonical" href="https://techfixdesk.github.io/es/microsoft-365/onedrive-sync-stuck.html">
+<link rel="alternate" hreflang="en" href="https://techfixdesk.github.io/microsoft-365/onedrive-sync-stuck.html"><link rel="alternate" hreflang="es" href="https://techfixdesk.github.io/es/microsoft-365/onedrive-sync-stuck.html"><link rel="alternate" hreflang="x-default" href="https://techfixdesk.github.io/microsoft-365/onedrive-sync-stuck.html">
+<meta property="og:title" content="OneDrive se queda sincronizando">
+<meta property="og:description" content="Haz que OneDrive vuelva a sincronizar: encuentra el archivo que lo bloquea, corrige nombres y rutas largas, revisa el espacio y restablécelo sin perder archivos.">
+<meta property="og:url" content="https://techfixdesk.github.io/es/microsoft-365/onedrive-sync-stuck.html">
+<meta property="og:site_name" content="Tech Fix Desk">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=5">
+<script src="/assets/site.js?v=5" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "OneDrive se queda sincronizando", "description": "Haz que OneDrive vuelva a sincronizar: encuentra el archivo que lo bloquea, corrige nombres y rutas largas, revisa el espacio y restablécelo sin perder archivos.", "inLanguage": "es", "dateModified": "2026-12-27", "mainEntityOfPage": "https://techfixdesk.github.io/es/microsoft-365/onedrive-sync-stuck.html", "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
+</head>
+<body class="c-microsoft-365">
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/es/">Tech Fix Desk</a>
+<nav aria-label="Temas"><a class="c-windows" href="/es/windows/">Windows</a><a class="c-wifi" href="/es/wifi/">Wi-Fi</a><a class="c-microsoft-365" href="/es/microsoft-365/" aria-current=page>Microsoft 365</a><a class="c-security" href="/es/security/">Seguridad</a></nav>
+<div class="tools">
+<button type="button" class="theme" id="theme" aria-label="Theme">Auto</button>
+<a class="lang" href="/microsoft-365/onedrive-sync-stuck.html" hreflang="en" lang="en">English</a>
+</div>
+</div></header>
+<main id="main">
+<div class="wrap guide">
+<article>
+<header><p class="crumb"><a href="/es/">Todos los problemas</a> / <a href="/es/microsoft-365/">Microsoft 365</a></p>
+<h1>OneDrive se queda sincronizando</h1>
+<dl class="facts"><div><dt>Tiempo</dt><dd>De 10 a 30 minutos</dd></div><div><dt>Requiere administrador</dt><dd>No</dd></div><div><dt>Actualizado</dt><dd><time datetime="2026-12-27">27 de diciembre de 2026</time></dd></div></dl></header>
+<div class="prose"><p>OneDrive va procesando tus archivos uno tras otro. Un nombre que no acepta, un archivo abierto en otro programa o una cuenta llena pueden parar toda la fila. Busca lo que la bloquea antes de restablecer nada.</p>
+<h2>Antes de empezar</h2>
+<ul>
+<li>Abre <code>onedrive.com</code> en el navegador y comprueba si están tus archivos más recientes.</li>
+<li>Copia a una carpeta fuera de OneDrive cualquier archivo importante que no se haya sincronizado.</li>
+<li>Si has añadido miles de archivos, puede tardar horas. Mira si baja el número de los que faltan.</li>
+</ul></div>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">Arreglos, en orden</h2><ol><li><a href="#fix-1">Lee lo que te dice OneDrive</a> <span>3 min</span></li><li><a href="#fix-2">Corrige los nombres que no acepta</a> <span>5 min</span></li><li><a href="#fix-3">Cierra los archivos abiertos y haz una pausa</a> <span>5 min</span></li><li><a href="#fix-4">Restablece OneDrive</a> <span>10 min</span></li><li><a href="#fix-5">Desvincula el PC y vuelve a vincularlo</a> <span>10 min</span></li></ol><p>Para en cuanto uno funcione.</p></nav>
+<div class="fixes"><section class="fix" id="fix-1"><h2><span class="plug" aria-hidden="true">1</span><span class="sr">Arreglo 1: </span>Lee lo que te dice OneDrive</h2><p class="time">Tiempo: 3 min</p><ol>
+<li>Pulsa la nube de OneDrive junto al reloj. Si no la ves, pulsa antes la flecha pequeña.</li>
+<li>Lee el mensaje de arriba. Una cruz roja o un triángulo indican qué archivo tiene el problema.</li>
+<li>Si el icono muestra una pausa, púlsalo y elige <strong>Reanudar la sincronización</strong>.</li>
+<li>Pulsa el engranaje, luego <strong>Configuración &gt; Cuenta</strong>, y mira el espacio usado. Con la cuenta llena no se sube nada.</li>
+</ol>
+<div class="result"><strong>Deberías ver</strong><p>Ya sabes en qué caso estás: en pausa, sin espacio, un archivo concreto o ningún aviso.</p></div></section><section class="fix" id="fix-2"><h2><span class="plug" aria-hidden="true">2</span><span class="sr">Arreglo 2: </span>Corrige los nombres que no acepta</h2><p class="time">Tiempo: 5 min</p><ol>
+<li>Busca estos caracteres en el nombre del archivo y de sus carpetas, y cámbialos:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>&quot; * : &lt; &gt; ? / \ |</code></pre><button type="button">Copiar</button></div>
+<ol start="2">
+<li>Quita los espacios al principio o al final del nombre.</li>
+<li>Acorta las rutas largas. La ruta completa en OneDrive puede tener hasta 400 caracteres, y muchas carpetas anidadas con nombres largos llegan al límite.</li>
+<li>Los archivos <code>.tmp</code> y los que empiezan por <code>~$</code> no se sincronizan. Son temporales, así que no te preocupes por ellos.</li>
+</ol>
+<div class="result"><strong>Deberías ver</strong><p>El aviso desaparece después de cambiar el nombre.</p></div></section><section class="fix" id="fix-3"><h2><span class="plug" aria-hidden="true">3</span><span class="sr">Arreglo 3: </span>Cierra los archivos abiertos y haz una pausa</h2><p class="time">Tiempo: 5 min</p><ol>
+<li>Cierra Word, Excel, Outlook y cualquier programa que tenga abiertos archivos de OneDrive.</li>
+<li>Pulsa el icono de OneDrive, el engranaje, y luego <strong>Pausar sincronización &gt; 2 horas</strong>.</li>
+<li>Espera medio minuto, ábrelo otra vez y elige <strong>Reanudar la sincronización</strong>.</li>
+</ol>
+<div class="result"><strong>Deberías ver</strong><p>La lista de archivos empieza a avanzar.</p></div></section><section class="fix" id="fix-4"><h2><span class="plug" aria-hidden="true">4</span><span class="sr">Arreglo 4: </span>Restablece OneDrive</h2><p class="time">Tiempo: 10 min</p><p>El restablecimiento rehace la lista de archivos de la aplicación. Microsoft indica que no se pierden archivos ni datos.</p>
+<div class="warn"><strong>Cuidado</strong><p>Si habías elegido sincronizar solo algunas carpetas, tendrás que elegirlas de nuevo.</p></div>
+<ol>
+<li>Pulsa <kbd>Win</kbd> + <kbd>R</kbd>, pega esto y pulsa Entrar:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>%localappdata%\Microsoft\OneDrive\onedrive.exe /reset</code></pre><button type="button">Copiar</button></div>
+<ol start="2">
+<li>Si Windows no lo encuentra, usa esto otro:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>C:\Program Files\Microsoft OneDrive\onedrive.exe /reset</code></pre><button type="button">Copiar</button></div>
+<ol start="3">
+<li>El icono desaparece. Espera dos minutos.</li>
+<li>Si no vuelve, abre Inicio, escribe <code>OneDrive</code> y ábrelo.</li>
+<li>Deja el PC encendido. OneDrive comprueba todos los archivos y puede tardar mucho.</li>
+</ol>
+<div class="result"><strong>Deberías ver</strong><p>El icono vuelve y, al terminar, dice que tus archivos están sincronizados.</p></div></section><section class="fix" id="fix-5"><h2><span class="plug" aria-hidden="true">5</span><span class="sr">Arreglo 5: </span>Desvincula el PC y vuelve a vincularlo</h2><p class="time">Tiempo: 10 min</p><ol>
+<li>En <strong>Configuración &gt; Cuenta</strong> de OneDrive, elige <strong>Desvincular este PC</strong>. Los archivos que solo están en la nube desaparecen de la carpeta, pero siguen en línea.</li>
+<li>Inicia sesión de nuevo cuando lo pida.</li>
+<li>Elige la misma carpeta de antes y confirma que quieres usarla. Así evitas una segunda copia de todo.</li>
+</ol>
+<div class="result"><strong>Deberías ver</strong><p>Un archivo de prueba guardado en el PC aparece en onedrive.com.</p></div></section></div>
+<div class="prose end"><h2>Si sigue atascado</h2>
+<p>Mira cuántos archivos sincronizas. Microsoft recomienda no pasar de 300 000 en total para que vaya bien. Usa <strong>Configuración &gt; Cuenta &gt; Elegir carpetas</strong> para dejar fuera los archivos antiguos. Si la cuenta es de trabajo, tu administrador puede ver si una directiva bloquea ese tipo de archivo.</p></div>
+<aside class="proof"><h2>Cómo se ha comprobado esta guía</h2><p>Los pasos vienen de las instrucciones publicadas por Microsoft y de la práctica habitual de soporte. Aún no se han ejecutado de principio a fin en un PC de prueba.</p><ul><li><a href="https://support.microsoft.com/es-es/onedrive/reset-onedrive">Restablecer OneDrive</a></li><li><a href="https://support.microsoft.com/es-es/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint">Restricciones y limitaciones de OneDrive y SharePoint</a></li></ul>
+<p>¿Un paso no coincide con tu pantalla? <a href="https://github.com/TechFixDesk/techfixdesk.github.io/issues">Avísanos</a>.</p></aside>
+<section class="related"><h2>Más problemas de Microsoft 365</h2><ul class="run"><li data-words="Outlook no se conecta Outlook se queda en «Intentando conectarse» correo email desconectado sin conexion enviar recibir contraseña perfil ost complemento clasico nuevo microsoft-365"><a href="/es/microsoft-365/outlook-stuck-connecting.html">Outlook no se conecta</a></li><li data-words="Teams no muestra mi cámara La cámara no funciona en Microsoft Teams webcam video pantalla negra no se encuentra camara reunion zoom privacidad microsoft-365"><a href="/es/microsoft-365/teams-camera-not-working.html">Teams no muestra mi cámara</a></li><li data-words="Teams no me avisa Microsoft Teams no muestra notificaciones avisos banner sonido mensaje llamada silenciado no molestar concentracion alertas microsoft-365"><a href="/es/microsoft-365/teams-notifications-missing.html">Teams no me avisa</a></li><li data-words="Cerré Word o Excel sin guardar Recupera un archivo de Word o Excel sin guardar documento perdido autorrecuperacion autoguardado borrado sobrescrito historial versiones powerpoint asd bloqueo microsoft-365"><a href="/es/microsoft-365/recover-unsaved-office-file.html">Cerré Word o Excel sin guardar</a></li></ul></section>
+</article></div>
+</main>
+<footer><div class="wrap">
+<p>Tech Fix Desk es un sitio independiente. No tiene relación con Microsoft.</p>
+<nav aria-label="Acerca de"><a href="/es/about.html">Acerca de</a><a href="/es/contact.html">Contacto</a><a href="/es/privacy.html">Privacidad y cookies</a><a href="/es/terms.html">Condiciones</a></nav>
+</div></footer>
+<script id="i18n" type="application/json">{"copy": "Copiar", "copied": "Copiado", "ctrl": "Pulsa Ctrl+C", "n": "{n} guías coinciden", "one": "1 guía coincide", "none": "Ninguna guía coincide. Prueba con una palabra, como «impresora» o «sonido».", "theme_auto": "Tema: automático", "theme_light": "Tema: claro", "theme_dark": "Tema: oscuro", "stop": ["el", "la", "los", "las", "de", "del", "un", "una", "mi", "mis", "pc", "no", "con", "que", "se", "es", "en", "y", "a", "va", "me", "problema"]}</script>
+</body>
+</html>

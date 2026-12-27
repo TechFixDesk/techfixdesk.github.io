@@ -1,0 +1,176 @@
+@@ security/check-if-password-leaked
+short: Puede que se haya filtrado mi contraseña
+title: Comprueba si se filtró tu contraseña y qué hacer después
+desc: Averigua si tu correo o tu contraseña aparecen en una filtración de datos y protege tus cuentas en el orden correcto.
+time: De 15 a 45 minutos
+admin: No
+words: filtracion hackeo hackeado haveibeenpwned cuenta robada gestor 2fa dos pasos
+src: Have I Been Pwned (en inglés)|https://haveibeenpwned.com/
+
+Cuando alguien entra en una web, las listas de correos y contraseñas acaban a la venta. Los delincuentes prueban cada pareja en otros servicios, porque mucha gente usa la misma contraseña en todas partes. El daño viene de esa repetición, así que eso es lo primero que se arregla.
+
+== Antes de empezar
+- Usa un dispositivo de confianza. Si crees que tu PC está infectado, [límpialo antes](remove-malware.html) o usa otro. Si no, también pueden robarte las contraseñas nuevas.
+- Ten el móvil cerca para los códigos de verificación.
+
+=> Busca tu dirección de correo | 5 min
+1. Escribe tú mismo `haveibeenpwned.com` en el navegador. No sigas un enlace de un correo.
+2. Introduce tu dirección. La web muestra las filtraciones conocidas en las que aparece y qué se llevaron: contraseñas, teléfonos, direcciones.
+3. Repite con las direcciones antiguas que todavía uses para iniciar sesión.
+4. Apunta los servicios afectados.
+! Si no sale nada, la dirección no está en las filtraciones que esa web conoce. No demuestra que no se haya filtrado nada.
+? Tienes una lista de servicios que arreglar.
+
+=> Protege primero tu correo | 10 min
+Quien controla tu correo puede cambiar todas las demás contraseñas.
+1. Abre la página de seguridad de tu proveedor de correo desde su web oficial.
+2. Pon una contraseña que no hayas usado nunca. Cuatro o más palabras al azar son fáciles de escribir y difíciles de adivinar.
+3. Activa la verificación en dos pasos. Una aplicación de autenticación es más segura que los SMS.
+4. Guarda los códigos de recuperación en papel o en un gestor de contraseñas, no en esa misma cuenta.
+5. Revisa el teléfono y el correo de recuperación. Quita los que no sean tuyos.
+? Para entrar desde otro dispositivo hacen falta la contraseña y un segundo paso.
+
+=> Busca señales de que alguien ha entrado | 5 min
+1. Abre la página de actividad reciente de tu correo y busca lugares y dispositivos que no conozcas.
+2. Cierra todas las demás sesiones.
+3. Revisa el reenvío y las reglas o filtros. Los atacantes añaden una regla que les manda tu correo y sigue funcionando después de cambiar la contraseña.
+4. Mira las aplicaciones conectadas y quita las que no uses.
+? No queda ningún dispositivo, regla o aplicación que no conozcas.
+
+=> Cambia las contraseñas repetidas | 20 min
+1. Empieza por los bancos, los servicios de pago y las tiendas que guardan tu tarjeta.
+2. Sigue con los servicios de tu lista y con cualquier otra cuenta que tuviera la misma contraseña.
+3. Usa un gestor de contraseñas para crear y recordar una distinta en cada sitio. El del navegador es mucho mejor que repetirlas.
+4. Activa la verificación en dos pasos donde se ofrezca. Si puedes, usa una clave de acceso.
+? Ninguna cuenta importante comparte contraseña con otra.
+
+=> Vigila lo que viene después | 5 min
+1. Espera mensajes que mencionen datos reales de la filtración. Eso no los hace auténticos.
+2. Si se llevaron datos de tu tarjeta, avisa al banco y pide otra.
+3. Si se filtró un documento de identidad, busca cómo denunciarlo en tu país.
+4. Activa los avisos de filtraciones en el gestor de contraseñas o en la misma web.
+? Sabes [reconocer un correo falso](spot-phishing-email.html) y revisas los movimientos del banco este mes.
+
+== Si no puedes entrar en tu cuenta
+Usa la página oficial de recuperación del proveedor, desde un dispositivo y un lugar donde ya hayas iniciado sesión. Nadie que te escriba para recuperarla a cambio de dinero puede hacerlo. Avisa a tus contactos para que no se fíen de los mensajes de esa cuenta hasta que la recuperes.
+
+@@ security/spot-phishing-email
+short: ¿Este correo es una estafa?
+title: Cómo saber si un correo es una estafa
+desc: Revisa un correo sospechoso en dos minutos: quién lo envía de verdad, adónde llevan los enlaces, qué pide y qué hacer si ya has hecho clic.
+time: De 2 a 15 minutos
+admin: No
+words: phishing falso factura paquete banco enlace adjunto spam fraude clic qr correos
+src: Protegerse de la suplantación de identidad|https://support.microsoft.com/es-es/windows/protegerse-de-la-suplantaci%C3%B3n-de-identidad-0c7ea947-ba98-3bd9-7184-430e1f860a44
+
+Una buena ortografía y un logotipo real ya no demuestran nada. Lo que delata una estafa es lo que quiere: una contraseña, un código, un pago o un clic, y con prisa. Haz estas comprobaciones antes de tocar nada del mensaje.
+
+== Antes de empezar
+- No respondas ni llames a un teléfono que aparezca en el mensaje.
+- Si ya has hecho clic o has escrito algo, ve ahora al paso 5.
+
+=> Lee la dirección real | 1 min
+1. Pulsa el nombre del remitente para ver la dirección completa. El nombre puede decir cualquier cosa. La dirección es más difícil de falsificar.
+2. Lee lo que va detrás de la @, de derecha a izquierda. En `soporte@microsoft.com.ayuda-cuenta.net`, el dueño es `ayuda-cuenta.net`, no Microsoft.
+3. Busca letras cambiadas: `rn` en lugar de `m`, o un cero en lugar de la letra o.
+! Una dirección correcta no es una prueba. Pueden haber robado la cuenta auténtica del remitente. Desconfía de las peticiones raras de gente que conoces.
+? Sabes quién es de verdad el dueño del dominio.
+
+=> Mira adónde van los enlaces | 1 min
+1. En un PC, deja el ratón sobre el enlace sin hacer clic. La dirección aparece abajo en la ventana.
+2. En un móvil, mantén pulsado el enlace hasta que salga una vista previa. Luego cancela.
+3. Compara el dominio con el auténtico de la empresa. Fíjate en lo que hay justo antes de la primera barra simple.
+4. Trata los códigos QR como enlaces. Ocultan la dirección, y por eso les gustan a los estafadores.
+? El enlace va a un dominio que conoces, o has decidido no abrirlo.
+
+=> Pregúntate qué quiere | 1 min
+Cualquiera de estas cosas es motivo para parar:
+- Pide una contraseña, un código de verificación o los datos de la tarjeta.
+- Amenaza con cerrar tu cuenta hoy mismo.
+- Quiere un pago con tarjetas regalo, criptomonedas o en una cuenta bancaria nueva.
+- Trae un adjunto que no esperabas, sobre todo ZIP, HTML o un archivo de Office que pide habilitar el contenido.
+- Dice que es tu jefe, tiene prisa y no se le puede molestar.
+? Sabes qué pasaría si hicieras lo que dice el mensaje.
+
+=> Compruébalo tú con la empresa | 5 min
+1. Cierra el mensaje.
+2. Abre la aplicación de la empresa o escribe su dirección en el navegador.
+3. Inicia sesión allí y busca el mismo aviso. Las facturas y advertencias auténticas también aparecen en tu cuenta.
+4. Si es una petición de pago en el trabajo, llama a la persona a un número que ya tuvieras.
+5. Denuncia el mensaje. En Outlook, selecciónalo y usa la opción de denunciar suplantación de identidad. En Gmail, abre los tres puntos y elige **Denunciar suplantación de identidad**. Después bórralo.
+? La web de la empresa confirma el mensaje, o allí no hay nada y era una estafa.
+
+=> Si ya hiciste clic | 10 min
+1. Si solo abriste la página y no escribiste nada, ciérrala. El riesgo es bajo. Si se descargó algo, pasa el antivirus.
+2. Si escribiste una contraseña, cámbiala ahora en la web oficial y en todos los sitios donde la uses. Cierra todas las demás sesiones.
+3. Si diste un código de verificación, haz lo mismo y revisa los datos de recuperación de la cuenta.
+4. Si diste datos de tu tarjeta o del banco, llama al número que aparece en la tarjeta.
+5. Si abriste un adjunto o instalaste algo, desconecta el PC de internet y [busca malware](remove-malware.html).
+6. Si era una cuenta de trabajo, avisa a informática enseguida. Cada minuto cuenta, y prefieren saberlo por ti.
+? Has cambiado la contraseña, el banco está avisado y no quedan sesiones desconocidas.
+
+== Si todavía no lo tienes claro
+Trátalo como una estafa. Un remitente auténtico te contactará por otra vía, y no pierdes nada por dedicar cinco minutos a comprobarlo.
+
+@@ security/remove-malware
+short: Creo que mi PC tiene un virus
+title: Elimina un virus u otro malware de Windows 11
+desc: Limpia un PC infectado con las herramientas que ya trae Windows: desconéctalo, examínalo, usa Microsoft Defender sin conexión, limpia el navegador y protege tus cuentas.
+time: De 45 minutos a 2 horas
+admin: Sí
+words: infectado ventanas emergentes troyano defender ransomware navegador secuestrado adware antivirus lento
+src: Examen de Microsoft Defender sin conexión en Windows|https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-offline
+src: Problemas para detectar y quitar malware (en inglés)|https://support.microsoft.com/en-us/defender/troubleshoot-problems-with-detecting-and-removing-malware
+
+Ventanas que aparecen fuera del navegador, una página de inicio que no elegiste, un antivirus que se apaga solo o amigos que reciben mensajes raros tuyos: son buenas razones para revisar el PC. Windows ya trae las herramientas necesarias. No tienes que comprar ni descargar ningún limpiador.
+
+== Antes de empezar
+- Una web o una llamada que dice que tu PC está infectado es casi siempre una estafa. Cierra la página, con el Administrador de tareas si hace falta. No llames al número.
+- Si tus archivos han cambiado de nombre y una nota te pide dinero, es ransomware. Desconecta el PC, no pagues con prisas y busca ayuda antes de borrar nada.
+- Si el ordenador es del trabajo, para aquí y llama a informática.
+
+=> Desconéctalo y protege lo importante | 5 min
+1. Apaga la Wi-Fi o desenchufa el cable de red. Así el malware no puede enviar datos ni extenderse.
+2. No entres en tu banco ni en tu correo desde este PC hasta que esté limpio.
+3. Copia tus documentos y fotos irremplazables a un disco externo. No copies programas ni instaladores. Desconecta el disco al terminar.
+? El PC está sin conexión y tus documentos existen en otro sitio.
+
+=> Quita programas sospechosos | 10 min
+1. Abre **Configuración > Aplicaciones > Aplicaciones instaladas** y ordena por fecha de instalación.
+2. Desinstala lo que no reconozcas y apareciera cuando empezó el problema. Si dudas, busca el nombre en otro dispositivo.
+3. Pulsa [[Ctrl]] + [[Mayús]] + [[Esc]], abre **Aplicaciones de arranque** y deshabilita las entradas desconocidas.
+4. Reinicia el PC.
+? Sabes qué es cada programa de la lista.
+
+=> Haz un examen completo | 45 min
+1. Conéctate a internet un momento. Abre **Seguridad de Windows > Protección contra virus y amenazas** y busca actualizaciones de protección. Desconéctate otra vez.
+2. Selecciona **Opciones de examen**, elige **Examen completo** y pulsa **Examinar ahora**.
+3. Al terminar, si ha encontrado algo, pulsa **Iniciar acciones** y elige **Quitar** o **Cuarentena**.
+4. Abre el **Historial de protección** para ver qué encontró y dónde.
+! Si Seguridad de Windows dice que se encarga otro antivirus, haz el examen completo desde ese programa.
+? El examen termina sin amenazas actuales.
+
+=> Examina el PC antes de que arranque Windows | 20 min
+Hay malware que se oculta mientras Windows funciona. El examen sin conexión reinicia el PC y lo revisa desde fuera. Tarda unos 15 minutos.
+! Guarda tu trabajo, porque el PC se reinicia. Si tu unidad usa BitLocker, suspéndelo antes o ten a mano la clave de recuperación: si no, puedes quedarte fuera hasta que la encuentres.
+1. En **Seguridad de Windows > Protección contra virus y amenazas > Opciones de examen**, elige **Antivirus de Microsoft Defender (examen sin conexión)**.
+2. Pulsa **Examinar ahora** y confirma.
+3. No toques el PC hasta que vuelva Windows.
+4. Abre el **Historial de protección** para ver el resultado.
+? El historial no muestra ninguna amenaza activa. Este examen no está disponible en PC con procesador ARM.
+
+=> Limpia el navegador | 10 min
+1. Abre la página de extensiones y quita las que no hayas añadido tú.
+2. Revisa la página de inicio y el buscador en los ajustes.
+3. En los permisos de sitios, abre **Notificaciones** y quita las webs que no conozcas. Muchos avisos de «virus» son solo notificaciones de una web.
+4. Si sigue raro, usa la opción de restablecer la configuración. Conserva los marcadores y las contraseñas guardadas.
+? El navegador se abre en tu página y han desaparecido las ventanas.
+
+=> Cambia tus contraseñas desde un dispositivo limpio | 15 min
+1. En otro dispositivo, cambia la contraseña del correo, luego la del banco y después las demás.
+2. Cierra todas las sesiones en cada cuenta. El malware suele robar la sesión, no solo la contraseña.
+3. Activa la verificación en dos pasos.
+? Tienes el orden completo en [la guía sobre contraseñas filtradas](check-if-password-leaked.html).
+
+== Si vuelve a aparecer
+Si la misma amenaza regresa después de los dos exámenes, deja de limpiar y reinstala Windows: **Configuración > Sistema > Recuperación > Restablecer este PC** y después **Quitar todo**, con la descarga en la nube. Esto borra la unidad, así que comprueba antes que la copia de tus archivos está completa. Examina esa copia antes de abrir nada de ella.

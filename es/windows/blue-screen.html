@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pantalla azul en Windows 11: cómo encontrar la causa | Tech Fix Desk</title>
+<meta name="description" content="Qué hacer tras un código de detención de Windows: apúntalo, deshaz cambios recientes, usa el modo seguro y revisa controladores, sistema, memoria y disco.">
+<link rel="canonical" href="https://techfixdesk.github.io/es/windows/blue-screen.html">
+<link rel="alternate" hreflang="en" href="https://techfixdesk.github.io/windows/blue-screen.html"><link rel="alternate" hreflang="es" href="https://techfixdesk.github.io/es/windows/blue-screen.html"><link rel="alternate" hreflang="x-default" href="https://techfixdesk.github.io/windows/blue-screen.html">
+<meta property="og:title" content="Pantalla azul en Windows 11: cómo encontrar la causa">
+<meta property="og:description" content="Qué hacer tras un código de detención de Windows: apúntalo, deshaz cambios recientes, usa el modo seguro y revisa controladores, sistema, memoria y disco.">
+<meta property="og:url" content="https://techfixdesk.github.io/es/windows/blue-screen.html">
+<meta property="og:site_name" content="Tech Fix Desk">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=5">
+<script src="/assets/site.js?v=5" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Pantalla azul en Windows 11: cómo encontrar la causa", "description": "Qué hacer tras un código de detención de Windows: apúntalo, deshaz cambios recientes, usa el modo seguro y revisa controladores, sistema, memoria y disco.", "inLanguage": "es", "dateModified": "2026-12-27", "mainEntityOfPage": "https://techfixdesk.github.io/es/windows/blue-screen.html", "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
+</head>
+<body class="c-windows">
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/es/">Tech Fix Desk</a>
+<nav aria-label="Temas"><a class="c-windows" href="/es/windows/" aria-current=page>Windows</a><a class="c-wifi" href="/es/wifi/">Wi-Fi</a><a class="c-microsoft-365" href="/es/microsoft-365/">Microsoft 365</a><a class="c-security" href="/es/security/">Seguridad</a></nav>
+<div class="tools">
+<button type="button" class="theme" id="theme" aria-label="Theme">Auto</button>
+<a class="lang" href="/windows/blue-screen.html" hreflang="en" lang="en">English</a>
+</div>
+</div></header>
+<main id="main">
+<div class="wrap guide">
+<article>
+<header><p class="crumb"><a href="/es/">Todos los problemas</a> / <a href="/es/windows/">Windows</a></p>
+<h1>Pantalla azul en Windows 11: cómo encontrar la causa</h1>
+<dl class="facts"><div><dt>Tiempo</dt><dd>De 20 minutos a 1 hora</dd></div><div><dt>Requiere administrador</dt><dd>Sí</dd></div><div><dt>Actualizado</dt><dd><time datetime="2026-12-27">27 de diciembre de 2026</time></dd></div></dl></header>
+<div class="prose"><p>Windows muestra esta pantalla y se reinicia cuando encuentra un problema con el que no puede seguir de forma segura. Las versiones recientes de Windows 11 pueden mostrarla en negro. Un fallo aislado rara vez es grave. Si se repite, suele venir de un controlador, de un componente nuevo, de la memoria o de un disco que falla.</p>
+<h2>Antes de empezar</h2>
+<ul>
+<li>Haz ahora una copia de tus archivos importantes, mientras el PC todavía arranca. Si falla el disco, este es el paso que cuenta.</li>
+<li>Haz una foto de la pantalla. Necesitas el código, por ejemplo <code>MEMORY_MANAGEMENT</code>, y el nombre del archivo que falló, si aparece.</li>
+<li>Piensa en qué cambió los días anteriores: un dispositivo, un controlador, un programa o una actualización.</li>
+</ul></div>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">Arreglos, en orden</h2><ol><li><a href="#fix-1">Deshaz el último cambio</a> <span>10 min</span></li><li><a href="#fix-2">Entra en modo seguro si Windows no aguanta encendido</a> <span>10 min</span></li><li><a href="#fix-3">Repara el controlador</a> <span>15 min</span></li><li><a href="#fix-4">Repara los archivos de Windows</a> <span>30 min</span></li><li><a href="#fix-5">Comprueba la memoria y el disco</a> <span>30 min</span></li></ol><p>Para en cuanto uno funcione.</p></nav>
+<div class="fixes"><section class="fix" id="fix-1"><h2><span class="plug" aria-hidden="true">1</span><span class="sr">Arreglo 1: </span>Deshaz el último cambio</h2><p class="time">Tiempo: 10 min</p><ol>
+<li>Apaga el PC y desconecta todo menos la pantalla, el teclado, el ratón y la corriente.</li>
+<li>Enciéndelo. Si ya no falla, conecta los dispositivos de uno en uno hasta que vuelva el problema.</li>
+<li>Abre <strong>Configuración &gt; Aplicaciones &gt; Aplicaciones instaladas</strong>, ordena por fecha y desinstala lo que añadiste justo antes del primer fallo.</li>
+<li>Si empezó tras una actualización, abre <strong>Configuración &gt; Windows Update &gt; Historial de actualizaciones &gt; Desinstalar actualizaciones</strong>.</li>
+</ol>
+<div class="result"><strong>Deberías ver</strong><p>El PC aguanta más tiempo del que antes tardaba en fallar.</p></div></section><section class="fix" id="fix-2"><h2><span class="plug" aria-hidden="true">2</span><span class="sr">Arreglo 2: </span>Entra en modo seguro si Windows no aguanta encendido</h2><p class="time">Tiempo: 10 min</p><p>El modo seguro carga solo los controladores básicos. Si ahí el PC es estable, la culpa es de un controlador o un programa, no del hardware.</p>
+<div class="warn"><strong>Cuidado</strong><p>Si la unidad está cifrada, Windows puede pedir la clave de recuperación de BitLocker. Búscala desde otro dispositivo en account.microsoft.com, en tus dispositivos, o pídela a tu departamento de informática.</p></div>
+<ol>
+<li>Si llegas a la pantalla de inicio de sesión, pulsa el icono de encendido, mantén pulsada <kbd>Mayús</kbd> y elige <strong>Reiniciar</strong>.</li>
+<li>Si no llegas, apaga el PC con el botón en cuanto Windows empiece a cargar. Repítelo dos o tres veces y se abrirá la pantalla de recuperación.</li>
+<li>Elige <strong>Solucionar problemas &gt; Opciones avanzadas &gt; Configuración de inicio &gt; Reiniciar</strong>.</li>
+<li>Pulsa <kbd>4</kbd> para el modo seguro, o <kbd>5</kbd> para el modo seguro con internet.</li>
+</ol>
+<div class="result"><strong>Deberías ver</strong><p>Ves «Modo seguro» en las esquinas de la pantalla. Reinicia con normalidad para salir.</p></div></section><section class="fix" id="fix-3"><h2><span class="plug" aria-hidden="true">3</span><span class="sr">Arreglo 3: </span>Repara el controlador</h2><p class="time">Tiempo: 15 min</p><ol>
+<li>Haz clic derecho en <strong>Inicio</strong> y elige <strong>Administrador de dispositivos</strong>.</li>
+<li>Busca un triángulo amarillo. Mira también en <strong>Adaptadores de pantalla</strong> y <strong>Adaptadores de red</strong>, que son causas frecuentes.</li>
+<li>Haz clic derecho en el dispositivo y elige <strong>Propiedades &gt; Controlador</strong>.</li>
+<li>Si los fallos son recientes, elige <strong>Revertir al controlador anterior</strong>. Si está gris, instala el controlador actual del fabricante del PC o de la tarjeta gráfica.</li>
+</ol>
+<div class="result"><strong>Deberías ver</strong><p>Ningún dispositivo muestra avisos y los fallos desaparecen.</p></div></section><section class="fix" id="fix-4"><h2><span class="plug" aria-hidden="true">4</span><span class="sr">Arreglo 4: </span>Repara los archivos de Windows</h2><p class="time">Tiempo: 30 min</p><ol>
+<li>Abre Inicio, escribe <code>cmd</code>, haz clic derecho en <strong>Símbolo del sistema</strong> y elige <strong>Ejecutar como administrador</strong>.</li>
+<li>Ejecuta estos comandos, uno después del otro, y espera a que termine cada uno:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow</code></pre><button type="button">Copiar</button></div>
+<ol start="3">
+<li>Reinicia el PC.</li>
+</ol>
+<div class="result"><strong>Deberías ver</strong><p>SFC no encuentra infracciones de integridad, o dice que reparó los archivos.</p></div></section><section class="fix" id="fix-5"><h2><span class="plug" aria-hidden="true">5</span><span class="sr">Arreglo 5: </span>Comprueba la memoria y el disco</h2><p class="time">Tiempo: 30 min</p><ol>
+<li>Guarda tu trabajo, pulsa <kbd>Win</kbd> + <kbd>R</kbd>, escribe <code>mdsched.exe</code> y pulsa Entrar.</li>
+<li>Elige <strong>Reiniciar ahora y comprobar si existen problemas</strong>. La prueba se hace antes de que arranque Windows y el resultado aparece al iniciar sesión.</li>
+<li>Para revisar el disco sin cambiar nada, abre el Símbolo del sistema como administrador y ejecuta:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>chkdsk C: /scan</code></pre><button type="button">Copiar</button></div>
+<ol start="4">
+<li>Si la prueba de memoria encuentra errores, apaga el PC y prueba con un solo módulo cada vez, si tu PC lo permite.</li>
+</ol>
+<div class="result"><strong>Deberías ver</strong><p>Las dos pruebas terminan sin errores. Cualquier error de memoria significa que hay que cambiar ese módulo.</p></div></section></div>
+<div class="prose end"><h2>Consulta el historial de fallos</h2>
+<p>Pulsa <kbd>Win</kbd> + <kbd>R</kbd>, escribe <code>perfmon /rel</code> y pulsa Entrar. El Monitor de confiabilidad muestra un calendario con una cruz roja en cada fallo. Compara esos días con lo que se instaló en ellos: la coincidencia suele señalar la causa.</p>
+<h2>Cuándo pedir ayuda</h2>
+<p>Si falla también en modo seguro, o si las pruebas de memoria o disco dan errores, es probable que el problema sea de hardware. Lleva el PC a un técnico con el código, la foto y las fechas. Si está en garantía, contacta con el fabricante antes de abrirlo.</p></div>
+<aside class="proof"><h2>Cómo se ha comprobado esta guía</h2><p>Los pasos vienen de las instrucciones publicadas por Microsoft y de la práctica habitual de soporte. Aún no se han ejecutado de principio a fin en un PC de prueba.</p><ul><li><a href="https://support.microsoft.com/es-es/windows/experience/performance-optimization/troubleshooting-windows-unexpected-restarts-and-stop-code-errors">Reinicios inesperados y errores de código de detención en Windows</a></li></ul>
+<p>¿Un paso no coincide con tu pantalla? <a href="https://github.com/TechFixDesk/techfixdesk.github.io/issues">Avísanos</a>.</p></aside>
+<section class="related"><h2>Más problemas de Windows</h2><ul class="run"><li data-words="La impresora sale sin conexión La impresora aparece sin conexión en Windows 11 imprimir cola atascado papel spooler puerto ip hp epson canon brother no imprime offline windows"><a href="/es/windows/printer-offline-windows-11.html">La impresora sale sin conexión</a></li><li data-words="Windows Update se atasca o falla Windows Update se queda atascado o falla una y otra vez actualizacion actualizar 0x80070005 0x800f081f 0x80073712 error descarga instalando porcentaje pendiente reinicio windows"><a href="/es/windows/windows-update-stuck.html">Windows Update se atasca o falla</a></li><li data-words="El PC va lento al iniciar sesión Windows 11 va lento después de iniciar sesión arranque inicio lento tarda 100% disco memoria administrador tareas congelado windows"><a href="/es/windows/windows-slow-startup-apps.html">El PC va lento al iniciar sesión</a></li><li data-words="La unidad C está llena La unidad C está llena: cómo liberar espacio sin riesgos poco espacio disco lleno sensor almacenamiento limpiar temporales windows.old ssd barra roja windows"><a href="/es/windows/disk-full.html">La unidad C está llena</a></li></ul></section>
+</article></div>
+</main>
+<footer><div class="wrap">
+<p>Tech Fix Desk es un sitio independiente. No tiene relación con Microsoft.</p>
+<nav aria-label="Acerca de"><a href="/es/about.html">Acerca de</a><a href="/es/contact.html">Contacto</a><a href="/es/privacy.html">Privacidad y cookies</a><a href="/es/terms.html">Condiciones</a></nav>
+</div></footer>
+<script id="i18n" type="application/json">{"copy": "Copiar", "copied": "Copiado", "ctrl": "Pulsa Ctrl+C", "n": "{n} guías coinciden", "one": "1 guía coincide", "none": "Ninguna guía coincide. Prueba con una palabra, como «impresora» o «sonido».", "theme_auto": "Tema: automático", "theme_light": "Tema: claro", "theme_dark": "Tema: oscuro", "stop": ["el", "la", "los", "las", "de", "del", "un", "una", "mi", "mis", "pc", "no", "con", "que", "se", "es", "en", "y", "a", "va", "me", "problema"]}</script>
+</body>
+</html>

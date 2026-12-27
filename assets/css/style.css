@@ -6,7 +6,7 @@
   --text: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --paper: #1b2730; --steel: #24333e; --rack: #0f181e; --ink: #e9eff3; --soft: #a9b8c3; --rule: #3c4e5b;
     --label: #4a3f12; --label-ink: #ffe9a0; --ok: #1d3d30; --code: #131d24;
     --windows: #7fb0ff; --wifi: #62cc98; --m365: #ff9d66; --security: #ff8f9a; --cable: #a9b8c3;
@@ -89,6 +89,9 @@ ol, ul { padding-left: 1.5rem; } .prose li, .fix li { margin: .5rem 0; } .fix li
 .warn, .result { margin: 1.1rem 0; padding: .8rem 1rem; border-radius: 4px; }
 .warn { background: var(--label); color: var(--label-ink); } .result { background: var(--ok); }
 .warn p, .result p { margin: .1rem 0 0; }
+figure { margin: 1rem 0 1.25rem; }
+figure a { display: block; width: fit-content; max-width: 100%; }
+figure img { display: block; max-width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; }
 .cmd { display: flex; align-items: flex-start; margin: .8rem 0 1rem; background: var(--code); border-radius: 4px; }
 pre { flex: 1; min-width: 0; margin: 0; padding: .9rem 1rem; overflow-x: auto; }
 code, kbd { font-family: "Cascadia Mono", Consolas, ui-monospace, Menlo, monospace; font-size: .92em; }
@@ -122,3 +125,15 @@ footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
   .top nav { gap: 0 1.1rem; font-size: 1rem; }
 }
 @media print { .top nav, footer, .toc, .related, .cmd button { display: none; } }
+
+:root[data-theme="dark"] {
+  --paper: #1b2730; --steel: #24333e; --rack: #0f181e; --ink: #e9eff3; --soft: #a9b8c3; --rule: #3c4e5b;
+  --label: #4a3f12; --label-ink: #ffe9a0; --ok: #1d3d30; --code: #131d24;
+  --windows: #7fb0ff; --wifi: #62cc98; --m365: #ff9d66; --security: #ff8f9a; --cable: #a9b8c3;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+.tools { display: flex; align-items: center; gap: 1rem; }
+.theme, .lang { font: 600 .92rem var(--text); color: var(--ink); background: none; border: 1px solid var(--soft); border-radius: 999px; padding: .3rem .8rem; text-decoration: none; cursor: pointer; }
+.theme:hover, .lang:hover { border-color: var(--ink); }
+.top nav a { border-bottom-width: 3px; }

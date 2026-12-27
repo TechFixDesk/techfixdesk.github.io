@@ -1,25 +1,93 @@
 """Builds the site into the repository root. Run: python _src/build.py
 
-Guides live in _src/guides-*.txt:
+Guides live in _src/en/ and _src/es/ as guides-*.txt:
   @@ category/slug, then "key: value" lines, a blank line, then the body.
-  "== " heading, "=> Fix | time", "1. " step, "- " bullet, "! " warning, "? " expected result, ``` code.
+  "== " heading, "=> Fix | time", "1. " step, "- " bullet, "! " warning, "? " result,
+  "~ file.png | alt" screenshot from assets/shots, ``` code.
+English is served at /, Spanish at /es/.
 """
-import glob, html, json, os, re, shutil
+import glob, html, json, os, re, shutil, struct
 
 SRC = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.dirname(SRC)
 BASE = "https://techfixdesk.github.io"
 NAME = "Tech Fix Desk"
-UPDATED = ("2026-12-27", "27 December 2026")
+UPDATED = "2026-12-27"
 ISSUES = "https://github.com/TechFixDesk/techfixdesk.github.io/issues"
-CATS = {
-    "windows": ("Windows", "Fix Windows 11 problems: printers, updates, sound, Bluetooth, disk space and crashes."),
-    "wifi": ("Wi-Fi", "Fix Wi-Fi that drops, runs slowly or connects without internet."),
-    "microsoft-365": ("Microsoft 365", "Fix Outlook, OneDrive, Teams, Word and Excel problems."),
-    "security": ("Security", "Deal with leaked passwords, scam emails and malware."),
+ASSET_V = "5"
+LANGS = ("en", "es")
+
+T = {
+    "en": dict(
+        date="27 December 2026", home="Practical IT fixes",
+        home_desc="Step-by-step fixes for Windows 11, Wi-Fi, Microsoft 365 and security problems. Find the problem you see and follow the steps in order.",
+        h1="What is your PC doing wrong?",
+        lead="Pick the problem you see. Each guide starts with the quickest fix and tells you how to know it worked.",
+        label="Describe the problem", placeholder="printer, no sound, blue screen",
+        skip="Skip to content", topics="Topics", footer="Tech Fix Desk is an independent site. It is not connected with Microsoft.",
+        about="About", contact="Contact", privacy="Privacy and cookies", terms="Terms", switch="Español",
+        all="All problems", time="Time", admin="Administrator needed", updated="Updated",
+        fix="Fix", step="Step", fixes_t="Fixes, in order", steps_t="Steps, in order",
+        fix_rule="Stop as soon as one works.", step_rule="Do all of them.", about_time="About {t}",
+        careful="Careful", expect="What you should see", proof="How this guide was checked",
+        tell="Did a step not match your screen?", tell_link="Tell us", more="More {c} problems",
+        notfound="Page not found", notfound_p="The address may have a typing error, or the guide has moved.",
+        home_link="Find your problem on the home page",
+        checked="The steps come from Microsoft's published instructions and common support practice. They have not yet been run from start to finish on a test PC.",
+        js=dict(copy="Copy", copied="Copied", ctrl="Press Ctrl+C", n="{n} guides match", one="1 guide matches",
+                none="No guide matches. Try one word, such as “printer” or “sound”.",
+                theme_auto="Theme: auto", theme_light="Theme: light", theme_dark="Theme: dark",
+                stop=["a", "an", "the", "is", "in", "on", "to", "of", "and", "my", "pc", "i", "it", "not", "with", "does", "wont", "cant", "problem"]),
+        dictlabel="Ask a question"),
+    "es": dict(
+        date="27 de diciembre de 2026", home="Arreglos prácticos para problemas de informática",
+        home_desc="Arreglos paso a paso para problemas de Windows 11, Wi-Fi, Microsoft 365 y seguridad. Busca el problema que ves y sigue los pasos en orden.",
+        h1="¿Qué hace mal tu PC?",
+        lead="Elige el problema que ves. Cada guía empieza por el arreglo más rápido y te dice cómo saber que ha funcionado.",
+        label="Describe el problema", placeholder="impresora, sin sonido, pantalla azul",
+        skip="Ir al contenido", topics="Temas", footer="Tech Fix Desk es un sitio independiente. No tiene relación con Microsoft.",
+        about="Acerca de", contact="Contacto", privacy="Privacidad y cookies", terms="Condiciones", switch="English",
+        all="Todos los problemas", time="Tiempo", admin="Requiere administrador", updated="Actualizado",
+        fix="Arreglo", step="Paso", fixes_t="Arreglos, en orden", steps_t="Pasos, en orden",
+        fix_rule="Para en cuanto uno funcione.", step_rule="Haz todos.", about_time="Tiempo: {t}",
+        careful="Cuidado", expect="Deberías ver", proof="Cómo se ha comprobado esta guía",
+        tell="¿Un paso no coincide con tu pantalla?", tell_link="Avísanos", more="Más problemas de {c}",
+        notfound="Esta página no existe", notfound_p="La dirección puede tener una errata, o la guía se ha movido.",
+        home_link="Busca tu problema en la portada",
+        checked="Los pasos vienen de las instrucciones publicadas por Microsoft y de la práctica habitual de soporte. Aún no se han ejecutado de principio a fin en un PC de prueba.",
+        js=dict(copy="Copiar", copied="Copiado", ctrl="Pulsa Ctrl+C", n="{n} guías coinciden", one="1 guía coincide",
+                none="Ninguna guía coincide. Prueba con una palabra, como «impresora» o «sonido».",
+                theme_auto="Tema: automático", theme_light="Tema: claro", theme_dark="Tema: oscuro",
+                stop=["el", "la", "los", "las", "de", "del", "un", "una", "mi", "mis", "pc", "no", "con", "que", "se", "es", "en", "y", "a", "va", "me", "problema"]),
+        dictlabel="Haz una pregunta"),
 }
-CHECKED = ("The steps come from Microsoft's published instructions and common support practice. "
-           "They have not yet been run from start to finish on a test PC.")
+
+CATS = {
+    "en": {
+        "windows": ("Windows", "Fix Windows 11 problems: printers, updates, sound, Bluetooth, disk space and crashes."),
+        "wifi": ("Wi-Fi", "Fix Wi-Fi that drops, runs slowly or connects without internet."),
+        "microsoft-365": ("Microsoft 365", "Fix Outlook, OneDrive, Teams, Word and Excel problems."),
+        "security": ("Security", "Deal with leaked passwords, scam emails and malware."),
+    },
+    "es": {
+        "windows": ("Windows", "Arreglos para Windows 11: impresoras, actualizaciones, sonido, Bluetooth, espacio en disco y pantallas azules."),
+        "wifi": ("Wi-Fi", "Arreglos para Wi-Fi que se corta, va lenta o conecta sin internet."),
+        "microsoft-365": ("Microsoft 365", "Arreglos para Outlook, OneDrive, Teams, Word y Excel."),
+        "security": ("Seguridad", "Qué hacer con contraseñas filtradas, correos falsos y malware."),
+    },
+}
+
+
+def lp(path, lang):
+    """Language path: English is the canonical path, Spanish lives under /es/."""
+    return path if lang == "en" else "/es" + path
+
+
+def out_rel(path, lang):
+    rel = path.lstrip("/")
+    if rel == "" or rel.endswith("/"):
+        rel += "index.html"
+    return rel if lang == "en" else os.path.join("es", rel)
 
 
 def inline(s):
@@ -30,10 +98,18 @@ def inline(s):
     return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', s)
 
 
-def body_html(text):
-    """Returns (intro and prep html, [(title, time, html)], closing html)."""
-    parts, fixes, cur, open_list = {"pre": [], "post": []}, [], None, None
-    cur = parts["pre"]
+def shot(line):
+    name, alt = line.split(" | ")
+    with open(os.path.join(OUT, "assets", "shots", name), "rb") as f:
+        w, h = struct.unpack(">II", f.read(24)[16:])
+    src = f"/assets/shots/{name}"
+    return f'<figure><a href="{src}"><img src="{src}" width="{w}" height="{h}" loading="lazy" alt="{html.escape(alt)}"></a></figure>'
+
+
+def body_html(text, lang):
+    t = T[lang]
+    pre, fixes, cur, open_list = [], [], None, None
+    cur = pre
     lines, i = text.strip("\n").split("\n"), 0
 
     def close():
@@ -57,7 +133,7 @@ def body_html(text):
             close()
             end = lines.index("```", i + 1)
             code = html.escape("\n".join(lines[i + 1:end]))
-            cur.append(f'<div class="cmd"><pre tabindex="0"><code>{code}</code></pre><button type="button">Copy</button></div>')
+            cur.append(f'<div class="cmd"><pre tabindex="0"><code>{code}</code></pre><button type="button">{t["js"]["copy"]}</button></div>')
             i = end
         elif ln.startswith("=> "):
             close()
@@ -67,34 +143,49 @@ def body_html(text):
         elif ln.startswith("== "):
             close()
             if fixes:
-                cur = parts["post"]
+                cur = post
             cur.append(f"<h2>{inline(ln[3:])}</h2>")
+        elif ln.startswith("~ "):
+            close()
+            cur.append(shot(ln[2:]))
         elif ln[:2] in ("! ", "? "):
             close()
-            css, label = ("warn", "Careful") if ln[0] == "!" else ("result", "What you should see")
+            css, label = ("warn", t["careful"]) if ln[0] == "!" else ("result", t["expect"])
             cur.append(f'<div class="{css}"><strong>{label}</strong><p>{inline(ln[2:])}</p></div>')
         elif ln.strip():
             close()
             cur.append(f"<p>{inline(ln)}</p>")
         i += 1
     close()
-    return "\n".join(parts["pre"]), [(a, b, "\n".join(c)) for a, b, c in fixes], "\n".join(parts["post"])
+    return "\n".join(pre), [(a, b, "\n".join(c)) for a, b, c in fixes], None
+
+
+post = []
+
+
+def parse(text, lang):
+    """Returns (intro, fixes, closing) as HTML strings."""
+    global post
+    post = []
+    intro, fixes, _ = body_html(text, lang)
+    return intro, fixes, "\n".join(post)
 
 
 def load():
     guides = []
-    for path in glob.glob(os.path.join(SRC, "guides-*.txt")):
-        with open(path, encoding="utf-8") as f:
-            for block in f.read().split("@@ ")[1:]:
-                head, body = block.split("\n\n", 1)
-                first, *meta = head.split("\n")
-                g = {"src": [], "checked": CHECKED}
-                g["cat"], g["slug"] = first.strip().split("/")
-                for m in meta:
-                    k, v = m.split(": ", 1)
-                    g["src"].append(v.split("|")) if k == "src" else g.update({k: v})
-                g["pre"], g["fixes"], g["post"] = body_html(body)
-                guides.append(g)
+    for lang in LANGS:
+        for path in sorted(glob.glob(os.path.join(SRC, lang, "guides-*.txt"))):
+            with open(path, encoding="utf-8") as f:
+                for block in f.read().split("@@ ")[1:]:
+                    head, body = block.split("\n\n", 1)
+                    first, *meta = head.split("\n")
+                    g = {"lang": lang, "src": [], "checked": T[lang]["checked"]}
+                    g["cat"], g["slug"] = first.strip().split("/")
+                    for m in meta:
+                        k, v = m.split(": ", 1)
+                        g["src"].append(v.split("|")) if k == "src" else g.update({k: v})
+                    g["pre"], g["fixes"], g["post"] = parse(body, lang)
+                    guides.append(g)
     return guides
 
 
@@ -102,108 +193,132 @@ PORT = ('<svg class="port" viewBox="0 0 44 36" aria-hidden="true"><rect class="p
         '<path class="port-hole" d="M8 8h28v14h-5v5h-4v4H17v-4h-4v-5H8z"/><path class="port-plug" d="M13 10h18v11h-3v5h-3v10h-6V26h-3v-5h-3z"/></svg>')
 
 
-def shell(title, desc, path, content, cat="", extra="", index=True):
-    nav = "".join(f'<a class="c-{k}" href="/{k}/"{" aria-current=page" if k == cat else ""}>{v[0]}</a>' for k, v in CATS.items())
+def shell(lang, title, desc, path, content, cat="", extra="", index=True, site_name=NAME):
+    t = T[lang]
+    cats = CATS[lang]
+    nav = "".join(f'<a class="c-{k}" href="{lp("/" + k + "/", lang)}"{" aria-current=page" if k == cat else ""}>{v[0]}</a>'
+                  for k, v in cats.items())
     robots = "" if index else '\n<meta name="robots" content="noindex">'
-    full = title if title.startswith(NAME) else f"{title} | {NAME}"
+    full = title if title.startswith(site_name) else f"{title} | {site_name}"
+    canon = BASE + lp(path, lang)
+    alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{BASE + lp(path, l)}">' for l in LANGS)
+    alts += f'<link rel="alternate" hreflang="x-default" href="{BASE + path}">'
+    switch = lp(path, "es" if lang == "en" else "en")
+    body_cls = f' class="c-{cat}"' if cat else ""
     return f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(full)}</title>
 <meta name="description" content="{html.escape(desc)}">{robots}
-<link rel="canonical" href="{BASE}{path}">
+<link rel="canonical" href="{canon}">
+{alts}
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
-<meta property="og:url" content="{BASE}{path}">
+<meta property="og:url" content="{canon}">
 <meta property="og:site_name" content="{NAME}">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=4">
-<script src="/assets/site.js?v=3" defer></script>{extra}
+<link rel="stylesheet" href="/assets/css/style.css?v={ASSET_V}">
+<script src="/assets/site.js?v={ASSET_V}" defer></script>{extra}
 </head>
-<body{f' class="c-{cat}"' if cat else ''}>
-<a class="skip" href="#main">Skip to content</a>
+<body{body_cls}>
+<a class="skip" href="#main">{t["skip"]}</a>
 <header class="top"><div class="wrap">
-<a class="logo" href="/">{NAME}</a>
-<nav aria-label="Topics">{nav}</nav>
+<a class="logo" href="{lp('/', lang)}">{NAME}</a>
+<nav aria-label="{t["topics"]}">{nav}</nav>
+<div class="tools">
+<button type="button" class="theme" id="theme" aria-label="Theme">Auto</button>
+<a class="lang" href="{switch}" hreflang="{'es' if lang == 'en' else 'en'}" lang="{'es' if lang == 'en' else 'en'}">{t["switch"]}</a>
+</div>
 </div></header>
 <main id="main">
 {content}
 </main>
 <footer><div class="wrap">
-<p>{NAME} is an independent site. It is not connected with Microsoft.</p>
-<nav aria-label="About this site"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy and cookies</a><a href="/terms.html">Terms</a></nav>
+<p>{t["footer"]}</p>
+<nav aria-label="{t["about"]}"><a href="{lp('/about.html', lang)}">{t["about"]}</a><a href="{lp('/contact.html', lang)}">{t["contact"]}</a><a href="{lp('/privacy.html', lang)}">{t["privacy"]}</a><a href="{lp('/terms.html', lang)}">{t["terms"]}</a></nav>
 </div></footer>
+<script id="i18n" type="application/json">{json.dumps(t["js"], ensure_ascii=False)}</script>
 </body>
 </html>
 """
 
 
-def run_list(items, long=False):
+def run_list(lang, items, long=False):
     out = []
     for g in items:
-        words = html.escape(f"{g['short']} {g['title']} {g['words']} {g['cat']}".lower())
+        words = html.escape(f"{g['short']} {g['title']} {g['words']} {g['cat']}")
         sub = f"<span>{html.escape(g['desc'])}</span>" if long else ""
-        out.append(f'<li data-words="{words}"><a href="/{g["cat"]}/{g["slug"]}.html">{html.escape(g["short"])}</a>{sub}</li>')
+        out.append(f'<li data-words="{words}"><a href="{lp("/" + g["cat"] + "/" + g["slug"] + ".html", lang)}">{html.escape(g["short"])}</a>{sub}</li>')
     return f'<ul class="run">{"".join(out)}</ul>'
 
 
-def home(guides):
+def home(lang, guides):
+    t, cats = T[lang], CATS[lang]
     cols = "".join(
-        f'<section class="line c-{k}"><h2><a href="/{k}/">{PORT}<span>{v[0]}</span></a></h2>{run_list([g for g in guides if g["cat"] == k])}</section>'
-        for k, v in CATS.items())
-    return shell(f"{NAME}: step-by-step fixes for PC problems",
-                 "Step-by-step fixes for Windows 11, Wi-Fi, Microsoft 365 and security problems. Find the problem you see and follow the steps in order.",
-                 "/", f"""<div class="hero"><div class="wrap">
-<h1>What is your PC doing wrong?</h1>
-<p>Pick the problem you see. Each guide starts with the quickest fix and tells you how to know it worked.</p>
-<form role="search" id="find"><label for="q">Describe the problem</label>
-<input id="q" type="search" placeholder="printer, no sound, blue screen" autocomplete="off"></form>
+        f'<section class="line c-{k}"><h2><a href="{lp("/" + k + "/", lang)}">{PORT}<span>{v[0]}</span></a></h2>'
+        f'{run_list(lang, [g for g in guides if g["cat"] == k and g["lang"] == lang])}</section>'
+        for k, v in cats.items())
+    return shell(lang, t["home"], t["home_desc"], "/", f"""<div class="hero"><div class="wrap">
+<h1>{t["h1"]}</h1>
+<p>{t["lead"]}</p>
+<form role="search" id="find"><label for="q">{t["label"]}</label>
+<input id="q" type="search" placeholder="{t["placeholder"]}" autocomplete="off"></form>
 <p id="count" role="status"></p>
 </div></div>
 <div class="panel"><div class="wrap lines">{cols}</div></div>""")
 
 
-def category(key, guides):
-    name, desc = CATS[key]
-    items = [g for g in guides if g["cat"] == key]
-    return shell(f"{name} problems", desc, f"/{key}/", f"""<div class="wrap page">
-<h1>{name} problems</h1><p class="lead">{desc}</p>
-{run_list(items, True)}</div>""", key)
+def category(lang, key, guides):
+    name, desc = CATS[lang][key]
+    t = T[lang]
+    items = [g for g in guides if g["cat"] == key and g["lang"] == lang]
+    return shell(lang, f"{name} - {t['home']}" if lang == "en" else f"{name} - {t['home']}", desc, f"/{key}/",
+                 f"""<div class="wrap page"><p class="crumb"><a href="{lp('/', lang)}">{t['all']}</a> / {name}</p>
+<h1>{name}</h1><p class="lead">{desc}</p>
+{run_list(lang, items, True)}</div>""", key)
 
 
-def guide(g, guides):
+def guide(lang, g, guides):
+    t, cats = T[lang], CATS[lang]
     path = f"/{g['cat']}/{g['slug']}.html"
-    # Security guides are a sequence to complete; the others stop at the first fix that works
-    word, rule = ("Step", "Do all of them.") if g["cat"] == "security" else ("Fix", "Stop as soon as one works.")
-    toc = "".join(f'<li><a href="#fix-{n}">{inline(t)}</a> <span>{time}</span></li>' for n, (t, time, _) in enumerate(g["fixes"], 1))
-    fixes = "".join(f'<section class="fix" id="fix-{n}"><h2><span class="plug" aria-hidden="true">{n}</span><span class="sr">{word} {n}: </span>{inline(t)}</h2>'
-                    f'<p class="time">About {time}</p>{body}</section>' for n, (t, time, body) in enumerate(g["fixes"], 1))
-    related = run_list([x for x in guides if x["cat"] == g["cat"] and x is not g][:4])
-    src = "".join(f'<li><a href="{html.escape(u)}">{html.escape(t)}</a></li>' for t, u in g["src"])
-    ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": g["title"], "description": g["desc"],
-                     "dateModified": UPDATED[0], "mainEntityOfPage": BASE + path,
-                     "publisher": {"@type": "Organization", "name": NAME, "url": BASE}}).replace("<", "\\u003c")
-    return shell(g["title"], g["desc"], path, f"""<div class="wrap guide">
+    security = g["cat"] == "security"
+    word = t["step"] if security else t["fix"]
+    rule = t["step_rule"] if security else t["fix_rule"]
+    toc_title = t["steps_t"] if security else t["fixes_t"]
+    toc = "".join(f'<li><a href="#fix-{n}">{inline(ti)}</a> <span>{tm}</span></li>' for n, (ti, tm, _) in enumerate(g["fixes"], 1))
+    fixes = "".join(
+        f'<section class="fix" id="fix-{n}"><h2><span class="plug" aria-hidden="true">{n}</span><span class="sr">{word} {n}: </span>{inline(ti)}</h2>'
+        f'<p class="time">{t["about_time"].format(t=tm)}</p>{body}</section>'
+        for n, (ti, tm, body) in enumerate(g["fixes"], 1))
+    related = run_list(lang, [x for x in guides if x["cat"] == g["cat"] and x["lang"] == lang and x is not g][:4])
+    src = "".join(f'<li><a href="{html.escape(u)}">{html.escape(ti)}</a></li>' for ti, u in g["src"])
+    ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": g["title"],
+                     "description": g["desc"], "inLanguage": lang, "dateModified": UPDATED,
+                     "mainEntityOfPage": BASE + lp(path, lang),
+                     "publisher": {"@type": "Organization", "name": NAME, "url": BASE}},
+                    ensure_ascii=False).replace("<", "\\u003c")
+    return shell(lang, g["title"], g["desc"], path, f"""<div class="wrap guide">
 <article>
-<header><p class="crumb"><a href="/">All problems</a> / <a href="/{g['cat']}/">{CATS[g['cat']][0]}</a></p>
+<header><p class="crumb"><a href="{lp('/', lang)}">{t["all"]}</a> / <a href="{lp('/' + g['cat'] + '/', lang)}">{cats[g['cat']][0]}</a></p>
 <h1>{html.escape(g['title'])}</h1>
-<dl class="facts"><div><dt>Time</dt><dd>{g['time']}</dd></div><div><dt>Administrator needed</dt><dd>{g['admin']}</dd></div><div><dt>Updated</dt><dd><time datetime="{UPDATED[0]}">{UPDATED[1]}</time></dd></div></dl></header>
+<dl class="facts"><div><dt>{t["time"]}</dt><dd>{g['time']}</dd></div><div><dt>{t["admin"]}</dt><dd>{g['admin']}</dd></div><div><dt>{t["updated"]}</dt><dd><time datetime="{UPDATED}">{T[lang]["date"]}</time></dd></div></dl></header>
 <div class="prose">{g['pre']}</div>
-<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">{word}{"s" if word == "Step" else "es"}, in order</h2><ol>{toc}</ol><p>{rule}</p></nav>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">{toc_title}</h2><ol>{toc}</ol><p>{rule}</p></nav>
 <div class="fixes">{fixes}</div>
 <div class="prose end">{g['post']}</div>
-<aside class="proof"><h2>How this guide was checked</h2><p>{inline(g['checked'])}</p><ul>{src}</ul>
-<p>Did a step not match your screen? <a href="{ISSUES}">Tell us</a>.</p></aside>
-<section class="related"><h2>More {CATS[g['cat']][0]} problems</h2>{related}</section>
+<aside class="proof"><h2>{t["proof"]}</h2><p>{inline(g['checked'])}</p><ul>{src}</ul>
+<p>{t["tell"]} <a href="{ISSUES}">{t["tell_link"]}</a>.</p></aside>
+<section class="related"><h2>{t["more"].format(c=cats[g['cat']][0])}</h2>{related}</section>
 </article></div>""", g["cat"], f'\n<script type="application/ld+json">{ld}</script>')
 
 
 PAGES = {
-    "about": ("About", f"What {NAME} is and how the guides are made.", f"""
-<p>{NAME} helps people fix everyday computer problems without technical knowledge. Each guide starts from what you see on the screen, puts the quickest and safest fix first, and tells you how to know whether it worked.</p>
+    "en": {
+        "about": ("About", "What Tech Fix Desk is and how the guides are made.", """
+<p>Tech Fix Desk helps people fix everyday computer problems without technical knowledge. Each guide starts from what you see on the screen, puts the quickest and safest fix first, and tells you how to know whether it worked.</p>
 <h2>How the guides are made</h2>
 <ul><li>The steps are based on Microsoft's published instructions, which are linked at the end of each guide.</li>
 <li>Each guide says what has been tried on a test PC and what has not.</li>
@@ -211,36 +326,87 @@ PAGES = {
 <h2>What we do not do</h2>
 <p>We do not offer remote support, and we never call or email anyone about problems on their computer. If someone does that in our name, it is a scam.</p>
 <h2>Corrections</h2>
-<p>Windows changes often. If a step does not match your screen, <a href="/contact.html">tell us</a> and we will correct the guide.</p>"""),
-    "contact": ("Contact", f"How to report an error in a guide or contact {NAME}.", f"""
+<p>Windows changes often. If a step does not match your screen, <a href="contact.html">tell us</a> and we will correct the guide.</p>"""),
+        "contact": ("Contact", "How to report an error in a guide.", f"""
 <p>To report an error, suggest a guide or ask a question, <a href="{ISSUES}">open an issue on our GitHub page</a>. You need a free GitHub account.</p>
 <p>Include the name of the guide, the number of the fix, and what you see on your screen.</p>
 <div class="warn"><strong>Careful</strong><p>Issues are public. Do not include passwords, product keys, email addresses or other personal details.</p></div>"""),
-    "privacy": ("Privacy and cookies", f"What data {NAME} handles, and how cookies and advertising work.", f"""
-<p>Last updated: {UPDATED[1]}</p>
+        "privacy": ("Privacy and cookies", "What data Tech Fix Desk handles, and how cookies and advertising work.", f"""
+<p>Last updated: 27 December 2026</p>
 <h2>What we collect</h2>
-<p>We do not ask you to register, we have no contact forms, and we do not use analytics. At the moment, this site sets no cookies. The search box on the home page works inside your browser and sends nothing.</p>
+<p>We do not ask you to register, we have no contact forms, and we do not use analytics. At the moment, this site sets no cookies. The search box on the home page works inside your browser and sends nothing. The language and theme buttons store your choice on your device only.</p>
 <h2>Hosting</h2>
 <p>The site is hosted on GitHub Pages. GitHub may record technical data such as your IP address to run and protect its service. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
 <h2>Advertising</h2>
 <p>We plan to pay for this site with ads from Google AdSense. When ads are active:</p>
 <ul><li>Third-party vendors, including Google, use cookies to serve ads based on your earlier visits to this and other websites.</li>
-<li>Google's advertising cookies let Google and its partners show you ads based on those visits.</li>
 <li>You can turn off personalised ads in <a href="https://adssettings.google.com">Google Ads Settings</a>, or read <a href="https://policies.google.com/technologies/partner-sites">how Google uses this data</a>.</li>
 <li>Visitors in the European Economic Area, the UK and Switzerland will be asked for consent before advertising cookies are used.</li></ul>
 <h2>Links and messages</h2>
 <p>Links to other websites follow the privacy rules of those sites. Messages you leave on our GitHub page are public and are handled by GitHub.</p>
 <h2>Your rights</h2>
-<p>Depending on where you live, you may have the right to see, correct or delete personal data about you. We hold none ourselves. For questions, use the <a href="/contact.html">contact page</a>.</p>"""),
-    "terms": ("Terms of use", f"Conditions for using {NAME}.", f"""
-<p>Last updated: {UPDATED[1]}</p>
+<p>Depending on where you live, you may have the right to see, correct or delete personal data about you. We hold none ourselves. For questions, use the <a href="contact.html">contact page</a>.</p>"""),
+        "terms": ("Terms of use", "Conditions for using Tech Fix Desk.", f"""
+<p>Last updated: 27 December 2026</p>
 <h2>Use the guides with care</h2>
 <p>The guides are general information. Computers differ, and a step that is right for most may not suit yours. Back up important files before you change system settings. On a computer that belongs to your employer or school, ask its IT department first.</p>
 <h2>No guarantee</h2>
 <p>We work to keep the guides correct, but we offer them as they are, without a guarantee that they will solve your problem. As far as the law allows, we are not responsible for loss that results from following them.</p>
 <h2>Names and content</h2>
 <p>Windows, Microsoft 365, Outlook, OneDrive and Teams are trademarks of Microsoft. Other names belong to their owners. You may link to and quote from our guides. Please do not republish them in full.</p>"""),
+    },
+    "es": {
+        "about": ("Acerca de", "Qué es Tech Fix Desk y cómo se hacen las guías.", """
+<p>Tech Fix Desk ayuda a resolver problemas cotidianos del ordenador sin conocimientos técnicos. Cada guía parte de lo que ves en pantalla, pone primero el arreglo más rápido y seguro, y te dice cómo saber si ha funcionado.</p>
+<h2>Cómo se hacen las guías</h2>
+<ul><li>Los pasos se basan en las instrucciones publicadas por Microsoft, enlazadas al final de cada guía.</li>
+<li>Cada guía indica qué se ha probado en un PC de prueba y qué no.</li>
+<li>Los pasos que borran algo o son difíciles de deshacer llevan un aviso antes de llegar a ellos.</li></ul>
+<h2>Lo que no hacemos</h2>
+<p>No ofrecemos soporte remoto ni llamamos ni escribimos a nadie por problemas en su ordenador. Si alguien lo hace en nuestro nombre, es una estafa.</p>
+<h2>Correcciones</h2>
+<p>Windows cambia a menudo. Si un paso no coincide con tu pantalla, <a href="contact.html">avísanos</a> y corregimos la guía.</p>"""),
+        "contact": ("Contacto", "Cómo avisar de un error en una guía.", f"""
+<p>Para avisar de un error, proponer una guía o hacer una pregunta, <a href="{ISSUES}">abre una incidencia en nuestra página de GitHub</a>. Necesitas una cuenta gratuita de GitHub.</p>
+<p>Indica el nombre de la guía, el número del arreglo y lo que ves en pantalla.</p>
+<div class="warn"><strong>Cuidado</strong><p>Las incidencias son públicas. No incluyas contraseñas, claves de producto, correos ni otros datos personales.</p></div>"""),
+        "privacy": ("Privacidad y cookies", "Qué datos gestiona Tech Fix Desk y cómo funcionan las cookies y la publicidad.", f"""
+<p>Última actualización: 27 de diciembre de 2026</p>
+<h2>Qué recogemos</h2>
+<p>No te pedimos que te registres, no tenemos formularios de contacto y no usamos analítica. De momento, este sitio no instala cookies. El buscador de la portada funciona en tu navegador y no envía nada. Los botones de idioma y de tema guardan tu elección solo en tu dispositivo.</p>
+<h2>Alojamiento</h2>
+<p>El sitio está alojado en GitHub Pages. GitHub puede registrar datos técnicos, como tu dirección IP, para prestar y proteger su servicio. Consulta la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad de GitHub</a>.</p>
+<h2>Publicidad</h2>
+<p>Pensamos financiar este sitio con anuncios de Google AdSense. Cuando los anuncios estén activos:</p>
+<ul><li>Proveedores externos, entre ellos Google, usan cookies para mostrar anuncios según tus visitas anteriores a este y otros sitios.</li>
+<li>Puedes desactivar los anuncios personalizados en <a href="https://adssettings.google.com">Configuración de anuncios de Google</a>, o leer <a href="https://policies.google.com/technologies/partner-sites">cómo usa Google estos datos</a>.</li>
+<li>A los visitantes del Espacio Económico Europeo, el Reino Unido y Suiza se les pedirá su consentimiento antes de usar cookies publicitarias.</li></ul>
+<h2>Enlaces y mensajes</h2>
+<p>Los enlaces a otros sitios siguen las normas de privacidad de cada uno. Los mensajes que dejes en nuestra página de GitHub son públicos y los gestiona GitHub.</p>
+<h2>Tus derechos</h2>
+<p>Según dónde vivas, puedes tener derecho a ver, corregir o borrar tus datos personales. Nosotros no guardamos ninguno. Para cualquier duda, usa la <a href="contact.html">página de contacto</a>.</p>"""),
+        "terms": ("Condiciones de uso", "Condiciones para usar Tech Fix Desk.", """
+<p>Última actualización: 27 de diciembre de 2026</p>
+<h2>Usa las guías con cuidado</h2>
+<p>Las guías son información general. Los ordenadores son distintos, y un paso que sirve a la mayoría puede no servir al tuyo. Haz una copia de tus archivos importantes antes de cambiar ajustes del sistema. En un ordenador de la empresa o del centro de estudios, consulta primero con informática.</p>
+<h2>Sin garantía</h2>
+<p>Trabajamos para mantener las guías correctas, pero las ofrecemos tal cual, sin garantía de que resuelvan tu problema. En la medida que permite la ley, no somos responsables de las pérdidas que resulten de seguirlas.</p>
+<h2>Nombres y contenido</h2>
+<p>Windows, Microsoft 365, Outlook, OneDrive y Teams son marcas de Microsoft. Los demás nombres pertenecen a sus titulares. Puedes enlazar a nuestras guías y citar fragmentos. No las republiques completas.</p>"""),
+    },
 }
+
+
+def static(lang, key):
+    title, desc, body = PAGES[lang][key]
+    return shell(lang, title, desc, f"/{key}.html", f'<div class="wrap page prose"><h1>{title}</h1>{body}</div>')
+
+
+def not_found(lang):
+    t = T[lang]
+    return shell(lang, t["notfound"], t["notfound"], "/404.html",
+                 f'<div class="wrap page prose"><h1>{t["notfound"]}</h1><p>{t["notfound_p"]} <a href="{lp("/", lang)}">{t["home_link"]}</a>.</p></div>',
+                 index=False)
 
 
 def write(rel, text):
@@ -251,41 +417,53 @@ def write(rel, text):
 
 
 def check(guides):
-    """Fails the build on broken internal links, leftovers or thin guides."""
+    """Fails the build on broken links, leftovers or incomplete guides."""
     for g in guides:
         assert len(g["fixes"]) >= 4 and g["src"], g["slug"]
         assert all('class="result"' in f[2] for f in g["fixes"]), f"{g['slug']}: a fix has no expected result"
-    pages = [p for p in glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True)]
+    pages = glob.glob(os.path.join(OUT, "**", "*.html"), recursive=True)
     for p in pages:
         with open(p, encoding="utf-8") as f:
             t = f.read()
         assert not re.search(r"\[(TU|tu-|DATE|ROLE)|\*\*|\[\[", t), f"leftover markup in {p}"
         ids = set(re.findall(r'id="([^"]+)"', t))
-        for href in re.findall(r'href="([^"]+)"', t):
+        for href in re.findall(r'(?:href|src)="([^"]+)"', t):
             if href.startswith("#"):
                 assert href[1:] in ids, (p, href)
-            elif not href.startswith("http"):
-                rel = href.split("?")[0]
-                target = os.path.join(OUT, rel[1:]) if rel[0] == "/" else os.path.join(os.path.dirname(p), rel)
-                assert os.path.exists(os.path.join(target, "index.html") if os.path.isdir(target) else target), (p, href)
+            elif href.startswith("/"):
+                target = os.path.join(OUT, href.split("#")[0].split("?")[0].lstrip("/"))
+                if target.endswith(os.sep) or os.path.isdir(target):
+                    target = os.path.join(target, "index.html")
+                assert os.path.exists(target), (p, href)
+            elif not href.startswith(("http", "mailto")):
+                rel = href.split("#")[0]
+                target = os.path.join(os.path.dirname(p), rel)
+                assert os.path.exists(target), (p, href)
     return len(pages)
 
 
 def main():
     guides = load()
-    for k in CATS:
-        shutil.rmtree(os.path.join(OUT, k), ignore_errors=True)
-        write(f"{k}/index.html", category(k, guides))
-    write("index.html", home(guides))
-    for g in guides:
-        write(f"{g['cat']}/{g['slug']}.html", guide(g, guides))
-    for k, (t, d, b) in PAGES.items():
-        write(f"{k}.html", shell(t, d, f"/{k}.html", f'<div class="wrap page prose"><h1>{t}</h1>{b}</div>'))
-    write("404.html", shell("Page not found", "This page does not exist.", "/404.html",
-          '<div class="wrap page prose"><h1>This page does not exist</h1><p>The address may have a typing error, or the guide has moved. <a href="/">Find your problem on the home page</a>.</p></div>', index=False))
-    urls = ["/"] + [f"/{k}/" for k in CATS] + [f"/{g['cat']}/{g['slug']}.html" for g in guides] + [f"/{k}.html" for k in PAGES]
+    for lang in LANGS:
+        base = "" if lang == "en" else "es"
+        if lang == "es":
+            shutil.rmtree(os.path.join(OUT, "es"), ignore_errors=True)
+        for k in CATS[lang]:
+            write(os.path.join(base, k, "index.html"), category(lang, k, guides))
+        write(os.path.join(base, "index.html"), home(lang, guides))
+        for g in guides:
+            if g["lang"] == lang:
+                write(os.path.join(base, g["cat"], g["slug"] + ".html"), guide(lang, g, guides))
+        for key in PAGES[lang]:
+            write(os.path.join(base, key + ".html"), static(lang, key))
+        write(os.path.join(base, "404.html"), not_found(lang))
+    urls = []
+    for lang in LANGS:
+        urls += [lp("/", lang)] + [lp(f"/{k}/", lang) for k in CATS[lang]]
+        urls += [lp(f"/{g['cat']}/{g['slug']}.html", lang) for g in guides if g["lang"] == lang]
+        urls += [lp(f"/{k}.html", lang) for k in PAGES[lang]]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{UPDATED[0]}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+          + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     print(len(guides), "guides,", check(guides), "pages, links OK")
 

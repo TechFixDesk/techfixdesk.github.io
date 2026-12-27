@@ -1,0 +1,442 @@
+@@ windows/printer-offline-windows-11
+short: La impresora sale sin conexión
+title: La impresora aparece sin conexión en Windows 11
+desc: Recupera una impresora sin conexión: revisa la conexión, vacía la cola, reinicia el servicio de impresión, corrige el puerto y vuelve a instalarla.
+time: De 5 a 30 minutos
+admin: Sí, para los arreglos 3 y 4
+words: imprimir cola atascado papel spooler puerto ip hp epson canon brother no imprime offline
+checked: Los comandos del servicio de impresión se ejecutaron en Windows 11 Pro (compilación 26300) y funcionaron. Los pasos del puerto y de la reinstalación vienen de las instrucciones de Microsoft y no se han probado con una impresora real.
+src: Solución de problemas de impresoras sin conexión en Windows|https://support.microsoft.com/es-es/windows/hardware/printer/troubleshooting-offline-printer-problems-in-windows
+src: Trabajos de impresión atascados en la cola|https://support.microsoft.com/es-es/windows/hardware/printer/fix-print-job-stuck-in-queue-errors-in-windows
+
+«Sin conexión» significa que Windows ha enviado un mensaje a la impresora y no ha recibido respuesta. Puede estar en reposo, en otra red Wi-Fi o en una dirección de red nueva que Windows no conoce. Sigue los arreglos en orden: los dos primeros resuelven la mayoría de los casos y no cambian nada en tu PC.
+
+== Antes de empezar
+- Mira la pantalla o las luces de la impresora. Resuelve primero cualquier aviso de papel atascado, falta de tinta o tapa abierta.
+- Fíjate en cómo se conecta: cable USB, Wi-Fi o a través de otro ordenador. El arreglo 4 es solo para impresoras de red.
+- Si otras personas usan la misma impresora, pregunta si les funciona. Si falla para todos, el problema es la impresora o la red, no tu PC.
+
+=> Reinicia la impresora y revisa la conexión | 3 min
+1. Apaga la impresora y desenchúfala. Espera 30 segundos, enchúfala y enciéndela.
+2. Espera a que termine de arrancar y las luces dejen de parpadear.
+3. Si es USB, desconecta el cable y conéctalo directamente al PC, no a un concentrador.
+4. Si es Wi-Fi, abre el menú de red en la pantalla de la impresora y mira el nombre de la red. Tiene que ser la misma que usa tu PC. Una red de invitados cuenta como otra distinta.
+5. Reinicia el PC e imprime una página.
+? La impresora ya no aparece sin conexión en **Configuración > Bluetooth y dispositivos > Impresoras y escáneres**.
+
+=> Vacía la cola y desactiva el modo sin conexión | 3 min
+Un documento dañado puede bloquear todos los que van detrás.
+1. Abre **Configuración > Bluetooth y dispositivos > Impresoras y escáneres** y selecciona tu impresora.
+2. Selecciona **Abrir cola de impresión**.
+3. Pulsa los tres puntos y luego **Cancelar todo**. Espera a que la lista se vacíe.
+4. Si la ventana tiene un menú **Impresora**, ábrelo y quita la marca de **Usar impresora sin conexión** y **Pausar impresión**.
+5. Vuelve a la página de la impresora y selecciona **Establecer como predeterminado**. Si no aparece el botón, desactiva **Permitir que Windows administre mi impresora predeterminada** en la página anterior.
+? La cola está vacía y una página de prueba nueva sale de la lista a los pocos segundos.
+
+=> Reinicia el servicio de impresión y vacía su carpeta | 5 min
+La cola de impresión es el servicio de Windows que pasa los documentos a la impresora. Si un trabajo no se cancela, detén el servicio, borra los archivos atascados y vuelve a iniciarlo.
+! Esto borra todos los documentos que esperan para imprimirse, en todas las impresoras de este PC. Los archivos originales no se tocan.
+1. Abre Inicio, escribe `cmd`, haz clic derecho en **Símbolo del sistema** y elige **Ejecutar como administrador**.
+2. Detén el servicio:
+```
+net stop spooler
+```
+3. Borra los trabajos en espera:
+```
+del /q "%systemroot%\System32\spool\PRINTERS\*.*"
+```
+4. Inicia el servicio otra vez:
+```
+net start spooler
+```
+? El último comando responde que el servicio se ha iniciado correctamente. Si ves «Acceso denegado», la ventana no se abrió como administrador.
+
+=> Corrige la dirección de red de la impresora | 10 min
+Un router puede dar una dirección nueva a la impresora después de reiniciarse, y Windows sigue enviando las páginas a la antigua. Salta este arreglo si la impresora es USB.
+1. Busca la dirección IP actual en la pantalla de la impresora, normalmente en Red o Estado de la Wi-Fi. Muchas también imprimen un informe de red. Se parece a `192.168.1.45`.
+2. En **Impresoras y escáneres**, selecciona la impresora y luego **Propiedades de impresora**.
+3. Abre la pestaña **Puertos**. La fila marcada es la que se usa. Compara su dirección con la que has apuntado.
+4. Si son distintas, selecciona **Agregar puerto**, después **Standard TCP/IP Port** y **Puerto nuevo**. Escribe la dirección actual y termina el asistente.
+5. Comprueba que el puerto nuevo está marcado y pulsa **Aplicar**.
+6. Para que no vuelva a pasar, reserva esa dirección para la impresora en el router. Busca «reserva DHCP» o «IP estática».
+? **Imprimir página de prueba**, en la pestaña **General**, imprime una página.
+
+=> Quita la impresora y vuelve a añadirla | 10 min
+1. En **Impresoras y escáneres**, selecciona la impresora, luego **Quitar**, y confirma.
+2. Reinicia el PC.
+3. Vuelve a la misma página y pulsa **Agregar dispositivo**, junto a **Agregar una impresora o un escáner**.
+4. Selecciona tu impresora cuando aparezca. Si no aparece, instala el programa desde la web del fabricante para tu modelo exacto.
+! En un PC con procesador ARM, como muchos Copilot+ PC, el instalador del fabricante puede fallar. Usa **Agregar dispositivo**.
+? La impresora nueva imprime una página de prueba.
+
+== Si sigue sin conexión
+Conecta la impresora de red por USB, aunque sea para una página. Si imprime, la impresora funciona y el fallo está en la Wi-Fi: repite la configuración de red desde la propia impresora. Si tampoco imprime por USB en otro ordenador, contacta con el fabricante.
+
+@@ windows/windows-update-stuck
+short: Windows Update se atasca o falla
+title: Windows Update se queda atascado o falla una y otra vez
+desc: Arregla una actualización de Windows que se detiene en un porcentaje o falla en cada reinicio: libera espacio, restablece la caché y repara el sistema.
+time: De 15 minutos a 1 hora
+admin: Sí, para los arreglos 3 y 4
+words: actualizacion actualizar 0x80070005 0x800f081f 0x80073712 error descarga instalando porcentaje pendiente reinicio
+checked: El restablecimiento de la caché del arreglo 3 se ejecutó en Windows 11 Pro (compilación 26300) y funcionó. Los comandos de reparación del arreglo 4 vienen de las instrucciones de Microsoft y no se han ejecutado hasta el final.
+src: Recursos adicionales de Windows Update|https://learn.microsoft.com/es-es/troubleshoot/windows-client/installing-updates-features-roles/additional-resources-for-windows-update
+src: Liberar espacio para actualizaciones de Windows|https://support.microsoft.com/es-es/windows/deployment/updates-lifecycle/free-up-space-for-windows-updates
+
+Una actualización descarga archivos en una caché, los comprueba y los instala durante un reinicio. Si uno está dañado o el disco está lleno, se detiene o se deshace. Estos arreglos van del más rápido al más completo.
+
+== Antes de empezar
+- Dale tiempo. Una actualización grande puede quedarse mucho rato en el mismo porcentaje. Si la luz del disco parpadea, no la interrumpas.
+- No apagues el PC mientras la pantalla pida que no lo hagas.
+- Enchufa el portátil.
+- Abre **Configuración > Windows Update > Historial de actualizaciones** y apunta el código de error que aparece junto a la actualización fallida.
+
+=> Reinicia y usa el solucionador de problemas | 10 min
+1. Selecciona **Inicio > Inicio/Apagado > Reiniciar**. Elige Reiniciar, no Apagar.
+2. Abre **Configuración > Sistema > Solucionar problemas > Otros solucionadores de problemas**.
+3. Pulsa **Ejecutar** junto a **Windows Update** y sigue las instrucciones.
+4. Ve a **Configuración > Windows Update** y pulsa **Buscar actualizaciones**.
+? La actualización pasa del punto en el que se detenía.
+
+=> Libera espacio en el disco de Windows | 10 min
+Según Microsoft, las actualizaciones mensuales suelen necesitar de 2 a 3 GB libres o más, y las anuales, de 6 a 11 GB o más.
+1. Abre **Configuración > Sistema > Almacenamiento**.
+2. Selecciona **Recomendaciones de limpieza**, revisa cada grupo y limpia lo que no necesites.
+3. Desconecta las memorias USB y tarjetas que no uses.
+4. Vuelve a intentar la actualización.
+? La página Almacenamiento muestra más espacio libre del que pide la actualización.
+
+=> Restablece la caché de actualizaciones | 10 min
+Windows descarta los archivos descargados y los vuelve a bajar. No quita actualizaciones ya instaladas ni archivos personales.
+1. Abre Inicio, escribe `cmd`, haz clic derecho en **Símbolo del sistema** y elige **Ejecutar como administrador**.
+2. Detén los dos servicios que usan la caché:
+```
+net stop wuauserv
+net stop bits
+```
+3. Cambia el nombre de la carpeta, para poder volver atrás si hace falta:
+```
+ren %systemroot%\SoftwareDistribution SoftwareDistribution.old
+```
+4. Inicia los servicios otra vez:
+```
+net start wuauserv
+net start bits
+```
+5. Reinicia el PC y busca actualizaciones. La primera búsqueda tarda más de lo normal.
+! Si `net stop` dice que el servicio no se ha iniciado, es normal: continúa. Si `ren` responde «Acceso denegado», el servicio ha vuelto a arrancar solo: repite el paso 2 y ejecuta `ren` enseguida.
+? Windows crea una carpeta `SoftwareDistribution` nueva. Cuando todo funcione, puedes borrar `SoftwareDistribution.old` para recuperar su espacio.
+
+=> Repara los archivos de Windows | 30 min
+DISM repara la copia de Windows de la que salen las reparaciones. Después, SFC usa esa copia para sustituir los archivos dañados. Ejecútalos en este orden.
+1. En la misma ventana de administrador, ejecuta:
+```
+DISM /Online /Cleanup-Image /RestoreHealth
+```
+2. Espera a que diga que la operación se completó correctamente. Necesita internet y puede detenerse varios minutos en un mismo porcentaje.
+3. Después, ejecuta:
+```
+sfc /scannow
+```
+4. Reinicia el PC y vuelve a intentar la actualización.
+? SFC termina diciendo que no encontró infracciones de integridad, o que encontró archivos dañados y los reparó. Si dice que no pudo reparar algunos, reinicia y ejecuta los dos comandos una vez más.
+
+== Si la actualización sigue fallando
+Busca en la web de Microsoft el código de error que apuntaste junto con el número de la actualización, que empieza por KB. Si solo falla una, descárgala del Catálogo de Microsoft Update e instálala a mano. Si fallan todas, haz una copia de tus archivos antes de intentar una instalación de reparación.
+
+@@ windows/windows-slow-startup-apps
+short: El PC va lento al iniciar sesión
+title: Windows 11 va lento después de iniciar sesión
+desc: Descubre qué frena tu PC al arrancar: desactiva aplicaciones de inicio, localiza el proceso que usa el disco o la memoria, libera espacio y busca malware.
+time: De 15 a 30 minutos
+admin: No
+words: arranque inicio lento tarda 100% disco memoria administrador tareas congelado
+src: Sugerencias para mejorar el rendimiento del PC en Windows|https://support.microsoft.com/es-es/windows/experience/performance-optimization/tips-to-improve-pc-performance-in-windows
+
+Al iniciar sesión, todas las aplicaciones que arrancan con Windows compiten a la vez por el disco y la memoria. El escritorio aparece, pero cada clic tarda segundos. Mide primero y cambia una sola cosa cada vez, para saber cuál ha servido.
+
+== Antes de empezar
+- Reinicia y cronometra desde que escribes el PIN hasta que puedes abrir el navegador. Apúntalo.
+- Si empezó después de una actualización grande, deja el PC encendido una hora. Windows trabaja en segundo plano después de actualizarse.
+
+=> Desactiva las aplicaciones que arrancan con Windows | 5 min
+1. Pulsa [[Ctrl]] + [[Mayús]] + [[Esc]] para abrir el Administrador de tareas.
+2. Selecciona **Aplicaciones de arranque** a la izquierda. En algunas versiones se llama **Aplicaciones de inicio**.
+3. Pulsa la columna **Impacto de inicio** para ver primero las más pesadas.
+4. Haz clic derecho en una que no necesites enseguida y elige **Deshabilitar**. Los chats, las tiendas de juegos, la música y los actualizadores son buenos candidatos.
+5. Reinicia y vuelve a cronometrar.
+! No desactives el antivirus ni las entradas del panel táctil, el audio o la tarjeta gráfica. Si no reconoces un nombre, haz clic derecho y elige **Buscar en línea** antes de decidir.
+? Las aplicaciones desactivadas siguen abriéndose con normalidad cuando tú las abres.
+
+=> Descubre qué está usando el PC | 5 min
+1. Abre el Administrador de tareas y selecciona **Procesos**.
+2. Pulsa el título de la columna **Disco**, espera medio minuto y mira los primeros. Repite con **Memoria** y **CPU**.
+3. Si una aplicación se queda siempre arriba, ciérrala y mira si el PC se recupera. Después actualízala o desinstálala.
+4. Si **Memoria** supera el 85 % con pocos programas abiertos, cierra primero pestañas del navegador. Si siempre está así, el PC necesita más memoria para el uso que le das.
+? Sin nada abierto, la columna Disco baja casi al 0 % a los pocos minutos de iniciar sesión.
+
+=> Haz sitio en el disco de Windows | 10 min
+Windows necesita espacio libre para sus archivos temporales. Un disco casi lleno lo frena todo.
+1. Abre **Configuración > Sistema > Almacenamiento** y mira cuánto está ocupado en la unidad C.
+2. Selecciona **Recomendaciones de limpieza** y quita lo que no necesites.
+3. Activa el **Sensor de almacenamiento** para que Windows lo haga con regularidad.
+? La unidad C tiene al menos 15 o 20 GB libres. Hay más formas en [la guía para liberar espacio](disk-full.html).
+
+=> Revisa el modo de energía | 2 min
+1. Abre **Configuración > Sistema > Inicio/apagado y batería**, o **Energía** en un PC de sobremesa.
+2. En **Modo de energía**, elige **Equilibrado** o **Mejor rendimiento**.
+3. En un portátil, prueba también con el cargador conectado. Algunos bajan la velocidad con batería.
+? El PC va igual con batería y enchufado, o ya sabes que la causa era el ahorro de energía.
+
+=> Busca malware | 15 min
+1. Abre **Seguridad de Windows** desde Inicio.
+2. Selecciona **Protección contra virus y amenazas** y luego **Opciones de examen**.
+3. Elige **Examen completo** y pulsa **Examinar ahora**. Puedes seguir usando el PC, aunque irá más lento.
+? El examen termina sin amenazas actuales.
+
+== Si sigue lento
+Abre el Administrador de tareas, selecciona **Rendimiento** y luego tu disco. Si pone **HDD**, es un disco mecánico. Cambiarlo por un SSD suele notarse más que cualquier ajuste. Si ya es un SSD, apunta qué proceso sigue ocupado y busca ese nombre.
+
+@@ windows/disk-full
+short: La unidad C está llena
+title: La unidad C está llena: cómo liberar espacio sin riesgos
+desc: Libera espacio en la unidad C de Windows 11 sin borrar nada importante: limpieza recomendada, archivos grandes, versiones antiguas de Windows y OneDrive.
+time: De 15 a 40 minutos
+admin: Solo para borrar archivos antiguos de Windows
+words: poco espacio disco lleno sensor almacenamiento limpiar temporales windows.old ssd barra roja
+src: Administrar el espacio con el Sensor de almacenamiento|https://support.microsoft.com/es-es/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense
+src: Eliminar la versión anterior de Windows|https://support.microsoft.com/es-es/windows/deployment/install-upgrade/delete-your-previous-version-of-windows
+
+Un disco de Windows lleno impide las actualizaciones, cierra programas y vuelve lento el PC. La idea es quitar primero lo que Windows puede volver a crear, y dejar tus archivos para el final.
+
+== Antes de empezar
+- Mira cuánto espacio tienes ahora en **Configuración > Sistema > Almacenamiento**.
+- Revisa si quieres conservar algo de la Papelera o de Descargas. Las dos aparecen en las listas de limpieza.
+- No borres nunca a mano archivos de `C:\Windows`, `C:\Program Files` ni `C:\ProgramData`.
+
+=> Usa la limpieza de Windows | 10 min
+1. En **Configuración > Sistema > Almacenamiento**, selecciona **Recomendaciones de limpieza**.
+2. Abre cada grupo. **Archivos temporales** es seguro para casi todo el mundo.
+3. Quita la marca de **Descargas** si no has revisado esa carpeta.
+4. Pulsa el botón de limpiar de cada grupo.
+5. Vuelve atrás y abre **Archivos temporales** para ver más categorías, como los de optimización de distribución y las miniaturas.
+? Sube la cifra de espacio libre que aparece en la parte de arriba.
+
+=> Quita la versión anterior de Windows | 10 min
+Después de una actualización grande, Windows guarda la versión anterior por si quieres volver. Puede ocupar muchos gigas. Normalmente la borra sola a los 10 días.
+! Después de esto no podrás volver a la versión anterior. Hazlo solo si el PC funciona bien desde la actualización.
+1. En **Configuración > Sistema > Almacenamiento**, abre **Recomendaciones de limpieza** o **Archivos temporales**.
+2. Marca **Instalaciones anteriores de Windows**. También puede llamarse **Versión anterior de Windows**. Si no aparece, no hay nada que quitar.
+3. Pulsa **Quitar archivos**.
+? La carpeta `C:\Windows.old` ya no existe.
+
+=> Encuentra los archivos y programas más grandes | 10 min
+1. Abre **Configuración > Aplicaciones > Aplicaciones instaladas** y ordena por **Tamaño**.
+2. Desinstala los juegos y programas que ya no uses, con los tres puntos de cada uno.
+3. Abre el Explorador de archivos, entra en **Este equipo > C:** y haz clic en el cuadro de búsqueda.
+4. Escribe esto y pulsa Entrar:
+```
+System.Size:>4GB
+```
+5. Windows muestra los archivos de más de 4 GB. Mira en qué carpeta está cada uno. Pasa a otro disco los vídeos, copias e imágenes de disco que reconozcas.
+! No toques `pagefile.sys`, `hiberfil.sys` ni `swapfile.sys`. Los gestiona Windows.
+? Has movido o quitado los pocos elementos que más ocupaban.
+
+=> Deja los archivos de OneDrive solo en la nube | 5 min
+Si usas OneDrive, puedes seguir viendo los archivos en el PC sin que ocupen espacio.
+1. Abre el Explorador de archivos y entra en tu carpeta de OneDrive.
+2. Haz clic derecho en una carpeta que abras poco y elige **Liberar espacio**.
+3. El icono pasa a ser una nube. Los archivos se descargan de nuevo al abrirlos, así que en ese momento necesitarás internet.
+! No uses Eliminar para esto. Si borras un archivo en la carpeta de OneDrive, también se borra de la nube.
+? La carpeta muestra nubes y sube el espacio libre.
+
+=> Deja que Windows lo mantenga limpio | 2 min
+1. En **Configuración > Sistema > Almacenamiento**, activa el **Sensor de almacenamiento**.
+2. Pulsa sobre el nombre **Sensor de almacenamiento** para ver sus opciones.
+3. Ponlo para que se ejecute cada mes, y pon **Descargas** en **Nunca** si guardas cosas ahí.
+? El Sensor de almacenamiento aparece como **Activado**.
+
+== Si el disco se vuelve a llenar
+Mira la página Almacenamiento una semana después y compara las categorías. La que haya crecido te dice dónde buscar. Si tu PC tiene un disco de 128 GB o menos, la solución duradera es un SSD más grande o un disco externo para fotos y vídeos.
+
+@@ windows/no-sound
+short: El PC no tiene sonido
+title: No hay sonido en Windows 11
+desc: Recupera el sonido en Windows 11: elige la salida correcta, revisa el mezclador, desactiva las mejoras, reinicia el servicio de audio y repara el controlador.
+time: De 5 a 20 minutos
+admin: Para los arreglos 4 y 5
+words: audio altavoces auriculares cascos silencio volumen realtek hdmi mudo no suena
+src: Solucionar problemas cuando no se reproduce sonido en Windows|https://support.microsoft.com/es-es/windows/hardware/audio/fix-audio-issues-when-no-sound-plays-from-speakers-or-headphones-in-windows
+src: Solucionar problemas de sonido en Windows|https://support.microsoft.com/es-es/windows/hardware/audio/fix-sound-or-audio-problems-in-windows
+
+Casi siempre que «no hay sonido», el altavoz no está roto. Windows está enviando el audio a otro dispositivo, como un monitor, una tele o unos auriculares guardados en un cajón. Empieza por ahí.
+
+== Antes de empezar
+- Pon un vídeo largo para oír el momento en que vuelva el sonido.
+- Revisa la rueda de volumen o el botón de silencio de los altavoces, los auriculares y el teclado.
+- Prueba los auriculares en un móvil. Si tampoco suenan, el problema son ellos.
+
+=> Envía el sonido al dispositivo correcto | 2 min
+1. Abre **Configuración > Sistema > Sonido**.
+2. En **Salida**, mira todos los dispositivos de la lista. Selecciona el que quieres oír.
+3. Sube **Volumen** y comprueba que el icono del altavoz no está tachado.
+4. Si hay varios nombres parecidos, ve probándolos uno a uno con el vídeo puesto.
+? Oyes el vídeo. Si ha bastado con esto, lo más probable es que conectar o quitar una pantalla cambiara el dispositivo.
+
+=> Revisa el volumen de la aplicación | 2 min
+Si una aplicación no suena y las demás sí, esta es la causa.
+1. En **Configuración > Sistema > Sonido**, abre **Mezclador de volumen**.
+2. Busca la aplicación. Solo aparece mientras está abierta.
+3. Sube su volumen y deja su dispositivo de salida en **Predeterminado**.
+4. En el navegador, haz clic derecho en la pestaña y comprueba que no está silenciada.
+? La aplicación sigue ahora el volumen del sistema.
+
+=> Desactiva las mejoras de audio | 3 min
+Los efectos añadidos por el controlador pueden bloquear el sonido.
+1. En **Configuración > Sistema > Sonido**, selecciona tu dispositivo de salida para abrir su página.
+2. Busca **Mejoras de audio** y elige **Desactivado**.
+3. En la misma página, pulsa **Probar** si está disponible.
+? Oyes el sonido de prueba.
+
+=> Reinicia el servicio de audio de Windows | 3 min
+1. Cierra las aplicaciones que usen sonido.
+2. Pulsa [[Win]] + [[R]], escribe `services.msc` y pulsa Entrar.
+3. Haz clic derecho en **Audio de Windows** y elige **Reiniciar**.
+4. Si Windows ofrece reiniciar otro servicio a la vez, acepta.
+5. Haz lo mismo con **Compilador de extremo de audio de Windows**.
+? Los dos servicios aparecen como **En ejecución** y el icono del volumen no tiene una cruz roja.
+
+=> Repara el controlador de sonido | 10 min
+1. Haz clic derecho en **Inicio** y elige **Administrador de dispositivos**.
+2. Despliega **Dispositivos de sonido, vídeo y juegos**.
+3. Si dejó de sonar después de una actualización, haz clic derecho en tu dispositivo y elige **Propiedades > Controlador > Revertir al controlador anterior**. El botón sale gris si no hay uno anterior.
+4. Si no, haz clic derecho, elige **Desinstalar dispositivo** y confirma. No te preocupes: Windows lo instala otra vez.
+5. Reinicia el PC y prueba.
+6. Si sigue sin sonar, descarga el controlador de audio de tu modelo exacto desde la web del fabricante.
+? El dispositivo aparece en la lista sin un triángulo amarillo.
+
+== Si sigue sin sonido
+Conecta unos auriculares USB o Bluetooth, que no usan el chip de sonido del PC. Si suenan, lo más probable es que esté dañado el sonido integrado o su conector. Unos auriculares USB o un pequeño adaptador lo resuelven por poco dinero.
+
+@@ windows/bluetooth-not-working
+short: El Bluetooth no conecta
+title: El Bluetooth ha desaparecido o no conecta en Windows 11
+desc: Arregla el Bluetooth en Windows 11: un interruptor que no aparece, un dispositivo que no se empareja o auriculares y ratones que se desconectan.
+time: De 5 a 25 minutos
+admin: Para el arreglo 4
+words: emparejar vincular auriculares raton teclado airpods desaparecido interruptor desconecta
+src: Solucionar problemas de Bluetooth en Windows|https://support.microsoft.com/es-es/windows/hardware/bluetooth/fix-bluetooth-problems-in-windows
+src: El Bluetooth ha desaparecido en Windows|https://support.microsoft.com/es-es/windows/hardware/bluetooth/fix-bluetooth-disappeared-in-windows
+
+Aquí hay dos problemas distintos. Si no encuentras el interruptor de Bluetooth, el PC ha perdido el contacto con su hardware: empieza por el arreglo 2. Si el interruptor está, pero un dispositivo no conecta, empieza por el arreglo 1.
+
+== Antes de empezar
+- Carga el dispositivo o cámbiale las pilas.
+- Apaga el Bluetooth de los móviles y tabletas con los que se haya emparejado. Muchos auriculares se conectan antes al último móvil y no hacen caso al PC.
+- Si el ratón o el teclado son Bluetooth, ten uno USB a mano. Perderás el control un momento.
+
+=> Quita el dispositivo y empareja de nuevo | 5 min
+1. Abre **Configuración > Bluetooth y dispositivos** y comprueba que **Bluetooth** está activado.
+2. Selecciona **Dispositivos**, busca el tuyo, pulsa sus tres puntos y elige **Quitar dispositivo**.
+3. Pon el dispositivo en modo de emparejamiento. En la mayoría, mantén pulsado el botón de encendido o de Bluetooth hasta que una luz parpadee rápido.
+4. Selecciona **Agregar dispositivo > Bluetooth** y elígelo en la lista.
+5. Si no aparece, ve a **Bluetooth y dispositivos > Dispositivos**, pon la **detección de dispositivos Bluetooth** en **Avanzada** y busca otra vez.
+? El dispositivo aparece como **Conectado**.
+
+=> Apaga el PC por completo | 3 min
+Reiniciar no basta para restablecer el hardware Bluetooth. Es lo primero que conviene hacer si ha desaparecido el interruptor.
+1. Guarda tu trabajo.
+2. Abre **Inicio > Inicio/Apagado**, mantén pulsada [[Mayús]] y elige **Apagar**.
+3. Con el PC apagado, espera un minuto. En un portátil, desconecta también el cargador.
+4. Enciéndelo y mira en **Configuración > Bluetooth y dispositivos**.
+5. Pulsa [[Win]] + [[A]] y comprueba que el **Modo avión** está desactivado.
+? El interruptor de Bluetooth ha vuelto.
+
+=> Usa el solucionador de problemas | 5 min
+1. Abre **Configuración > Sistema > Solucionar problemas > Otros solucionadores de problemas**.
+2. Pulsa **Ejecutar** junto a **Bluetooth** y sigue las instrucciones.
+? Informa de un problema corregido o dice que no encontró ninguno. En los dos casos, prueba otra vez el dispositivo.
+
+=> Actualiza o reinstala el controlador | 10 min
+1. Haz clic derecho en **Inicio** y elige **Administrador de dispositivos**.
+2. Despliega **Bluetooth**. El adaptador suele llevar Intel, Realtek, MediaTek o Qualcomm en el nombre.
+3. Haz clic derecho en él y elige **Actualizar controlador > Buscar controladores automáticamente**.
+4. Si no hay nada más nuevo, haz clic derecho otra vez, elige **Desinstalar dispositivo** y reinicia. Windows instala el controlador de nuevo.
+5. Abre **Configuración > Windows Update > Opciones avanzadas > Actualizaciones opcionales** e instala las de Bluetooth, controladores o firmware que haya.
+6. Si no existe el grupo **Bluetooth**, descarga el controlador para tu modelo desde la web del fabricante del PC.
+? El adaptador aparece sin un triángulo amarillo.
+
+=> Elimina interferencias | 2 min
+Si el dispositivo conecta, pero se corta:
+1. Acércalo a menos de un metro del PC y prueba.
+2. Desconecta los discos y concentradores USB 3.0 que estén cerca del dispositivo o del adaptador. Los mal apantallados pueden interferir.
+3. Si usas un adaptador Bluetooth USB pequeño, pásalo a un puerto delantero o a un cable alargador corto.
+? La conexión se mantiene estable varios minutos.
+
+== Si el Bluetooth sigue sin funcionar
+Empareja el dispositivo con un móvil. Si allí también falla, el averiado es el dispositivo. Si funciona, lo más probable es que falle el Bluetooth del PC. Un adaptador USB cuesta poco y evita una reparación. Antes de usarlo, deshabilita el integrado en el Administrador de dispositivos.
+
+@@ windows/blue-screen
+short: Pantalla azul o negra con un código
+title: Pantalla azul en Windows 11: cómo encontrar la causa
+desc: Qué hacer tras un código de detención de Windows: apúntalo, deshaz cambios recientes, usa el modo seguro y revisa controladores, sistema, memoria y disco.
+time: De 20 minutos a 1 hora
+admin: Sí
+words: bsod pantallazo azul bloqueo codigo detencion critical process died memory management reinicia modo seguro negra
+src: Reinicios inesperados y errores de código de detención en Windows|https://support.microsoft.com/es-es/windows/experience/performance-optimization/troubleshooting-windows-unexpected-restarts-and-stop-code-errors
+
+Windows muestra esta pantalla y se reinicia cuando encuentra un problema con el que no puede seguir de forma segura. Las versiones recientes de Windows 11 pueden mostrarla en negro. Un fallo aislado rara vez es grave. Si se repite, suele venir de un controlador, de un componente nuevo, de la memoria o de un disco que falla.
+
+== Antes de empezar
+- Haz ahora una copia de tus archivos importantes, mientras el PC todavía arranca. Si falla el disco, este es el paso que cuenta.
+- Haz una foto de la pantalla. Necesitas el código, por ejemplo `MEMORY_MANAGEMENT`, y el nombre del archivo que falló, si aparece.
+- Piensa en qué cambió los días anteriores: un dispositivo, un controlador, un programa o una actualización.
+
+=> Deshaz el último cambio | 10 min
+1. Apaga el PC y desconecta todo menos la pantalla, el teclado, el ratón y la corriente.
+2. Enciéndelo. Si ya no falla, conecta los dispositivos de uno en uno hasta que vuelva el problema.
+3. Abre **Configuración > Aplicaciones > Aplicaciones instaladas**, ordena por fecha y desinstala lo que añadiste justo antes del primer fallo.
+4. Si empezó tras una actualización, abre **Configuración > Windows Update > Historial de actualizaciones > Desinstalar actualizaciones**.
+? El PC aguanta más tiempo del que antes tardaba en fallar.
+
+=> Entra en modo seguro si Windows no aguanta encendido | 10 min
+El modo seguro carga solo los controladores básicos. Si ahí el PC es estable, la culpa es de un controlador o un programa, no del hardware.
+! Si la unidad está cifrada, Windows puede pedir la clave de recuperación de BitLocker. Búscala desde otro dispositivo en account.microsoft.com, en tus dispositivos, o pídela a tu departamento de informática.
+1. Si llegas a la pantalla de inicio de sesión, pulsa el icono de encendido, mantén pulsada [[Mayús]] y elige **Reiniciar**.
+2. Si no llegas, apaga el PC con el botón en cuanto Windows empiece a cargar. Repítelo dos o tres veces y se abrirá la pantalla de recuperación.
+3. Elige **Solucionar problemas > Opciones avanzadas > Configuración de inicio > Reiniciar**.
+4. Pulsa [[4]] para el modo seguro, o [[5]] para el modo seguro con internet.
+? Ves «Modo seguro» en las esquinas de la pantalla. Reinicia con normalidad para salir.
+
+=> Repara el controlador | 15 min
+1. Haz clic derecho en **Inicio** y elige **Administrador de dispositivos**.
+2. Busca un triángulo amarillo. Mira también en **Adaptadores de pantalla** y **Adaptadores de red**, que son causas frecuentes.
+3. Haz clic derecho en el dispositivo y elige **Propiedades > Controlador**.
+4. Si los fallos son recientes, elige **Revertir al controlador anterior**. Si está gris, instala el controlador actual del fabricante del PC o de la tarjeta gráfica.
+? Ningún dispositivo muestra avisos y los fallos desaparecen.
+
+=> Repara los archivos de Windows | 30 min
+1. Abre Inicio, escribe `cmd`, haz clic derecho en **Símbolo del sistema** y elige **Ejecutar como administrador**.
+2. Ejecuta estos comandos, uno después del otro, y espera a que termine cada uno:
+```
+DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow
+```
+3. Reinicia el PC.
+? SFC no encuentra infracciones de integridad, o dice que reparó los archivos.
+
+=> Comprueba la memoria y el disco | 30 min
+1. Guarda tu trabajo, pulsa [[Win]] + [[R]], escribe `mdsched.exe` y pulsa Entrar.
+2. Elige **Reiniciar ahora y comprobar si existen problemas**. La prueba se hace antes de que arranque Windows y el resultado aparece al iniciar sesión.
+3. Para revisar el disco sin cambiar nada, abre el Símbolo del sistema como administrador y ejecuta:
+```
+chkdsk C: /scan
+```
+4. Si la prueba de memoria encuentra errores, apaga el PC y prueba con un solo módulo cada vez, si tu PC lo permite.
+? Las dos pruebas terminan sin errores. Cualquier error de memoria significa que hay que cambiar ese módulo.
+
+== Consulta el historial de fallos
+Pulsa [[Win]] + [[R]], escribe `perfmon /rel` y pulsa Entrar. El Monitor de confiabilidad muestra un calendario con una cruz roja en cada fallo. Compara esos días con lo que se instaló en ellos: la coincidencia suele señalar la causa.
+
+== Cuándo pedir ayuda
+Si falla también en modo seguro, o si las pruebas de memoria o disco dan errores, es probable que el problema sea de hardware. Lleva el PC a un técnico con el código, la foto y las fechas. Si está en garantía, contacta con el fabricante antes de abrirlo.

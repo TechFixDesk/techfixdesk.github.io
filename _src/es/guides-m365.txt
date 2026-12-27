@@ -1,0 +1,292 @@
+@@ microsoft-365/outlook-stuck-connecting
+short: Outlook no se conecta
+title: Outlook se queda en «Intentando conectarse»
+desc: Arregla Outlook cuando muestra Intentando conectarse, Desconectado o Trabajando sin conexión: prueba el correo web, el modo sin conexión, los complementos y el perfil.
+time: De 10 a 40 minutos
+admin: No
+words: correo email desconectado sin conexion enviar recibir contraseña perfil ost complemento clasico nuevo
+src: No puedo enviar ni recibir mensajes en Outlook (en inglés)|https://support.microsoft.com/en-us/outlook/i-can-t-send-or-receive-messages-in-outlook
+
+La barra inferior de Outlook dice **Intentando conectarse**, **Desconectado** o **Trabajando sin conexión**, y deja de llegar correo. Tus mensajes están a salvo en el servidor. Se trata de averiguar por qué este programa no llega hasta él.
+
+== Antes de empezar
+- Averigua qué Outlook tienes. El clásico tiene una pestaña **Archivo** arriba a la izquierda. El nuevo no. Los arreglos 1 a 3 sirven para los dos, salvo donde se indica. El 4 y el 5 son solo para el clásico.
+- Si tienes mensajes escritos en la Bandeja de salida, copia su texto en otro sitio antes de cambiar el perfil.
+
+=> Prueba tu cuenta en el navegador | 2 min
+1. Abre `outlook.office.com` si la cuenta es de trabajo o de estudios, o `outlook.com` si es personal.
+2. Inicia sesión y envíate un mensaje.
+3. Si la web también falla, consulta el estado del servicio y tu espacio. Con el almacenamiento de Microsoft lleno no puedes enviar ni recibir.
+? El correo funciona en el navegador. Eso demuestra que la cuenta está bien y el problema es de este PC, así que continúa.
+
+=> Sal del modo sin conexión | 1 min
+En el Outlook clásico, basta un clic para dejarlo sin conexión sin darte cuenta.
+1. Abre la pestaña **Enviar y recibir**.
+2. Mira **Trabajar sin conexión**, a la derecha. Si está resaltado, púlsalo una vez.
+3. Pulsa **Enviar y recibir todas las carpetas**.
+4. En el Outlook nuevo, abre la pestaña **Vista** y pulsa **Sincronizar**.
+? La barra inferior dice que estás conectado o que todas las carpetas están actualizadas.
+
+=> Inicia sesión otra vez | 5 min
+Si cambiaste la contraseña hace poco, puede que Outlook esté pidiendo la nueva detrás de otra ventana.
+1. Minimiza todas las ventanas y busca un cuadro de inicio de sesión.
+2. Cierra Outlook. Abre el Administrador de tareas con [[Ctrl]] + [[Mayús]] + [[Esc]] y finaliza **Microsoft Outlook** si sigue ahí.
+3. Desconecta la VPN y abre Outlook de nuevo.
+4. En el clásico, ve a **Archivo > Cuenta de Office**, cierra sesión y vuelve a iniciarla.
+? Outlook pide la contraseña nueva una vez y se conecta.
+
+=> Arranca sin complementos | 10 min
+Solo para el Outlook clásico. Los complementos de otras empresas se cargan con Outlook y pueden bloquearlo.
+1. Cierra Outlook, pulsa [[Win]] + [[R]], escribe esto y pulsa Entrar:
+```
+outlook.exe /safe
+```
+2. Si ahora se conecta, la causa es un complemento. Ve a **Archivo > Opciones > Complementos**.
+3. Abajo, junto a **Complementos COM**, pulsa **Ir**.
+4. Apunta cuáles están marcados, desmárcalos todos y reinicia Outlook con normalidad.
+5. Actívalos de uno en uno, reiniciando cada vez, hasta que vuelva el problema. Deja ese desactivado.
+? Outlook se conecta en modo normal sin el complemento defectuoso.
+
+=> Crea un perfil nuevo | 15 min
+Solo para el Outlook clásico. El perfil guarda los ajustes de tu cuenta. Crear uno es más rápido que reparar el dañado.
+! El correo de Microsoft 365, Outlook.com y otras cuentas de servidor se descarga otra vez. El de un archivo `.pst` local o una cuenta POP antigua existe solo en tu PC. Si tienes alguno, no borres el perfil antiguo.
+1. Cierra Outlook. Abre el **Panel de control**, busca **Correo** y abre **Correo (Microsoft Outlook)**.
+2. Selecciona **Mostrar perfiles > Agregar** y ponle un nombre, como `Nuevo`.
+3. Escribe tu dirección de correo y sigue los pasos.
+4. En **Usar siempre este perfil**, elige el nuevo.
+5. Abre Outlook y deja que descargue el correo. Un buzón grande tarda un rato.
+? Outlook se conecta con el perfil nuevo. Conserva el antiguo hasta estar seguro de que no falta nada.
+
+== Si sigue sin conectarse
+Si la cuenta es de trabajo, envía a informática el resultado de cada arreglo y el texto exacto de la barra inferior. Mientras tanto, sigue trabajando en el navegador. Si es personal, el Outlook nuevo o la web te dan acceso al correo mientras investigas.
+
+@@ microsoft-365/onedrive-sync-stuck
+short: OneDrive no termina de sincronizar
+title: OneDrive se queda sincronizando
+desc: Haz que OneDrive vuelva a sincronizar: encuentra el archivo que lo bloquea, corrige nombres y rutas largas, revisa el espacio y restablécelo sin perder archivos.
+time: De 10 a 30 minutos
+admin: No
+words: sincronizacion pendiente procesando cambios nube icono cruz roja restablecer lleno ruta larga
+src: Restablecer OneDrive|https://support.microsoft.com/es-es/onedrive/reset-onedrive
+src: Restricciones y limitaciones de OneDrive y SharePoint|https://support.microsoft.com/es-es/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint
+
+OneDrive va procesando tus archivos uno tras otro. Un nombre que no acepta, un archivo abierto en otro programa o una cuenta llena pueden parar toda la fila. Busca lo que la bloquea antes de restablecer nada.
+
+== Antes de empezar
+- Abre `onedrive.com` en el navegador y comprueba si están tus archivos más recientes.
+- Copia a una carpeta fuera de OneDrive cualquier archivo importante que no se haya sincronizado.
+- Si has añadido miles de archivos, puede tardar horas. Mira si baja el número de los que faltan.
+
+=> Lee lo que te dice OneDrive | 3 min
+1. Pulsa la nube de OneDrive junto al reloj. Si no la ves, pulsa antes la flecha pequeña.
+2. Lee el mensaje de arriba. Una cruz roja o un triángulo indican qué archivo tiene el problema.
+3. Si el icono muestra una pausa, púlsalo y elige **Reanudar la sincronización**.
+4. Pulsa el engranaje, luego **Configuración > Cuenta**, y mira el espacio usado. Con la cuenta llena no se sube nada.
+? Ya sabes en qué caso estás: en pausa, sin espacio, un archivo concreto o ningún aviso.
+
+=> Corrige los nombres que no acepta | 5 min
+1. Busca estos caracteres en el nombre del archivo y de sus carpetas, y cámbialos:
+```
+" * : < > ? / \ |
+```
+2. Quita los espacios al principio o al final del nombre.
+3. Acorta las rutas largas. La ruta completa en OneDrive puede tener hasta 400 caracteres, y muchas carpetas anidadas con nombres largos llegan al límite.
+4. Los archivos `.tmp` y los que empiezan por `~$` no se sincronizan. Son temporales, así que no te preocupes por ellos.
+? El aviso desaparece después de cambiar el nombre.
+
+=> Cierra los archivos abiertos y haz una pausa | 5 min
+1. Cierra Word, Excel, Outlook y cualquier programa que tenga abiertos archivos de OneDrive.
+2. Pulsa el icono de OneDrive, el engranaje, y luego **Pausar sincronización > 2 horas**.
+3. Espera medio minuto, ábrelo otra vez y elige **Reanudar la sincronización**.
+? La lista de archivos empieza a avanzar.
+
+=> Restablece OneDrive | 10 min
+El restablecimiento rehace la lista de archivos de la aplicación. Microsoft indica que no se pierden archivos ni datos.
+! Si habías elegido sincronizar solo algunas carpetas, tendrás que elegirlas de nuevo.
+1. Pulsa [[Win]] + [[R]], pega esto y pulsa Entrar:
+```
+%localappdata%\Microsoft\OneDrive\onedrive.exe /reset
+```
+2. Si Windows no lo encuentra, usa esto otro:
+```
+C:\Program Files\Microsoft OneDrive\onedrive.exe /reset
+```
+3. El icono desaparece. Espera dos minutos.
+4. Si no vuelve, abre Inicio, escribe `OneDrive` y ábrelo.
+5. Deja el PC encendido. OneDrive comprueba todos los archivos y puede tardar mucho.
+? El icono vuelve y, al terminar, dice que tus archivos están sincronizados.
+
+=> Desvincula el PC y vuelve a vincularlo | 10 min
+1. En **Configuración > Cuenta** de OneDrive, elige **Desvincular este PC**. Los archivos que solo están en la nube desaparecen de la carpeta, pero siguen en línea.
+2. Inicia sesión de nuevo cuando lo pida.
+3. Elige la misma carpeta de antes y confirma que quieres usarla. Así evitas una segunda copia de todo.
+? Un archivo de prueba guardado en el PC aparece en onedrive.com.
+
+== Si sigue atascado
+Mira cuántos archivos sincronizas. Microsoft recomienda no pasar de 300 000 en total para que vaya bien. Usa **Configuración > Cuenta > Elegir carpetas** para dejar fuera los archivos antiguos. Si la cuenta es de trabajo, tu administrador puede ver si una directiva bloquea ese tipo de archivo.
+
+@@ microsoft-365/teams-camera-not-working
+short: Teams no muestra mi cámara
+title: La cámara no funciona en Microsoft Teams
+desc: Haz que funcione la cámara en Teams: revisa la tapa, los permisos de Windows, otras aplicaciones, el dispositivo elegido y el controlador.
+time: De 5 a 20 minutos
+admin: Para el arreglo 5
+words: webcam video pantalla negra no se encuentra camara reunion zoom privacidad
+src: La cámara no funciona (Microsoft Q&A, en inglés)|https://learn.microsoft.com/en-us/answers/questions/5981203/camera-is-not-working
+
+Si tienes una reunión en unos minutos, entra desde el navegador en `teams.microsoft.com` o desde el móvil, y vuelve luego a esta guía. Si tienes tiempo, averigua primero si la cámara falla en todas partes o solo en Teams.
+
+== Antes de empezar
+- Mira la propia cámara. Muchos portátiles tienen una tapa deslizante, o una tecla con una cámara que la apaga.
+- Si es USB, conéctala directamente al PC, no a un concentrador ni a una pantalla.
+
+=> Prueba la cámara fuera de Teams | 2 min
+1. Cierra Teams del todo: haz clic derecho en su icono junto al reloj y elige **Salir**.
+2. Abre Inicio, escribe `Cámara` y abre la aplicación **Cámara**.
+? Si te ves, la cámara funciona: ve a los arreglos 3 y 4. Si ves un error o la imagen en negro, ve a los arreglos 2 y 5.
+
+=> Da permiso a las aplicaciones | 2 min
+1. Abre **Configuración > Privacidad y seguridad > Cámara**.
+2. Activa **Acceso a la cámara** y el permiso para que las aplicaciones accedan a ella.
+3. Baja hasta el final y activa el permiso para las **aplicaciones de escritorio**. Es el que más se olvida.
+4. Si Microsoft Teams aparece en la lista, desactívalo y vuelve a activarlo.
+! Si los interruptores están grises y mencionan tu organización, solo puede cambiarlos informática.
+? La aplicación Cámara muestra imagen.
+
+=> Cierra otras aplicaciones que la usen | 3 min
+1. Cierra Zoom, Google Meet, WhatsApp, OBS y las pestañas con videollamadas.
+2. Mira los iconos junto al reloj por si algún programa sigue abierto.
+3. Si la luz de la cámara sigue encendida con todo cerrado, reinicia el PC.
+4. Abre Teams antes que nada y prueba.
+? La luz de la cámara se enciende solo cuando la usa Teams.
+
+=> Elige la cámara en Teams | 3 min
+1. En Teams, pulsa los tres puntos junto a tu foto y luego **Configuración > Dispositivos**.
+2. En **Cámara**, abre la lista y elige la tuya. A veces está seleccionada por error una base, una pantalla o una cámara virtual.
+3. Mira la vista previa.
+4. Si está en negro, abre **Configuración > Aplicaciones > Aplicaciones instaladas** en Windows, busca **Microsoft Teams**, pulsa los tres puntos, **Opciones avanzadas** y **Reparar**. Si no basta, pulsa **Restablecer** e inicia sesión de nuevo.
+? Te ves en la vista previa. En una reunión, el botón de la cámara no aparece tachado.
+
+=> Repara el controlador de la cámara | 10 min
+1. Haz clic derecho en **Inicio** y elige **Administrador de dispositivos**.
+2. Despliega **Cámaras**. En algunos PC está en **Dispositivos de imagen**.
+3. Si el icono tiene una flecha hacia abajo, haz clic derecho y elige **Habilitar dispositivo**.
+4. Si no, haz clic derecho en la cámara, elige **Desinstalar dispositivo** y después **Acción > Buscar cambios de hardware**. Windows la instala otra vez.
+5. Abre **Configuración > Windows Update > Opciones avanzadas > Actualizaciones opcionales** e instala los controladores de cámara que haya.
+? La cámara aparece sin avisos y funciona en la aplicación Cámara.
+
+== Si la cámara no está en el Administrador de dispositivos
+Mira si está desactivada en la BIOS del PC o en la aplicación del fabricante, como Lenovo Vantage o MyASUS. Si tampoco aparece ahí, puede estar desconectada o rota por dentro. Una cámara USB te salva la reunión de hoy.
+
+@@ microsoft-365/teams-notifications-missing
+short: Teams no me avisa
+title: Microsoft Teams no muestra notificaciones
+desc: Recupera los avisos de Teams: revisa tu estado, el modo No molestar, los permisos de Windows, los chats silenciados y los ajustes de Teams.
+time: De 5 a 15 minutos
+admin: No
+words: avisos banner sonido mensaje llamada silenciado no molestar concentracion alertas
+src: Notificaciones y No molestar en Windows|https://support.microsoft.com/es-es/windows/notificaciones-y-no-molestar-en-windows-feeca47f-0baf-5680-16f0-8801db1a8466
+
+Un mensaje de Teams pasa por tres puertas antes de que lo veas: tu estado en Teams, los ajustes de notificación de Teams y los de Windows. Si una está cerrada, llega en silencio.
+
+== Antes de empezar
+- Pide a un compañero que te escriba cuando se lo digas. Un mensaje que te envías tú no sirve para probar.
+- Deja Teams en segundo plano mientras pruebas. No muestra avisos de un chat que ya tienes abierto.
+
+=> Revisa tu estado | 1 min
+1. En Teams, pulsa tu foto.
+2. Si el estado es **No molestar** o **Presentando**, púlsalo y elige **Disponible** o **Restablecer estado**.
+? Tu foto muestra una marca verde y aparece el mensaje de prueba.
+
+=> Desactiva No molestar en Windows | 2 min
+1. Pulsa [[Win]] + [[N]]. Si la campana de arriba indica que **No molestar** está activado, púlsala para quitarlo.
+2. Abre **Configuración > Sistema > Notificaciones**.
+3. Abre la opción que activa **No molestar** automáticamente y mira sus reglas. Windows puede activarlo a ciertas horas, al duplicar la pantalla o con una aplicación a pantalla completa.
+4. Quita las reglas que no quieras, o añade Teams a las notificaciones prioritarias.
+? La campana junto al reloj no tiene el símbolo de dormir.
+
+=> Permite los avisos de Teams en Windows | 2 min
+1. En **Configuración > Sistema > Notificaciones**, comprueba que **Notificaciones** está activado.
+2. Busca **Microsoft Teams** en la lista y actívalo. Si no está, abre Teams y pide antes un mensaje de prueba.
+3. Pulsa el nombre para ver sus opciones. Activa **Mostrar banners de notificación** y el sonido al llegar una notificación.
+? Aparece un aviso en la esquina de la pantalla cuando llega el mensaje.
+
+=> Revisa los ajustes dentro de Teams | 5 min
+1. En Teams, pulsa los tres puntos junto a tu foto y luego **Configuración > Notificaciones y actividad**.
+2. Comprueba en la parte de arriba que las notificaciones no están silenciadas.
+3. En chats, menciones y llamadas, elige una opción que incluya **banner**.
+4. Activa los sonidos que quieras.
+5. Si solo calla una conversación, haz clic derecho en ella en la lista de chats. Si el menú ofrece activar el audio o dejar de silenciarla, púlsalo.
+6. En un canal, pulsa sus tres puntos y abre las notificaciones del canal. Muchos solo avisan cuando alguien te menciona.
+? El mensaje de prueba muestra un aviso y suena.
+
+=> Reinicia y restablece Teams | 5 min
+1. Haz clic derecho en el icono de Teams junto al reloj y elige **Salir**. No basta con cerrar la ventana.
+2. Abre Teams otra vez y prueba.
+3. Si no cambia nada, abre **Configuración > Aplicaciones > Aplicaciones instaladas > Microsoft Teams** en Windows, pulsa los tres puntos, **Opciones avanzadas** y **Restablecer**. Tendrás que iniciar sesión de nuevo.
+? Los avisos llegan después de iniciar sesión.
+
+== Si llegan al móvil y no al PC
+Teams puede retener los avisos del móvil mientras usas el PC. Si pasa lo contrario, es señal de que los bloquea Windows: repite con calma los arreglos 2 y 3. En un PC del trabajo, puede que tu organización controle las notificaciones, así que pregunta a informática.
+
+@@ microsoft-365/recover-unsaved-office-file
+short: Cerré Word o Excel sin guardar
+title: Recupera un archivo de Word o Excel sin guardar
+desc: Recupera un archivo de Word, Excel o PowerPoint que cerraste sin guardar, o una versión anterior de uno que guardaste encima por error.
+time: De 5 a 20 minutos
+admin: No
+words: documento perdido autorrecuperacion autoguardado borrado sobrescrito historial versiones powerpoint asd bloqueo
+src: Recuperar una versión anterior de un archivo de Office (en inglés)|https://support.microsoft.com/en-us/office/collab-files/recover-an-earlier-version-of-an-office-file
+src: Recuperar archivos y documentos de Word (en inglés)|https://support.microsoft.com/en-us/word/recover-your-word-files-and-documents
+
+Office guarda copias temporales mientras trabajas. La forma de recuperar la tuya depende de lo que pasó: nunca lo guardaste, el programa se cerró solo o guardaste encima de una versión buena. Hazlo pronto, porque esas copias no duran siempre.
+
+== Antes de empezar
+- No empieces un documento largo ni limpies archivos temporales hasta haber buscado.
+- Recuerda a qué hora trabajaste por última vez y algunas palabras del texto. Te ayudarán a reconocer la copia correcta.
+- Cuando la encuentres, guárdala enseguida con otro nombre.
+
+=> Nunca lo guardaste | 5 min
+1. Abre Word, Excel o PowerPoint con un archivo en blanco.
+2. Ve a **Archivo > Información**.
+3. Selecciona **Administrar documento** y luego **Recuperar documentos sin guardar**. En Excel es **Administrar libro > Recuperar libros no guardados**. En PowerPoint, **Administrar presentación**.
+4. Ordena la lista por fecha y abre el más reciente.
+5. Pulsa **Guardar como** en la barra de arriba y elige una carpeta normal.
+? Tu texto está ahí y el archivo tiene un nombre. Pueden faltar los últimos minutos.
+
+=> El programa o el PC se cerró solo | 5 min
+1. Abre otra vez el mismo programa.
+2. Busca el panel **Recuperación de documentos** a la izquierda. Cada entrada muestra una hora.
+3. Abre primero la más reciente. Revísala y guárdala con otro nombre.
+4. Si no lo tienes claro, cierra el panel y elige ver los archivos más tarde. No elijas quitarlos.
+? El archivo recuperado contiene tu último trabajo.
+
+=> Guardaste encima de la versión buena | 5 min
+Si el archivo está en OneDrive o SharePoint, el servicio conserva versiones anteriores.
+1. Abre el archivo, pulsa su nombre en la barra de título y elige **Historial de versiones**. También puedes ir a **Archivo > Información > Historial de versiones**.
+2. Selecciona una anterior al error. Se abre en otra ventana.
+3. Copia lo que necesites o pulsa **Restaurar**.
+4. Si el archivo solo está en el PC, haz clic derecho en él en el Explorador y abre **Mostrar más opciones > Restaurar versiones anteriores**. La lista está vacía si no tenías activado el Historial de archivos o los puntos de restauración.
+? Ha vuelto el texto anterior.
+
+=> Busca los archivos temporales | 10 min
+1. En el programa de Office, ve a **Archivo > Opciones > Guardar** y copia la ubicación de los archivos de autorrecuperación.
+2. Pégala en la barra de direcciones del Explorador de archivos y pulsa Entrar.
+3. Mira también en esta carpeta:
+```
+%localappdata%\Microsoft\Office\UnsavedFiles
+```
+4. Ordena por fecha. Las copias de Word terminan en `.asd`; las de Excel, en `.xlsb` o `.xar`.
+5. Copia el archivo al escritorio. Ábrelo desde el programa con **Archivo > Abrir**, eligiendo ver todos los archivos.
+! Si pulsaste **No guardar** al cerrar un archivo que ya habías guardado antes, puede que Office borrase su copia. Mira en las carpetas de todos modos.
+? Puedes abrir la copia y leer tu texto.
+
+=> No pierdas el siguiente | 3 min
+1. Guarda los archivos nuevos en OneDrive y comprueba que **Autoguardado**, arriba a la izquierda, está activado.
+2. Para los archivos del PC, ve a **Archivo > Opciones > Guardar**.
+3. Pon la autorrecuperación cada 5 minutos o menos.
+4. Marca la opción de conservar la última versión autorrecuperada cuando se cierra sin guardar.
+? **Autoguardado** aparece activado, o el intervalo muestra el número nuevo.
+
+== Si no aparece nada
+Piensa si se lo enviaste a alguien o lo abriste desde un correo: la copia puede estar en Enviados o en Descargas. Mira en la Papelera de reciclaje y en la de onedrive.com. Si el documento merece un gasto, deja de usar el PC y consulta a un servicio de recuperación de datos, porque cada archivo nuevo puede escribirse encima del antiguo.

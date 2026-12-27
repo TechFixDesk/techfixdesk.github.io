@@ -1,0 +1,209 @@
+@@ wifi/wifi-keeps-disconnecting-windows-11
+short: La Wi-Fi se corta
+title: La Wi-Fi se desconecta sola en Windows 11
+desc: Evita los cortes de Wi-Fi en Windows 11: averigua si falla el PC o el router, desactiva el ahorro de energía, cambia de banda y repara el controlador.
+time: De 10 a 40 minutos
+admin: Para los arreglos 3 a 5
+words: inalambrica cortes reconecta inestable señal administracion energia netsh desconecta
+src: Solucionar problemas de conexión Wi-Fi en Windows|https://support.microsoft.com/es-es/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows
+
+Cuando la Wi-Fi se corta y vuelve, o el router ha perdido al PC, o el PC ha apagado su propia Wi-Fi para ahorrar energía. El primer paso te dice cuál de los dos, para que no pierdas tiempo con el equivocado.
+
+== Antes de empezar
+- Cuando se corte en el PC, mira un móvil conectado a la misma Wi-Fi. Si también se queda sin internet, ve directo al arreglo 2: el problema es el router.
+- Si usas una VPN, desconéctala y prueba sin ella.
+- Ten a mano la contraseña de la Wi-Fi.
+
+=> Mide los cortes | 15 min
+1. Busca la dirección de tu router. Abre el Símbolo del sistema desde Inicio y ejecuta:
+```
+ipconfig | findstr /i "puerta"
+```
+2. Envía mensajes continuos a esa dirección. Cambia el número por el tuyo:
+```
+ping -t 192.168.1.1
+```
+3. Abre otro Símbolo del sistema y haz lo mismo con una dirección de internet:
+```
+ping -t 8.8.8.8
+```
+4. Espera a que haya un corte y mira las dos ventanas. Pulsa [[Ctrl]] + [[C]] para parar.
+? Si las dos muestran «Tiempo de espera agotado», el PC perdió el router: sigue con el arreglo 3. Si solo lo hace la segunda, la Wi-Fi está bien y se cortó internet: usa el arreglo 2.
+
+=> Reinicia el módem y el router | 5 min
+1. Desenchufa el router, y también el módem si es otro aparato.
+2. Espera al menos 30 segundos.
+3. Enchufa primero el módem y espera a que sus luces dejen de parpadear. Después enchufa el router.
+4. Espera unos minutos y conéctate otra vez.
+5. Si el PC ve dos redes del mismo router, una de 2,4 GHz y otra de 5 GHz, prueba la otra. La de 5 GHz es más rápida y está menos saturada. La de 2,4 GHz llega más lejos.
+? La conexión aguanta más tiempo que antes.
+
+=> Impide que Windows apague el adaptador | 3 min
+1. Haz clic derecho en **Inicio** y elige **Administrador de dispositivos**.
+2. Despliega **Adaptadores de red** y haz doble clic en el que lleve Wi-Fi, Wireless o 802.11 en el nombre.
+3. Abre la pestaña **Administración de energía**.
+4. Quita la marca de **Permitir que el equipo apague este dispositivo para ahorrar energía** y pulsa **Aceptar**.
+! Muchos portátiles recientes no tienen esta pestaña. Es normal: pasa al siguiente arreglo.
+? La Wi-Fi sigue activa cuando no tocas el PC y también después de suspenderlo.
+
+=> Olvida la red y restablece sus ajustes | 10 min
+! `ipconfig /release` te desconecta hasta que termine `/renew`. No lo uses en un ordenador que controles a distancia. Si pusiste una dirección IP fija a mano, apúntala antes: el restablecimiento la borra.
+1. Abre **Configuración > Red e Internet > Wi-Fi > Administrar redes conocidas**.
+2. Selecciona tu red y elige **Olvidar**. Conéctate de nuevo con la contraseña.
+3. Si se sigue cortando, abre el Símbolo del sistema como administrador y ejecuta estos comandos en orden:
+```
+netsh winsock reset
+netsh int ip reset
+ipconfig /release
+ipconfig /renew
+ipconfig /flushdns
+```
+4. Reinicia el PC.
+? Te conectas después de reiniciar y ya no hay cortes.
+
+=> Repara el controlador de Wi-Fi | 10 min
+1. En **Administrador de dispositivos > Adaptadores de red**, haz clic derecho en el adaptador Wi-Fi y elige **Propiedades > Controlador**.
+2. Si los cortes empezaron tras una actualización, elige **Revertir al controlador anterior**.
+3. Si está gris, descarga el controlador Wi-Fi de tu modelo desde la web del fabricante del PC. Hazlo antes del paso 4, mientras tengas internet.
+4. Haz clic derecho en el adaptador, elige **Desinstalar dispositivo** y reinicia. Windows lo instala otra vez.
+5. Instala el controlador que descargaste.
+? El adaptador no muestra avisos y la conexión es estable.
+
+== Si se sigue cortando
+Lleva el PC junto al router. Si ahí es estable, la señal es débil donde sueles usarlo: pon el router en un lugar despejado o añade un punto de red mallada. Si se corta incluso al lado del router y los demás aparatos van bien, un adaptador Wi-Fi USB es una forma barata de confirmar que falla el integrado.
+
+@@ wifi/connected-no-internet
+short: Conectado, pero sin internet
+title: La Wi-Fi dice que está conectada, pero no hay internet
+desc: Arregla «Sin Internet» en Windows 11 con la Wi-Fi conectada: revisa el router, las páginas de acceso, la VPN, el proxy, el DNS y los ajustes de red.
+time: De 5 a 30 minutos
+admin: Para los arreglos 4 y 5
+words: sin internet protegida globo dns limitado hotel proxy vpn 169.254
+src: Solucionar problemas de conexión Wi-Fi en Windows|https://support.microsoft.com/es-es/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows
+
+El PC llega al router, pero más allá no responde nadie. Un globo en lugar del símbolo de la Wi-Fi significa lo mismo. El fallo puede estar en tu operador, en el router o en un ajuste del PC. Compruébalos en ese orden.
+
+== Antes de empezar
+- Abre una web en un móvil con la misma Wi-Fi y los datos desactivados. Si tampoco va, solo te servirá el arreglo 1.
+- En un hotel, un aeropuerto o una cafetería, ve primero al arreglo 2.
+
+=> Reinicia el router | 5 min
+1. Desenchufa el módem y el router. Espera al menos 30 segundos.
+2. Enchufa el módem, espera a que las luces queden fijas y enchufa el router.
+3. A los pocos minutos, prueba en el móvil y en el PC.
+4. Si no va en ninguno, mira si hay una luz roja o naranja de internet y consulta con los datos del móvil si tu operador tiene una avería.
+? Las webs se abren en el móvil. Si allí van y en el PC no, continúa.
+
+=> Abre la página de acceso de una red pública | 2 min
+Las redes públicas suelen bloquearlo todo hasta que aceptas sus condiciones.
+! No escribas nunca la contraseña de tu correo en una de estas páginas. Las auténticas piden un número de habitación, un código o un clic.
+1. Abre un navegador y ve a esta dirección. No va cifrada, así que la red puede mostrar su propia página:
+```
+http://neverssl.com
+```
+2. Inicia sesión o acepta las condiciones.
+3. Si no aparece nada, olvida la red, conéctate otra vez y espera la ventana.
+? Se abren las webs normales.
+
+=> Desactiva la VPN y el proxy | 3 min
+Una VPN o un proxy que ha dejado de funcionar bloquea todo el tráfico.
+1. Desconecta cualquier VPN y cierra su aplicación.
+2. Abre **Configuración > Red e Internet > Proxy**.
+3. En la opción de usar un servidor proxy, comprueba que está desactivado. Deja activada la detección automática de la configuración.
+4. Revisa la fecha y la hora en **Configuración > Hora e idioma > Fecha y hora**. Una fecha equivocada impide abrir webs seguras.
+! En un ordenador del trabajo, consulta con informática antes de cambiar el proxy.
+? Se abren las webs. En ese caso, actualiza o reinstala la VPN.
+
+=> Averigua si falla el DNS | 5 min
+El DNS convierte nombres como microsoft.com en direcciones. Cuando falla, todo parece roto aunque la conexión funcione.
+1. Abre el Símbolo del sistema como administrador y ejecuta:
+```
+ping 8.8.8.8
+```
+2. Después, ejecuta:
+```
+ping microsoft.com
+```
+3. Si el primero funciona y el segundo dice que no encuentra el host, el problema es el DNS. Borra las respuestas guardadas:
+```
+ipconfig /flushdns
+```
+4. Si sigue fallando, abre **Configuración > Red e Internet > Wi-Fi**, entra en las propiedades de tu red y pulsa **Editar** junto a la asignación del servidor DNS.
+5. Elige **Manual**, activa **IPv4** y escribe `1.1.1.1` como preferido y `8.8.8.8` como alternativo. Guarda.
+! Las redes de trabajo y de centros de estudio suelen necesitar su propio DNS. En ellas, déjalo en automático.
+? `ping microsoft.com` muestra una dirección entre corchetes. No importa si se agota el tiempo de espera: algunos sitios no contestan.
+
+=> Restablece los ajustes de red | 10 min
+! El restablecimiento de red del paso 3 borra todas las contraseñas Wi-Fi guardadas, y puede que tengas que configurar otra vez la VPN. Ten la contraseña a mano.
+1. En el Símbolo del sistema como administrador, ejecuta:
+```
+netsh winsock reset
+netsh int ip reset
+ipconfig /release
+ipconfig /renew
+```
+2. Reinicia el PC y prueba.
+3. Si no funciona, abre **Configuración > Red e Internet > Configuración de red avanzada > Restablecimiento de red** y pulsa **Restablecer ahora**.
+? `ipconfig` muestra una dirección que no empieza por `169.254`. Ese rango significa que el router no le dio ninguna dirección al PC.
+
+== Si sigue sin haber internet
+Conecta el PC a la zona Wi-Fi de tu móvil. Si ahí funciona, el PC está bien y el fallo está entre él y el router: mira si el router lo bloquea o ha llegado a su límite de dispositivos. Si tampoco funciona, busca un antivirus con su propio cortafuegos y desactívalo un minuto para probar.
+
+@@ wifi/slow-wifi
+short: La Wi-Fi va lenta
+title: Wi-Fi lenta: encuentra el cuello de botella
+desc: Averigua por qué va lenta la Wi-Fi en tu PC: prueba con cable, compara bandas, mueve el router, detén descargas y revisa la velocidad del adaptador.
+time: De 15 a 40 minutos
+admin: No
+words: velocidad internet lento 5ghz 2.4ghz canal buffering router mesh repetidor
+src: Solucionar problemas de conexión Wi-Fi en Windows|https://support.microsoft.com/es-es/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows
+
+Una Wi-Fi lenta tiene tres causas posibles: la línea de internet, el tramo inalámbrico o algo del PC que consume la conexión. Tres pruebas cortas te dicen cuál es.
+
+== Antes de empezar
+- Mira en la factura qué velocidad pagas. Está en Mbps.
+- Detén las descargas y los vídeos de toda la casa mientras pruebas.
+- Usa siempre la misma web de medición y repite cada prueba dos veces.
+
+=> Mide en tres sitios | 10 min
+1. Haz una prueba de velocidad donde sueles usar el PC. Apunta la descarga.
+2. Lleva el PC a la habitación del router y repite.
+3. Si puedes, conecta el PC al router con un cable de red y haz la tercera prueba.
+? Compara las cifras. Si también va lenta por cable, es la línea o el router: llama a tu operador con los datos. Si va rápida por cable y lenta en toda la Wi-Fi, usa el arreglo 2. Si va rápida junto al router y lenta en tu habitación, usa el arreglo 3.
+
+=> Usa la banda más rápida | 5 min
+1. Conéctate a la Wi-Fi y abre **Configuración > Red e Internet > Wi-Fi**, y luego las propiedades de tu red.
+2. Busca la banda de red y la velocidad del vínculo.
+3. Si la banda es 2,4 GHz y estás cerca del router, conéctate a la red de 5 GHz. Algunos routers usan el mismo nombre para las dos. En ese caso, busca en el router una opción llamada «band steering» o «smart connect».
+4. Si el router y el PC admiten 6 GHz, es la mejor opción dentro de la misma habitación.
+? La banda es de 5 GHz o 6 GHz y la velocidad del vínculo supera la de tu línea.
+
+=> Coloca mejor el router | 10 min
+1. Ponlo en un lugar despejado, en alto y hacia el centro de la casa. No dentro de un armario ni detrás de la tele.
+2. Aléjalo de microondas, teléfonos inalámbricos, objetos grandes de metal y peceras.
+3. Cuenta las paredes entre el router y el PC. El ladrillo y el hormigón son los que más señal quitan, sobre todo a 5 GHz.
+4. Si una habitación siempre va lenta, pon un punto de red mallada a medio camino, no dentro de ella. Solo puede repetir una señal que le llegue bien.
+? La velocidad en tu sitio habitual sube después del cambio.
+
+=> Elige un canal libre | 5 min
+En un bloque de pisos, muchos routers comparten el mismo canal.
+1. Abre el Símbolo del sistema y muestra las redes que te rodean:
+```
+netsh wlan show networks mode=bssid
+```
+2. Mira el **Canal** de las redes con más **Señal**.
+3. Entra en tu router. La dirección y la contraseña suelen estar en una etiqueta debajo.
+4. En 2,4 GHz, usa el canal 1, 6 u 11, el que tenga menos vecinos fuertes. Esos tres no se solapan.
+5. En 5 GHz, el modo automático suele ser lo correcto.
+! Las versiones recientes de Windows pueden pedirte que actives la ubicación para usar este comando. Después puedes desactivarla.
+? La velocidad ya no cae por la noche, cuando los vecinos están en casa.
+
+=> Descubre qué usa la conexión | 5 min
+1. Pulsa [[Ctrl]] + [[Mayús]] + [[Esc]], selecciona **Procesos** y ordena por **Red**.
+2. Detén lo que más consuma, como copias en la nube, descargas de juegos o actualizaciones.
+3. Abre **Configuración > Windows Update > Opciones avanzadas > Optimización de distribución** y desactiva las descargas de otros PC de internet si no quieres compartir tu conexión.
+4. Desconecta la VPN y prueba otra vez. Una VPN siempre resta algo de velocidad.
+? Sin nada en marcha, la columna **Red** se queda cerca del 0 %.
+
+== Si sigue lenta
+Prueba un móvil y el PC juntos en el mismo sitio. Si el móvil va mucho más rápido, el adaptador del PC es antiguo o su controlador no está al día. En el Símbolo del sistema, `netsh wlan show interfaces` muestra el tipo de radio: 802.11n es un estándar antiguo; 802.11ac y 802.11ax son más nuevos. Un adaptador USB es una mejora sencilla.
