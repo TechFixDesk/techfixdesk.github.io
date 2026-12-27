@@ -59,7 +59,7 @@ Un router puede dar una dirección nueva a la impresora después de reiniciarse,
 4. Si son distintas, selecciona **Agregar puerto**, después **Standard TCP/IP Port** y **Puerto nuevo**. Escribe la dirección actual y termina el asistente.
 5. Comprueba que el puerto nuevo está marcado y pulsa **Aplicar**.
 6. Para que no vuelva a pasar, reserva esa dirección para la impresora en el router. Busca «reserva DHCP» o «IP estática».
-? **Imprimir página de prueba**, en la pestaña **General**, imprime una página.
+? En la pestaña **General**, al pulsar **Imprimir página de prueba** sale una hoja.
 
 => Quita la impresora y vuelve a añadirla | 10 min
 1. En **Impresoras y escáneres**, selecciona la impresora, luego **Quitar**, y confirma.
@@ -317,7 +317,7 @@ Los efectos añadidos por el controlador pueden bloquear el sonido.
 => Repara el controlador de sonido | 10 min
 1. Haz clic derecho en **Inicio** y elige **Administrador de dispositivos**.
 2. Despliega **Dispositivos de sonido, vídeo y juegos**.
-3. Si dejó de sonar después de una actualización, haz clic derecho en tu dispositivo y elige **Propiedades > Controlador > Revertir al controlador anterior**. El botón sale gris si no hay uno anterior.
+3. Si dejó de sonar después de una actualización, haz clic derecho en tu dispositivo y elige **Propiedades > Controlador > Revertir al controlador anterior**. El botón aparece en gris si no hay uno anterior.
 4. Si no, haz clic derecho, elige **Desinstalar dispositivo** y confirma. No te preocupes: Windows lo instala otra vez.
 5. Reinicia el PC y prueba.
 6. Si sigue sin sonar, descarga el controlador de audio de tu modelo exacto desde la web del fabricante.

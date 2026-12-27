@@ -47,7 +47,7 @@ ping -t 8.8.8.8
 ? La Wi-Fi sigue activa cuando no tocas el PC y también después de suspenderlo.
 
 => Olvida la red y restablece sus ajustes | 10 min
-! `ipconfig /release` te desconecta hasta que termine `/renew`. No lo uses en un ordenador que controles a distancia. Si pusiste una dirección IP fija a mano, apúntala antes: el restablecimiento la borra.
+! `ipconfig /release` te deja sin red hasta que termine `/renew`. No lo uses en un ordenador que controles a distancia. Si pusiste una dirección IP fija a mano, apúntala antes: el restablecimiento la borra.
 1. Abre **Configuración > Red e Internet > Wi-Fi > Administrar redes conocidas**.
 2. Selecciona tu red y elige **Olvidar**. Conéctate de nuevo con la contraseña.
 3. Si se sigue cortando, abre el Símbolo del sistema como administrador y ejecuta estos comandos en orden:
@@ -191,7 +191,7 @@ En un bloque de pisos, muchos routers comparten el mismo canal.
 ```
 netsh wlan show networks mode=bssid
 ```
-2. Mira el **Canal** de las redes con más **Señal**.
+2. Mira el **canal** y la **señal** de las redes que aparecen.
 3. Entra en tu router. La dirección y la contraseña suelen estar en una etiqueta debajo.
 4. En 2,4 GHz, usa el canal 1, 6 u 11, el que tenga menos vecinos fuertes. Esos tres no se solapan.
 5. En 5 GHz, el modo automático suele ser lo correcto.

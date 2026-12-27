@@ -162,7 +162,7 @@ Si tienes una reunión en unos minutos, entra desde el navegador en `teams.micro
 
 => Elige la cámara en Teams | 3 min
 1. En Teams, pulsa los tres puntos junto a tu foto y luego **Configuración > Dispositivos**.
-2. En **Cámara**, abre la lista y elige la tuya. A veces está seleccionada por error una base, una pantalla o una cámara virtual.
+2. En **Cámara**, abre la lista y elige la tuya. A veces se selecciona por error una base, una pantalla o una cámara virtual.
 3. Mira la vista previa.
 4. Si está en negro, abre **Configuración > Aplicaciones > Aplicaciones instaladas** en Windows, busca **Microsoft Teams**, pulsa los tres puntos, **Opciones avanzadas** y **Reparar**. Si no basta, pulsa **Restablecer** e inicia sesión de nuevo.
 ? Te ves en la vista previa. En una reunión, el botón de la cámara no aparece tachado.

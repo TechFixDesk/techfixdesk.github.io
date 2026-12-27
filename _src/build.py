@@ -392,7 +392,7 @@ PAGES = {
 <h2>Usa las guías con cuidado</h2>
 <p>Las guías son información general. Los ordenadores son distintos, y un paso que sirve a la mayoría puede no servir al tuyo. Haz una copia de tus archivos importantes antes de cambiar ajustes del sistema. En un ordenador de la empresa o del centro de estudios, consulta primero con informática.</p>
 <h2>Sin garantía</h2>
-<p>Trabajamos para mantener las guías correctas, pero las ofrecemos tal cual, sin garantía de que resuelvan tu problema. En la medida que permite la ley, no somos responsables de las pérdidas que resulten de seguirlas.</p>
+<p>Trabajamos para mantener las guías correctas, pero las ofrecemos tal cual, sin garantía de que resuelvan tu problema. En la medida en que lo permita la ley, no somos responsables de las pérdidas que resulten de seguirlas.</p>
 <h2>Nombres y contenido</h2>
 <p>Windows, Microsoft 365, Outlook, OneDrive y Teams son marcas de Microsoft. Los demás nombres pertenecen a sus titulares. Puedes enlazar a nuestras guías y citar fragmentos. No las republiques completas.</p>"""),
     },
