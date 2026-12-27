@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Printer offline in Windows 11: fixes that work</title>
+  <meta name="description" content="Printer shows Offline in Windows 11? Step-by-step fixes: restart the spooler, check the port, and reinstall the driver.">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header>
+    <a class="logo" href="../index.html">Tech Fixes</a>
+    <nav>
+      <a href="index.html">Windows</a>
+      <a href="../microsoft-365/index.html">Microsoft 365</a>
+      <a href="../redes-wifi/index.html">Wi-Fi</a>
+      <a href="../seguridad/index.html">Security</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="notice">Draft. These steps are not yet tested on a Windows 11 machine. Remove this box after testing.</div>
+
+    <h1>Printer offline in Windows 11: fixes that work</h1>
+    <p class="meta">Windows 11 · Last tested: [pending] · Written by [TU NOMBRE]</p>
+
+    <h2>Symptom</h2>
+    <p>The printer shows <strong>Offline</strong> in Settings &gt; Bluetooth &amp; devices &gt; Printers &amp; scanners, and print jobs stay in the queue.</p>
+
+    <h2>Likely causes</h2>
+    <ul>
+      <li>The Print Spooler service is stuck.</li>
+      <li>The printer's IP address changed, so the port points to the wrong place.</li>
+      <li>The driver is corrupted or outdated.</li>
+    </ul>
+
+    <h2>Fix 1: Restart the Print Spooler</h2>
+    <ol>
+      <li>Press <kbd>Win</kbd> + <kbd>R</kbd>, type <code>services.msc</code>, press Enter.</li>
+      <li>Find <strong>Print Spooler</strong>, right-click it, choose <strong>Restart</strong>.</li>
+      <li>Clear the queue: stop the service, delete files in <code>C:\Windows\System32\spool\PRINTERS</code>, then start it again.</li>
+    </ol>
+
+    <h2>Fix 2: Check the printer port</h2>
+    <ol>
+      <li>Open <strong>Printers &amp; scanners</strong>, select your printer, then <strong>Printer properties</strong>.</li>
+      <li>Open the <strong>Ports</strong> tab. Confirm the IP address matches the one printed on the printer's network report.</li>
+      <li>If it does not match, add a new port with the correct IP, or set a fixed IP for the printer in your router.</li>
+    </ol>
+
+    <h2>Fix 3: Reinstall the driver</h2>
+    <ol>
+      <li>Remove the printer in <strong>Printers &amp; scanners</strong>.</li>
+      <li>Download the latest driver from the manufacturer's website.</li>
+      <li>Install it, then add the printer again.</li>
+    </ol>
+
+    <h2>How to confirm it worked</h2>
+    <p>The status reads <strong>Ready</strong> and a test page prints from <strong>Printer properties &gt; Print Test Page</strong>.</p>
+
+    <h2>If nothing works</h2>
+    <p>Restart the printer and the router, then try a USB connection. If the printer still fails over USB, the hardware or its firmware is the likely cause, and the manufacturer's support is the next step.</p>
+
+    <div class="ad-slot"><!-- AdSense unit goes here after approval --></div>
+  </main>
+
+  <footer>
+    <a href="../sobre-mi.html">About</a>
+    <a href="../contacto.html">Contact</a>
+    <a href="../privacidad.html">Privacy</a>
+    <a href="../cookies.html">Cookies</a>
+    <a href="../terminos.html">Terms</a>
+  </footer>
+</body>
+</html>
