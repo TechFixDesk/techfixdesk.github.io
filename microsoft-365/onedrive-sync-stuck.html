@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OneDrive sync stuck: how to reset it without losing files | Tech Fixes</title>
+  <meta name="description" content="OneDrive shows Syncing forever or an error on files? Pause and resume sync, check for file problems, then reset the client.">
+  
+  <link rel="stylesheet" href="../assets/css/style.css?v=2">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="logo" href="../index.html">Tech<span>Fixes</span></a>
+      <nav class="main"><a href="../windows/index.html">Windows</a><a href="../microsoft-365/index.html" aria-current="page">Microsoft 365</a><a href="../redes-wifi/index.html">Wi-Fi</a><a href="../seguridad/index.html">Security</a></nav>
+    </div>
+  </header>
+  <main>
+
+<div class="narrow">
+  <article class="guide">
+    <div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Microsoft 365</a></div>
+    <h1>OneDrive sync stuck: how to reset it without losing files</h1>
+    <p class="meta"><span class="tag">Microsoft 365</span>Last updated: 2026-12-27</p>
+    <div class="notice">This guide has not been tested on a real machine yet. Steps follow standard Windows and Microsoft 365 menus; check them on your own system before relying on them.</div>
+
+<h2>Symptom</h2>
+<p>The OneDrive icon keeps spinning or shows an error. Changes made on other devices do not appear on this one.</p>
+<h2>Likely causes</h2>
+<ul>
+  <li>Sync is paused.</li>
+  <li>Some files have names or paths OneDrive cannot sync, such as very long paths or reserved characters.</li>
+  <li>The OneDrive client is stalled.</li>
+</ul>
+<h2>Fix 1: Pause and resume sync</h2>
+<ol>
+  <li>Click the OneDrive icon in the notification area.</li>
+  <li>Select <strong>Help &amp; Settings &gt; Pause syncing</strong>, choose 2 hours, then resume.</li>
+</ol>
+<h2>Fix 2: Check for file problems</h2>
+<p>Open <strong>Help &amp; Settings &gt; View sync problems</strong>. Rename files that have reserved characters (<code>* : &lt; &gt; ? / \ |</code>) or move files with very long paths to a shorter folder.</p>
+<h2>Fix 3: Reset OneDrive</h2>
+<ol>
+  <li>Press <kbd>Win</kbd> + <kbd>R</kbd> and run:</li>
+</ol>
+<pre><code>%localappdata%\Microsoft\OneDrive\onedrive.exe /reset</code></pre>
+<p>Wait one to two minutes. OneDrive restarts and checks your files again. The reset does not delete your files.</p>
+<h2>How to confirm it worked</h2>
+<p>The OneDrive icon shows a checkmark, and the status reads <strong>Up to date</strong>. Save a test file and check that it appears in the cloud.</p>
+<h2>If nothing works</h2>
+<p>Confirm that you are signed in to the account you expect (<strong>Help &amp; Settings &gt; Settings &gt; Account</strong>) and that storage is not full. If you use a work account, contact your IT administrator.</p>
+
+    <div class="ad-slot"><!-- AdSense unit goes here after approval --></div>
+    <section class="related"><h2 class="section-title">Related guides</h2><ul><li><a href="outlook-stuck-connecting.html">Outlook stuck on 'Connecting': causes and fixes</a></li><li><a href="teams-notifications-missing.html">Microsoft Teams not showing notifications: fixes</a></li></ul></section>
+  </article>
+</div>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <div>&copy; 2026 Tech Fixes</div>
+      <div><a href="../sobre-mi.html">About</a><a href="../contacto.html">Contact</a><a href="../privacidad.html">Privacy</a><a href="../cookies.html">Cookies</a><a href="../terminos.html">Terms</a></div>
+    </div>
+  </footer>
+</body>
+</html>
