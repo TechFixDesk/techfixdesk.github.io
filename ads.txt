@@ -1,2 +1,1 @@
-# ads.txt placeholder. Replace this line with the line AdSense gives you after approval, for example:
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+google.com, pub-9251125759368621, DIRECT, f08c47fec0942fa0

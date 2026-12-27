@@ -221,6 +221,7 @@ def shell(lang, title, desc, path, content, cat="", extra="", index=True, site_n
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/style.css?v={ASSET_V}">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9251125759368621" crossorigin="anonymous"></script>
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
 <script src="/assets/site.js?v={ASSET_V}" defer></script>{extra}
