@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wi-Fi keeps disconnecting in Windows 11: step-by-step fixes | Tech Fixes</title>
+  <meta name="description" content="Wi-Fi drops every few minutes or shows no internet? Turn off adapter power saving, reset the network stack and check the router channel.">
+  
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site">
+    <div class="wrap">
+      <a class="logo" href="../index.html">Tech<span>Fixes</span></a>
+      <nav class="main"><a href="../windows/index.html">Windows</a><a href="../microsoft-365/index.html">Microsoft 365</a><a href="../redes-wifi/index.html" aria-current="page">Wi-Fi</a><a href="../seguridad/index.html">Security</a></nav>
+    </div>
+  </header>
+  <main>
+
+<div class="narrow">
+  <article class="guide">
+    <div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Wi-Fi</a></div>
+    <h1>Wi-Fi keeps disconnecting in Windows 11: step-by-step fixes</h1>
+    <p class="meta"><span class="tag">Wi-Fi</span>Last updated: 2026-12-27</p>
+    <div class="notice">This guide has not been tested on a real machine yet. Steps follow standard Windows and Microsoft 365 menus; check them on your own system before relying on them.</div>
+
+<h2>Symptom</h2>
+<p>Wi-Fi connects, then drops every few minutes. Sometimes it shows <strong>No internet, secured</strong> until you reconnect.</p>
+<h2>Likely causes</h2>
+<ul>
+  <li>Windows turns the Wi-Fi adapter off to save power.</li>
+  <li>The adapter driver is outdated or corrupted.</li>
+  <li>The DNS cache or network stack has a stale entry.</li>
+  <li>The router channel is crowded with nearby networks.</li>
+</ul>
+<h2>Fix 1: Turn off power saving on the adapter</h2>
+<ol>
+  <li>Press <kbd>Win</kbd> + <kbd>X</kbd> and open <strong>Device Manager</strong>.</li>
+  <li>Expand <strong>Network adapters</strong>, right-click your Wi-Fi adapter, then <strong>Properties</strong>.</li>
+  <li>On the <strong>Power Management</strong> tab, clear <strong>Allow the computer to turn off this device to save power</strong>.</li>
+  <li>Click <strong>OK</strong>.</li>
+</ol>
+<h2>Fix 2: Reset the network stack</h2>
+<p>Open Terminal (Admin) and run these commands in order:</p>
+<pre><code>ipconfig /flushdns
+ipconfig /release
+ipconfig /renew
+netsh winsock reset</code></pre>
+<p>Restart the PC after the last command.</p>
+<h2>Fix 3: Update the Wi-Fi driver</h2>
+<ol>
+  <li>In Device Manager, right-click the Wi-Fi adapter and choose <strong>Update driver</strong>.</li>
+  <li>For the newest version, download the driver from your laptop or adapter maker's website.</li>
+</ol>
+<h2>Fix 4: Change the router channel</h2>
+<p>On the 2.4 GHz band, use channel <strong>1, 6 or 11</strong>, which avoid overlap. If your router supports 5 GHz, connect to that band for less interference.</p>
+<h2>How to confirm it worked</h2>
+<p>Run <code>ping -t 8.8.8.8</code> in Command Prompt for 15 minutes. Replies should not stop. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to stop it.</p>
+<h2>If nothing works</h2>
+<p>Test with another device on the same network. If that device also drops, the problem is the router or your internet service. Restart the router, or contact your provider.</p>
+
+    <div class="ad-slot"><!-- AdSense unit goes here after approval --></div>
+    
+  </article>
+</div>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <div>&copy; 2026 Tech Fixes</div>
+      <div><a href="../sobre-mi.html">About</a><a href="../contacto.html">Contact</a><a href="../privacidad.html">Privacy</a><a href="../cookies.html">Cookies</a><a href="../terminos.html">Terms</a></div>
+    </div>
+  </footer>
+</body>
+</html>
