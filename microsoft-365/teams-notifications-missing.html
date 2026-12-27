@@ -1,68 +1,79 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Microsoft Teams not showing notifications: fixes | Tech Fixes</title>
-  <meta name="description" content="No Teams alerts for messages or calls? Check Windows notification settings, Focus mode and Teams notification options.">
-  
-  <link rel="stylesheet" href="../assets/css/style.css?v=2">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft Teams does not show notifications | Tech Fix Desk</title>
+<meta name="description" content="Get Teams alerts back: check your status, Windows Do not disturb, notification permissions, muted chats and the settings inside Teams.">
+<link rel="canonical" href="https://techfixdesk.github.io/microsoft-365/teams-notifications-missing.html">
+<meta property="og:title" content="Microsoft Teams does not show notifications">
+<meta property="og:description" content="Get Teams alerts back: check your status, Windows Do not disturb, notification permissions, muted chats and the settings inside Teams.">
+<meta property="og:url" content="https://techfixdesk.github.io/microsoft-365/teams-notifications-missing.html">
+<meta property="og:site_name" content="Tech Fix Desk">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=4">
+<script src="/assets/site.js?v=3" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Microsoft Teams does not show notifications", "description": "Get Teams alerts back: check your status, Windows Do not disturb, notification permissions, muted chats and the settings inside Teams.", "dateModified": "2026-12-27", "mainEntityOfPage": "https://techfixdesk.github.io/microsoft-365/teams-notifications-missing.html", "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
 </head>
-<body>
-  <header class="site">
-    <div class="wrap">
-      <a class="logo" href="../index.html">Tech<span>Fixes</span></a>
-      <nav class="main"><a href="../windows/index.html">Windows</a><a href="../microsoft-365/index.html" aria-current="page">Microsoft 365</a><a href="../redes-wifi/index.html">Wi-Fi</a><a href="../seguridad/index.html">Security</a></nav>
-    </div>
-  </header>
-  <main>
-
-<div class="narrow">
-  <article class="guide">
-    <div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Microsoft 365</a></div>
-    <h1>Microsoft Teams not showing notifications: fixes</h1>
-    <p class="meta"><span class="tag">Microsoft 365</span>Last updated: 2026-12-27</p>
-    <div class="notice">This guide has not been tested on a real machine yet. Steps follow standard Windows and Microsoft 365 menus; check them on your own system before relying on them.</div>
-
-<h2>Symptom</h2>
-<p>Messages and calls arrive, but Teams shows no banner and plays no sound.</p>
-<h2>Likely causes</h2>
+<body class="c-microsoft-365">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">Tech Fix Desk</a>
+<nav aria-label="Topics"><a class="c-windows" href="/windows/">Windows</a><a class="c-wifi" href="/wifi/">Wi-Fi</a><a class="c-microsoft-365" href="/microsoft-365/" aria-current=page>Microsoft 365</a><a class="c-security" href="/security/">Security</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap guide">
+<article>
+<header><p class="crumb"><a href="/">All problems</a> / <a href="/microsoft-365/">Microsoft 365</a></p>
+<h1>Microsoft Teams does not show notifications</h1>
+<dl class="facts"><div><dt>Time</dt><dd>5 to 15 minutes</dd></div><div><dt>Administrator needed</dt><dd>No</dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-27">27 December 2026</time></dd></div></dl></header>
+<div class="prose"><p>A Teams message passes three gates before you see it: your status in Teams, the notification settings in Teams, and the settings in Windows. If any of them is closed, the message arrives in silence.</p>
+<h2>Before you start</h2>
 <ul>
-  <li>Notifications for Teams are off in Windows.</li>
-  <li>Focus mode is on and does not allow Teams.</li>
-  <li>Your Teams status is set to Do not disturb.</li>
-  <li>Teams notification options are turned off or limited.</li>
-</ul>
-<h2>Fix 1: Allow Teams notifications in Windows</h2>
-<ol>
-  <li>Go to <strong>Settings &gt; System &gt; Notifications</strong>.</li>
-  <li>Turn on <strong>Notifications</strong>, then find <strong>Microsoft Teams</strong> in the list and make sure it is allowed.</li>
+<li>Ask a colleague to send you a message when you say so. You cannot test with a message you send yourself.</li>
+<li>Keep Teams in the background while you test. Teams does not show a banner for a chat you already have open.</li>
+</ul></div>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">Fixes, in order</h2><ol><li><a href="#fix-1">Check your status</a> <span>1 min</span></li><li><a href="#fix-2">Turn off Do not disturb in Windows</a> <span>2 min</span></li><li><a href="#fix-3">Allow Teams in Windows</a> <span>2 min</span></li><li><a href="#fix-4">Check the settings inside Teams</a> <span>5 min</span></li><li><a href="#fix-5">Restart and reset Teams</a> <span>5 min</span></li></ol><p>Stop as soon as one works.</p></nav>
+<div class="fixes"><section class="fix" id="fix-1"><h2><span class="plug" aria-hidden="true">1</span><span class="sr">Fix 1: </span>Check your status</h2><p class="time">About 1 min</p><ol>
+<li>In Teams, select your picture.</li>
+<li>If the status is <strong>Do not disturb</strong> or <strong>Presenting</strong>, select it and choose <strong>Available</strong> or <strong>Reset status</strong>.</li>
 </ol>
-<h2>Fix 2: Check Focus mode</h2>
-<p>Turn off Focus mode, or allow Teams to show notifications while it is on.</p>
-<h2>Fix 3: Check Teams settings</h2>
-<ol>
-  <li>Select your profile picture and open <strong>Settings &gt; Notifications and activity</strong>.</li>
-  <li>Turn on banners and sounds for the events you want, such as new chats and calls.</li>
-  <li>Set your status to <strong>Available</strong>. Do not disturb hides notifications.</li>
+<div class="result"><strong>What you should see</strong><p>Your picture shows a green mark, and the test message appears.</p></div></section><section class="fix" id="fix-2"><h2><span class="plug" aria-hidden="true">2</span><span class="sr">Fix 2: </span>Turn off Do not disturb in Windows</h2><p class="time">About 2 min</p><ol>
+<li>Press <kbd>Win</kbd> + <kbd>N</kbd>. If the bell at the top shows that <strong>Do not disturb</strong> is on, select it to turn it off.</li>
+<li>Open <strong>Settings &gt; System &gt; Notifications</strong>.</li>
+<li>Open <strong>Turn on do not disturb automatically</strong> and look at the rules. Windows can turn it on at set hours, when you duplicate your screen or when an app is in full screen.</li>
+<li>Untick the rules you do not want, or use <strong>Set priority notifications</strong> to let Teams through.</li>
 </ol>
-<h2>Fix 4: Restart Teams</h2>
-<p>Quit Teams completely from the notification area, then open it again.</p>
-<h2>How to confirm it worked</h2>
-<p>Ask a colleague or use a second account to send you a message. A banner and sound should appear.</p>
-<h2>If nothing works</h2>
-<p>Sign out of Teams and sign in again. If you use a work account, your organization may have set notification policies. Contact your IT administrator.</p>
-
-    <div class="ad-slot"><!-- AdSense unit goes here after approval --></div>
-    <section class="related"><h2 class="section-title">Related guides</h2><ul><li><a href="outlook-stuck-connecting.html">Outlook stuck on 'Connecting': causes and fixes</a></li><li><a href="onedrive-sync-stuck.html">OneDrive sync stuck: how to reset it without losing files</a></li></ul></section>
-  </article>
-</div>
-  </main>
-  <footer class="site">
-    <div class="wrap">
-      <div>&copy; 2026 Tech Fixes</div>
-      <div><a href="../sobre-mi.html">About</a><a href="../contacto.html">Contact</a><a href="../privacidad.html">Privacy</a><a href="../cookies.html">Cookies</a><a href="../terminos.html">Terms</a></div>
-    </div>
-  </footer>
+<div class="result"><strong>What you should see</strong><p>The bell icon near the clock has no sleep symbol.</p></div></section><section class="fix" id="fix-3"><h2><span class="plug" aria-hidden="true">3</span><span class="sr">Fix 3: </span>Allow Teams in Windows</h2><p class="time">About 2 min</p><ol>
+<li>In <strong>Settings &gt; System &gt; Notifications</strong>, make sure <strong>Notifications</strong> is on.</li>
+<li>Find <strong>Microsoft Teams</strong> in the list and turn it on. If it is not there, open Teams and ask for a test message first.</li>
+<li>Select the name to open its options. Turn on <strong>Show notification banners</strong> and <strong>Play a sound when a notification arrives</strong>.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>A banner appears in the corner of the screen when the message arrives.</p></div></section><section class="fix" id="fix-4"><h2><span class="plug" aria-hidden="true">4</span><span class="sr">Fix 4: </span>Check the settings inside Teams</h2><p class="time">About 5 min</p><ol>
+<li>In Teams, select the three dots next to your picture, then <strong>Settings &gt; Notifications and activity</strong>.</li>
+<li>Check that notifications are not muted at the top of the page.</li>
+<li>For chats, mentions and calls, choose an option that includes a <strong>banner</strong>.</li>
+<li>Turn on the sound options you want.</li>
+<li>If only one conversation is silent, right-click it in the chat list. If the menu says <strong>Unmute</strong>, select it.</li>
+<li>For a channel, select its three dots and open the channel notifications. Many channels notify only when someone mentions you.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>The test message shows a banner and plays a sound.</p></div></section><section class="fix" id="fix-5"><h2><span class="plug" aria-hidden="true">5</span><span class="sr">Fix 5: </span>Restart and reset Teams</h2><p class="time">About 5 min</p><ol>
+<li>Right-click the Teams icon near the clock and select <strong>Quit</strong>. Closing the window is not enough.</li>
+<li>Open Teams again and test.</li>
+<li>If nothing changed, open Windows <strong>Settings &gt; Apps &gt; Installed apps &gt; Microsoft Teams</strong>, select the three dots, <strong>Advanced options</strong> and then <strong>Reset</strong>. You will have to sign in again.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>Notifications arrive after you sign in.</p></div></section></div>
+<div class="prose end"><h2>If your phone gets them and the PC does not</h2>
+<p>Teams can hold back alerts on the phone while you use the PC, and the reverse is a sign that Windows blocks them. Repeat fixes 2 and 3 slowly. On a work PC, your organisation may control notifications, so ask your IT department.</p></div>
+<aside class="proof"><h2>How this guide was checked</h2><p>The steps come from Microsoft's published instructions and common support practice. They have not yet been run from start to finish on a test PC.</p><ul><li><a href="https://support.microsoft.com/en-us/windows/notifications-and-do-not-disturb-in-windows-feeca47f-0baf-5680-16f0-8801db1a8466">Notifications and Do Not Disturb in Windows</a></li></ul>
+<p>Did a step not match your screen? <a href="https://github.com/TechFixDesk/techfixdesk.github.io/issues">Tell us</a>.</p></aside>
+<section class="related"><h2>More Microsoft 365 problems</h2><ul class="run"><li data-words="outlook will not connect outlook is stuck on trying to connect email disconnected working offline send receive password profile ost add-in new outlook classic microsoft-365"><a href="/microsoft-365/outlook-stuck-connecting.html">Outlook will not connect</a></li><li data-words="onedrive does not finish syncing onedrive is stuck on syncing sync pending processing changes cloud icon red cross reset storage full path too long microsoft-365"><a href="/microsoft-365/onedrive-sync-stuck.html">OneDrive does not finish syncing</a></li><li data-words="teams does not show my camera the camera does not work in microsoft teams webcam video black screen no camera found meeting zoom privacy microsoft-365"><a href="/microsoft-365/teams-camera-not-working.html">Teams does not show my camera</a></li><li data-words="i closed word or excel without saving recover an unsaved word or excel file lost document autorecover autosave deleted overwritten version history powerpoint asd crash microsoft-365"><a href="/microsoft-365/recover-unsaved-office-file.html">I closed Word or Excel without saving</a></li></ul></section>
+</article></div>
+</main>
+<footer><div class="wrap">
+<p>Tech Fix Desk is an independent site. It is not connected with Microsoft.</p>
+<nav aria-label="About this site"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy and cookies</a><a href="/terms.html">Terms</a></nav>
+</div></footer>
 </body>
 </html>

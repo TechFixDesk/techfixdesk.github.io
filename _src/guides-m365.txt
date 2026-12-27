@@ -1,0 +1,292 @@
+@@ microsoft-365/outlook-stuck-connecting
+short: Outlook will not connect
+title: Outlook is stuck on Trying to connect
+desc: Fix Outlook when it shows Trying to connect, Disconnected or Working Offline: test webmail, offline mode, sign-in, add-ins and the profile.
+time: 10 to 40 minutes
+admin: No
+words: email disconnected working offline send receive password profile ost add-in new outlook classic
+src: I can't send or receive messages in Outlook|https://support.microsoft.com/en-us/outlook/i-can-t-send-or-receive-messages-in-outlook
+
+The status bar at the bottom of Outlook says **Trying to connect**, **Disconnected** or **Working Offline**, and new mail stops. Your mail is safe: it is stored on the server. The task is to find out why this one program cannot reach it.
+
+== Before you start
+- Find out which Outlook you have. Classic Outlook has a **File** tab at the top left. New Outlook does not. Fixes 1 to 3 are for both, except where noted. Fixes 4 and 5 are for classic Outlook only.
+- If you wrote messages that are still in the Outbox, copy their text somewhere before you change the profile.
+
+=> Test your account in the browser | 2 min
+1. Open `outlook.office.com` for a work or school account, or `outlook.com` for a personal one.
+2. Sign in and send yourself a message.
+3. If the website also fails, check the service status and your storage. When your Microsoft storage is full, you cannot send or receive.
+? Mail works in the browser. That proves the account is fine and the problem is on this PC, so continue.
+
+=> Turn off offline mode | 1 min
+In classic Outlook, one click can put it offline without you noticing.
+1. Open the **Send / Receive** tab.
+2. Look at **Work Offline** on the right. If it is highlighted, select it once.
+3. Select **Send/Receive All Folders**.
+4. In new Outlook, open the **View** tab and select **Sync**.
+? The status bar says **Connected to Microsoft Exchange** or **All folders are up to date**.
+
+=> Sign in again | 5 min
+If you changed your password recently, Outlook may be waiting behind another window for the new one.
+1. Minimise all windows and look for a sign-in box.
+2. Close Outlook. Open Task Manager with [[Ctrl]] + [[Shift]] + [[Esc]] and end **Microsoft Outlook** if it is still listed.
+3. Disconnect any VPN and open Outlook again.
+4. In classic Outlook, go to **File > Office Account**, sign out and sign in again.
+? Outlook asks for the new password once and then connects.
+
+=> Start without add-ins | 10 min
+Classic Outlook only. Add-ins from other companies load with Outlook and can block it.
+1. Close Outlook, press [[Win]] + [[R]], type this and press Enter:
+```
+outlook.exe /safe
+```
+2. If Outlook connects now, an add-in is the cause. Go to **File > Options > Add-ins**.
+3. At the bottom, next to **COM Add-ins**, select **Go**.
+4. Write down which ones are ticked, clear them all and restart Outlook normally.
+5. Turn them on again one at a time, restarting each time, until the problem returns. Leave that one off.
+? Outlook connects in normal mode without the faulty add-in.
+
+=> Create a new profile | 15 min
+Classic Outlook only. The profile holds your account settings. A new one is quicker than repairing a damaged one.
+! Mail in Microsoft 365, Outlook.com and other server accounts downloads again. Mail in a local `.pst` file, or from an old POP account, exists only on your PC. Do not delete the old profile if you have either.
+1. Close Outlook. Open **Control Panel**, search for **Mail** and open **Mail (Microsoft Outlook)**.
+2. Select **Show Profiles > Add** and give it a name, such as `New`.
+3. Type your email address and follow the steps.
+4. Under **Always use this profile**, choose the new one.
+5. Open Outlook and let it download your mail. A large mailbox takes a while.
+? Outlook connects with the new profile. Keep the old one until you are sure nothing is missing.
+
+== If it still will not connect
+On a work account, send your IT department the result of each fix and the exact text in the status bar. Meanwhile, keep working in the browser. For a personal account, new Outlook or the website give you your mail while you investigate.
+
+@@ microsoft-365/onedrive-sync-stuck
+short: OneDrive does not finish syncing
+title: OneDrive is stuck on syncing
+desc: Get OneDrive syncing again: find the file that blocks it, fix names and long paths, check storage and reset the app without losing files.
+time: 10 to 30 minutes
+admin: No
+words: sync pending processing changes cloud icon red cross reset storage full path too long
+src: Reset OneDrive|https://support.microsoft.com/en-us/onedrive/reset-onedrive
+src: Restrictions and limitations in OneDrive and SharePoint|https://support.microsoft.com/en-us/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint
+
+OneDrive works through your files one after another. A name it cannot accept, a file that is open in another program, or a full account can hold up the whole line. Find what blocks it before you reset anything.
+
+== Before you start
+- Open `onedrive.com` in a browser and check that your latest files are there.
+- Copy any important file that has not synced to a folder outside OneDrive.
+- After adding thousands of files, OneDrive can need hours. Check whether the number of remaining files goes down.
+
+=> Read what OneDrive is telling you | 3 min
+1. Select the OneDrive cloud icon near the clock. If you do not see it, select the small arrow first.
+2. Read the message at the top. A red cross or a warning triangle names the file with the problem.
+3. If the icon has a pause symbol, select it and choose **Resume syncing**.
+4. Select the gear, then **Settings > Account**, and check the space used. When the account is full, nothing uploads.
+? You know which case you have: paused, full, a named file, or no message at all.
+
+=> Fix the names it cannot accept | 5 min
+1. Look for these characters in the names of the file and its folders, and rename them:
+```
+" * : < > ? / \ |
+```
+2. Remove spaces at the start or end of a name.
+3. Shorten long paths. The whole path in OneDrive can have up to 400 characters, so many nested folders with long names reach the limit.
+4. Files ending in `.tmp`, and files that start with `~$`, do not sync. They are temporary files, so you can ignore them.
+? The warning disappears after you rename the file.
+
+=> Close open files and pause once | 5 min
+1. Close Word, Excel, Outlook and any program that has files from OneDrive open.
+2. Select the OneDrive icon, then the gear, then **Pause syncing > 2 hours**.
+3. Wait half a minute, open it again and select **Resume syncing**.
+? The list of files starts to move.
+
+=> Reset OneDrive | 10 min
+A reset rebuilds the app's list of files. Microsoft states that you do not lose files or data.
+! If you had chosen to sync only some folders, you must choose them again afterwards.
+1. Press [[Win]] + [[R]], paste this and press Enter:
+```
+%localappdata%\Microsoft\OneDrive\onedrive.exe /reset
+```
+2. If Windows cannot find it, use this instead:
+```
+C:\Program Files\Microsoft OneDrive\onedrive.exe /reset
+```
+3. The icon disappears. Wait two minutes.
+4. If it does not come back, open Start, type `OneDrive` and open it.
+5. Leave the PC on. OneDrive checks every file, which can take a long time.
+? The icon returns, and at the end it says your files are synced.
+
+=> Unlink and link the PC | 10 min
+1. In OneDrive **Settings > Account**, select **Unlink this PC**. Files that are only in the cloud disappear from the folder but stay online.
+2. Sign in again when OneDrive asks.
+3. Choose the same folder as before and confirm that you want to use it. This avoids a second copy of everything.
+? A small test file you save on the PC appears at onedrive.com.
+
+== If it is still stuck
+Look at how many files you sync. Microsoft recommends no more than 300,000 in total for best performance. Use **Settings > Account > Choose folders** to leave out archives. On a work account, your administrator can see whether a policy blocks the file type.
+
+@@ microsoft-365/teams-camera-not-working
+short: Teams does not show my camera
+title: The camera does not work in Microsoft Teams
+desc: Get your camera working in Teams: check the shutter, Windows permissions, other apps using it, the device chosen in Teams and the driver.
+time: 5 to 20 minutes
+admin: For fix 5
+words: webcam video black screen no camera found meeting zoom privacy
+src: Camera is not working (Microsoft Q&A)|https://learn.microsoft.com/en-us/answers/questions/5981203/camera-is-not-working
+
+If you have a meeting in a few minutes, join from a browser at `teams.microsoft.com` or from your phone, and come back to this afterwards. If you have time, start by finding out whether the camera fails everywhere or only in Teams.
+
+== Before you start
+- Look at the camera itself. Many laptops have a small sliding cover, or a key with a camera symbol that turns it off.
+- For a USB camera, connect it directly to the PC, not to a hub or a screen.
+
+=> Test the camera outside Teams | 2 min
+1. Quit Teams completely: right-click its icon near the clock and select **Quit**.
+2. Open Start, type `Camera` and open the **Camera** app.
+? You see yourself: the camera works, so go to fixes 3 and 4. You see an error or a black image: go to fixes 2 and 5.
+
+=> Give apps permission | 2 min
+1. Open **Settings > Privacy & security > Camera**.
+2. Turn on **Camera access** and **Let apps access your camera**.
+3. Scroll to the end and turn on **Let desktop apps access your camera**. This is the one most often missed.
+4. If Microsoft Teams is in the list, turn it off and on again.
+! If the switches are grey and mention your organisation, only your IT department can change them.
+? The Camera app shows an image.
+
+=> Close other apps that use the camera | 3 min
+1. Close Zoom, Google Meet, WhatsApp, OBS and browser tabs with video calls.
+2. Check the icons near the clock for programs that keep running.
+3. If the camera light is on although you closed everything, restart the PC.
+4. Open Teams first and test.
+? The camera light comes on only when Teams uses it.
+
+=> Choose the camera in Teams | 3 min
+1. In Teams, select the three dots next to your picture, then **Settings > Devices**.
+2. Under **Camera**, open the list and choose your camera. A docking station, screen or virtual camera can be selected by mistake.
+3. Check the preview.
+4. If the preview is black, open Windows **Settings > Apps > Installed apps**, find **Microsoft Teams**, select the three dots, **Advanced options** and then **Repair**. If that does not help, select **Reset** and sign in again.
+? You see yourself in the preview. During a meeting, the camera button is not crossed out.
+
+=> Repair the camera driver | 10 min
+1. Right-click **Start** and select **Device Manager**.
+2. Expand **Cameras**. On some PCs it is under **Imaging devices**.
+3. If there is a down arrow on the icon, right-click it and select **Enable device**.
+4. Otherwise, right-click the camera, select **Uninstall device** and then **Action > Scan for hardware changes**. Windows installs it again.
+5. Open **Settings > Windows Update > Advanced options > Optional updates** and install camera drivers if there are any.
+? The camera appears without a warning and works in the Camera app.
+
+== If the camera is not in Device Manager
+Check whether it is disabled in the PC's BIOS or in the manufacturer's own app, such as Lenovo Vantage or MyASUS. If it is not listed there either, it may be disconnected or broken inside. A USB camera solves the meeting today.
+
+@@ microsoft-365/teams-notifications-missing
+short: Teams does not notify me
+title: Microsoft Teams does not show notifications
+desc: Get Teams alerts back: check your status, Windows Do not disturb, notification permissions, muted chats and the settings inside Teams.
+time: 5 to 15 minutes
+admin: No
+words: alerts banner sound message call muted do not disturb quiet hours focus
+src: Notifications and Do Not Disturb in Windows|https://support.microsoft.com/en-us/windows/notifications-and-do-not-disturb-in-windows-feeca47f-0baf-5680-16f0-8801db1a8466
+
+A Teams message passes three gates before you see it: your status in Teams, the notification settings in Teams, and the settings in Windows. If any of them is closed, the message arrives in silence.
+
+== Before you start
+- Ask a colleague to send you a message when you say so. You cannot test with a message you send yourself.
+- Keep Teams in the background while you test. Teams does not show a banner for a chat you already have open.
+
+=> Check your status | 1 min
+1. In Teams, select your picture.
+2. If the status is **Do not disturb** or **Presenting**, select it and choose **Available** or **Reset status**.
+? Your picture shows a green mark, and the test message appears.
+
+=> Turn off Do not disturb in Windows | 2 min
+1. Press [[Win]] + [[N]]. If the bell at the top shows that **Do not disturb** is on, select it to turn it off.
+2. Open **Settings > System > Notifications**.
+3. Open **Turn on do not disturb automatically** and look at the rules. Windows can turn it on at set hours, when you duplicate your screen or when an app is in full screen.
+4. Untick the rules you do not want, or use **Set priority notifications** to let Teams through.
+? The bell icon near the clock has no sleep symbol.
+
+=> Allow Teams in Windows | 2 min
+1. In **Settings > System > Notifications**, make sure **Notifications** is on.
+2. Find **Microsoft Teams** in the list and turn it on. If it is not there, open Teams and ask for a test message first.
+3. Select the name to open its options. Turn on **Show notification banners** and **Play a sound when a notification arrives**.
+? A banner appears in the corner of the screen when the message arrives.
+
+=> Check the settings inside Teams | 5 min
+1. In Teams, select the three dots next to your picture, then **Settings > Notifications and activity**.
+2. Check that notifications are not muted at the top of the page.
+3. For chats, mentions and calls, choose an option that includes a **banner**.
+4. Turn on the sound options you want.
+5. If only one conversation is silent, right-click it in the chat list. If the menu says **Unmute**, select it.
+6. For a channel, select its three dots and open the channel notifications. Many channels notify only when someone mentions you.
+? The test message shows a banner and plays a sound.
+
+=> Restart and reset Teams | 5 min
+1. Right-click the Teams icon near the clock and select **Quit**. Closing the window is not enough.
+2. Open Teams again and test.
+3. If nothing changed, open Windows **Settings > Apps > Installed apps > Microsoft Teams**, select the three dots, **Advanced options** and then **Reset**. You will have to sign in again.
+? Notifications arrive after you sign in.
+
+== If your phone gets them and the PC does not
+Teams can hold back alerts on the phone while you use the PC, and the reverse is a sign that Windows blocks them. Repeat fixes 2 and 3 slowly. On a work PC, your organisation may control notifications, so ask your IT department.
+
+@@ microsoft-365/recover-unsaved-office-file
+short: I closed Word or Excel without saving
+title: Recover an unsaved Word or Excel file
+desc: Get back a Word, Excel or PowerPoint file you closed without saving, or an earlier version of one you saved over by mistake.
+time: 5 to 20 minutes
+admin: No
+words: lost document autorecover autosave deleted overwritten version history powerpoint asd crash
+src: Recover an earlier version of an Office file|https://support.microsoft.com/en-us/office/collab-files/recover-an-earlier-version-of-an-office-file
+src: Recover your Word files and documents|https://support.microsoft.com/en-us/word/recover-your-word-files-and-documents
+
+Office keeps temporary copies while you work. How you get yours back depends on what happened: you never saved the file, the program crashed, or you saved over a good version. Act soon, because these copies do not last for ever.
+
+== Before you start
+- Do not start a new long document or clean up temporary files until you have looked.
+- Remember the time you last worked on it and a few words from the text. They help you recognise the right copy.
+- When you find it, save it with a new name straight away.
+
+=> You never saved it | 5 min
+1. Open Word, Excel or PowerPoint with a blank file.
+2. Go to **File > Info**.
+3. Select **Manage Document**, then **Recover Unsaved Documents**. In Excel it is **Manage Workbook > Recover Unsaved Workbooks**. In PowerPoint, **Manage Presentation**.
+4. Sort the list by date and open the most recent file.
+5. Select **Save As** in the bar at the top and choose a normal folder.
+? Your text is there and the file has a proper name. The last few minutes may be missing.
+
+=> The program or the PC crashed | 5 min
+1. Open the same program again.
+2. Look for the **Document Recovery** panel on the left. Each entry shows a time.
+3. Open the newest one first. Check it, then save it with a new name.
+4. If you are not sure, close the panel and choose to view the files later. Do not choose to remove them.
+? The recovered file contains your last work.
+
+=> You saved over the good version | 5 min
+If the file is in OneDrive or SharePoint, the service keeps earlier versions.
+1. Open the file and select its name in the title bar, then **Version History**. You can also use **File > Info > Version History**.
+2. Select a version from before the mistake. It opens in a separate window.
+3. Copy what you need from it, or select **Restore**.
+4. If the file is only on your PC, right-click it in File Explorer and look at **Show more options > Restore previous versions**. This list is empty unless File History or restore points were on.
+? The older text is back.
+
+=> Search for the temporary files | 10 min
+1. In the Office program, go to **File > Options > Save** and copy the path next to **AutoRecover file location**.
+2. Paste it into the address bar of File Explorer and press Enter.
+3. Also look in this folder:
+```
+%localappdata%\Microsoft\Office\UnsavedFiles
+```
+4. Sort by date. Word copies end in `.asd`, Excel copies in `.xlsb` or `.xar`.
+5. Copy the file to your desktop. Open it from inside the program with **File > Open**, and choose to show all files.
+! If you selected **Don't Save** when you closed a file you had saved before, Office may have deleted its recovery copy. Look in the folders anyway.
+? You can open the copy and read your text.
+
+=> Do not lose the next one | 3 min
+1. Save new files to OneDrive and check that **AutoSave** at the top left is on.
+2. For files on the PC, go to **File > Options > Save**.
+3. Set **Save AutoRecover information every** to 5 minutes or less.
+4. Tick **Keep the last AutoRecovered version if I close without saving**.
+? AutoSave shows **On**, or the interval shows your new number.
+
+== If nothing turns up
+Check whether you sent the file to anyone, or opened it from an email attachment: the copy may be in Sent Items or Downloads. Look in the Recycle Bin and in the recycle bin at onedrive.com. If the document is worth paying for, stop using the PC and ask a data recovery service, because every new file can overwrite the old one.

@@ -1,23 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemap.org/schemas/sitemap/0.9">
-  <url><loc>https://techfixdesk.github.io/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/windows/index.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/microsoft-365/index.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/redes-wifi/index.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/seguridad/index.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/windows/printer-offline-windows-11.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/redes-wifi/wifi-keeps-disconnecting-windows-11.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/microsoft-365/outlook-stuck-connecting.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/windows/teams-camera-not-working.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/seguridad/check-if-password-leaked.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/windows/windows-update-stuck.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/windows/windows-slow-startup-apps.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/microsoft-365/onedrive-sync-stuck.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/microsoft-365/teams-notifications-missing.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/seguridad/spot-phishing-email.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/sobre-mi.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/contacto.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/privacidad.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/cookies.html</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://techfixdesk.github.io/terminos.html</loc><lastmod>2026-12-27</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<url><loc>https://techfixdesk.github.io/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/windows/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/wifi/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/microsoft-365/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/security/</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/microsoft-365/outlook-stuck-connecting.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/microsoft-365/onedrive-sync-stuck.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/microsoft-365/teams-camera-not-working.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/microsoft-365/teams-notifications-missing.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/microsoft-365/recover-unsaved-office-file.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/security/check-if-password-leaked.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/security/spot-phishing-email.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/security/remove-malware.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/wifi/wifi-keeps-disconnecting-windows-11.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/wifi/connected-no-internet.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/wifi/slow-wifi.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/windows/printer-offline-windows-11.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/windows/windows-update-stuck.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/windows/windows-slow-startup-apps.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/windows/disk-full.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/windows/no-sound.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/windows/bluetooth-not-working.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/windows/blue-screen.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/about.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/contact.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/privacy.html</loc><lastmod>2026-12-27</lastmod></url>
+<url><loc>https://techfixdesk.github.io/terms.html</loc><lastmod>2026-12-27</lastmod></url>
 </urlset>

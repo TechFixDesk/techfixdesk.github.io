@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue screen in Windows 11: find the cause | Tech Fix Desk</title>
+<meta name="description" content="What to do after a Windows stop code: write it down, undo recent changes, start in Safe Mode, check drivers, system files, memory and disk.">
+<link rel="canonical" href="https://techfixdesk.github.io/windows/blue-screen.html">
+<meta property="og:title" content="Blue screen in Windows 11: find the cause">
+<meta property="og:description" content="What to do after a Windows stop code: write it down, undo recent changes, start in Safe Mode, check drivers, system files, memory and disk.">
+<meta property="og:url" content="https://techfixdesk.github.io/windows/blue-screen.html">
+<meta property="og:site_name" content="Tech Fix Desk">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=4">
+<script src="/assets/site.js?v=3" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Blue screen in Windows 11: find the cause", "description": "What to do after a Windows stop code: write it down, undo recent changes, start in Safe Mode, check drivers, system files, memory and disk.", "dateModified": "2026-12-27", "mainEntityOfPage": "https://techfixdesk.github.io/windows/blue-screen.html", "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
+</head>
+<body class="c-windows">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">Tech Fix Desk</a>
+<nav aria-label="Topics"><a class="c-windows" href="/windows/" aria-current=page>Windows</a><a class="c-wifi" href="/wifi/">Wi-Fi</a><a class="c-microsoft-365" href="/microsoft-365/">Microsoft 365</a><a class="c-security" href="/security/">Security</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap guide">
+<article>
+<header><p class="crumb"><a href="/">All problems</a> / <a href="/windows/">Windows</a></p>
+<h1>Blue screen in Windows 11: find the cause</h1>
+<dl class="facts"><div><dt>Time</dt><dd>20 minutes to 1 hour</dd></div><div><dt>Administrator needed</dt><dd>Yes</dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-27">27 December 2026</time></dd></div></dl></header>
+<div class="prose"><p>Windows shows this screen and restarts when it finds a problem it cannot safely continue from. Recent versions of Windows 11 may show it in black instead of blue. One crash on its own is rarely serious. Repeated crashes usually come from a driver, new hardware, failing memory or a failing disk.</p>
+<h2>Before you start</h2>
+<ul>
+<li>Back up your important files now, while the PC still starts. If the disk is failing, this is the step that matters.</li>
+<li>Take a photo of the screen. You need the stop code, for example <code>MEMORY_MANAGEMENT</code>, and the "What failed" file name if it shows one.</li>
+<li>Think about what changed: a new device, driver, program or update in the days before.</li>
+</ul></div>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">Fixes, in order</h2><ol><li><a href="#fix-1">Undo the last change</a> <span>10 min</span></li><li><a href="#fix-2">Start in Safe Mode if Windows will not stay on</a> <span>10 min</span></li><li><a href="#fix-3">Repair the driver</a> <span>15 min</span></li><li><a href="#fix-4">Repair Windows files</a> <span>30 min</span></li><li><a href="#fix-5">Test the memory and the disk</a> <span>30 min</span></li></ol><p>Stop as soon as one works.</p></nav>
+<div class="fixes"><section class="fix" id="fix-1"><h2><span class="plug" aria-hidden="true">1</span><span class="sr">Fix 1: </span>Undo the last change</h2><p class="time">About 10 min</p><ol>
+<li>Turn the PC off and unplug everything except the screen, keyboard, mouse and power.</li>
+<li>Turn it on. If the crashes stop, connect the devices one at a time until they return.</li>
+<li>Open <strong>Settings &gt; Apps &gt; Installed apps</strong>, sort by date and uninstall what you added just before the first crash.</li>
+<li>If it began after an update, open <strong>Settings &gt; Windows Update &gt; Update history &gt; Uninstall updates</strong>.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>The PC runs for as long as it used to take to crash.</p></div></section><section class="fix" id="fix-2"><h2><span class="plug" aria-hidden="true">2</span><span class="sr">Fix 2: </span>Start in Safe Mode if Windows will not stay on</h2><p class="time">About 10 min</p><p>Safe Mode loads only the basic drivers. If the PC is stable there, a driver or program is to blame, not the hardware.</p>
+<ol>
+<li>If you can reach the sign-in screen, select the power icon, then hold <kbd>Shift</kbd> and select <strong>Restart</strong>.</li>
+<li>If you cannot, turn the PC off with the power button as soon as Windows begins to load. Do this two or three times and the recovery screen opens.</li>
+<li>Select <strong>Troubleshoot &gt; Advanced options &gt; Startup Settings &gt; Restart</strong>.</li>
+<li>Press <kbd>4</kbd> for Safe Mode, or <kbd>5</kbd> for Safe Mode with internet.</li>
+</ol>
+<div class="warn"><strong>Careful</strong><p>If the drive is encrypted, Windows may ask for the BitLocker recovery key. Find it from another device at account.microsoft.com under your devices, or ask your IT department.</p></div>
+<div class="result"><strong>What you should see</strong><p>You see "Safe Mode" in the corners of the screen. Restart normally to leave it.</p></div></section><section class="fix" id="fix-3"><h2><span class="plug" aria-hidden="true">3</span><span class="sr">Fix 3: </span>Repair the driver</h2><p class="time">About 15 min</p><ol>
+<li>Right-click <strong>Start</strong> and select <strong>Device Manager</strong>.</li>
+<li>Look for a yellow triangle. Also check <strong>Display adapters</strong> and <strong>Network adapters</strong>, which are common causes.</li>
+<li>Right-click the device, then select <strong>Properties &gt; Driver</strong>.</li>
+<li>If the crashes started recently, select <strong>Roll Back Driver</strong>. If it is grey, install the current driver from the maker of the PC or the graphics card.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>No device shows a warning and the crashes stop.</p></div></section><section class="fix" id="fix-4"><h2><span class="plug" aria-hidden="true">4</span><span class="sr">Fix 4: </span>Repair Windows files</h2><p class="time">About 30 min</p><ol>
+<li>Open Start, type <code>cmd</code>, right-click <strong>Command Prompt</strong> and select <strong>Run as administrator</strong>.</li>
+<li>Run these commands one after the other and wait for each to finish:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow</code></pre><button type="button">Copy</button></div>
+<ol start="3">
+<li>Restart the PC.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>SFC reports no integrity violations, or says it repaired the files.</p></div></section><section class="fix" id="fix-5"><h2><span class="plug" aria-hidden="true">5</span><span class="sr">Fix 5: </span>Test the memory and the disk</h2><p class="time">About 30 min</p><ol>
+<li>Save your work, press <kbd>Win</kbd> + <kbd>R</kbd>, type <code>mdsched.exe</code> and press Enter.</li>
+<li>Select <strong>Restart now and check for problems</strong>. The test runs before Windows starts, and the result appears after you sign in.</li>
+<li>To check the disk without changing anything, open Command Prompt as administrator and run:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>chkdsk C: /scan</code></pre><button type="button">Copy</button></div>
+<ol start="4">
+<li>If the memory test finds errors, turn the PC off and test with one memory module at a time, if your PC allows it.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>Both tests finish with no errors. Any memory error means that module needs replacing.</p></div></section></div>
+<div class="prose end"><h2>Read the history of crashes</h2>
+<p>Press <kbd>Win</kbd> + <kbd>R</kbd>, type <code>perfmon /rel</code> and press Enter. Reliability Monitor shows a calendar with a red cross on each crash. Compare those days with the installs listed on them: the match often names the cause.</p>
+<h2>When to ask for help</h2>
+<p>If the crashes continue in Safe Mode, or the memory or disk test finds errors, the problem is likely hardware. Take the PC to a technician with the stop code, the photo and the dates. If it is under warranty, contact the manufacturer before you open it.</p></div>
+<aside class="proof"><h2>How this guide was checked</h2><p>The steps come from Microsoft's published instructions and common support practice. They have not yet been run from start to finish on a test PC.</p><ul><li><a href="https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-60b01860-58f2-be66-7516-5c45a66ae3c6">Troubleshoot blue screen errors</a></li></ul>
+<p>Did a step not match your screen? <a href="https://github.com/TechFixDesk/techfixdesk.github.io/issues">Tell us</a>.</p></aside>
+<section class="related"><h2>More Windows problems</h2><ul class="run"><li data-words="printer shows offline printer shows offline in windows 11 print queue stuck job paper spooler port ip hp epson canon brother not printing windows"><a href="/windows/printer-offline-windows-11.html">Printer shows Offline</a></li><li data-words="windows update is stuck or fails windows update is stuck or keeps failing 0x80070005 0x800f081f 0x80073712 error code download installing percentage pending restart softwaredistribution windows"><a href="/windows/windows-update-stuck.html">Windows Update is stuck or fails</a></li><li data-words="pc is slow after signing in windows 11 is slow after you sign in startup boot slow laggy 100% disk memory task manager lag freeze windows"><a href="/windows/windows-slow-startup-apps.html">PC is slow after signing in</a></li><li data-words="drive c is full drive c is full: how to free up space safely low disk space storage sense clean temporary files windows.old ssd red bar hibernation windows"><a href="/windows/disk-full.html">Drive C is full</a></li></ul></section>
+</article></div>
+</main>
+<footer><div class="wrap">
+<p>Tech Fix Desk is an independent site. It is not connected with Microsoft.</p>
+<nav aria-label="About this site"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy and cookies</a><a href="/terms.html">Terms</a></nav>
+</div></footer>
+</body>
+</html>

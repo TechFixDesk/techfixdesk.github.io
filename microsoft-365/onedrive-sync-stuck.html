@@ -1,65 +1,92 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>OneDrive sync stuck: how to reset it without losing files | Tech Fixes</title>
-  <meta name="description" content="OneDrive shows Syncing forever or an error on files? Pause and resume sync, check for file problems, then reset the client.">
-  
-  <link rel="stylesheet" href="../assets/css/style.css?v=2">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneDrive is stuck on syncing | Tech Fix Desk</title>
+<meta name="description" content="Get OneDrive syncing again: find the file that blocks it, fix names and long paths, check storage and reset the app without losing files.">
+<link rel="canonical" href="https://techfixdesk.github.io/microsoft-365/onedrive-sync-stuck.html">
+<meta property="og:title" content="OneDrive is stuck on syncing">
+<meta property="og:description" content="Get OneDrive syncing again: find the file that blocks it, fix names and long paths, check storage and reset the app without losing files.">
+<meta property="og:url" content="https://techfixdesk.github.io/microsoft-365/onedrive-sync-stuck.html">
+<meta property="og:site_name" content="Tech Fix Desk">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=4">
+<script src="/assets/site.js?v=3" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "OneDrive is stuck on syncing", "description": "Get OneDrive syncing again: find the file that blocks it, fix names and long paths, check storage and reset the app without losing files.", "dateModified": "2026-12-27", "mainEntityOfPage": "https://techfixdesk.github.io/microsoft-365/onedrive-sync-stuck.html", "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
 </head>
-<body>
-  <header class="site">
-    <div class="wrap">
-      <a class="logo" href="../index.html">Tech<span>Fixes</span></a>
-      <nav class="main"><a href="../windows/index.html">Windows</a><a href="../microsoft-365/index.html" aria-current="page">Microsoft 365</a><a href="../redes-wifi/index.html">Wi-Fi</a><a href="../seguridad/index.html">Security</a></nav>
-    </div>
-  </header>
-  <main>
-
-<div class="narrow">
-  <article class="guide">
-    <div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Microsoft 365</a></div>
-    <h1>OneDrive sync stuck: how to reset it without losing files</h1>
-    <p class="meta"><span class="tag">Microsoft 365</span>Last updated: 2026-12-27</p>
-    <div class="notice">This guide has not been tested on a real machine yet. Steps follow standard Windows and Microsoft 365 menus; check them on your own system before relying on them.</div>
-
-<h2>Symptom</h2>
-<p>The OneDrive icon keeps spinning or shows an error. Changes made on other devices do not appear on this one.</p>
-<h2>Likely causes</h2>
+<body class="c-microsoft-365">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">Tech Fix Desk</a>
+<nav aria-label="Topics"><a class="c-windows" href="/windows/">Windows</a><a class="c-wifi" href="/wifi/">Wi-Fi</a><a class="c-microsoft-365" href="/microsoft-365/" aria-current=page>Microsoft 365</a><a class="c-security" href="/security/">Security</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap guide">
+<article>
+<header><p class="crumb"><a href="/">All problems</a> / <a href="/microsoft-365/">Microsoft 365</a></p>
+<h1>OneDrive is stuck on syncing</h1>
+<dl class="facts"><div><dt>Time</dt><dd>10 to 30 minutes</dd></div><div><dt>Administrator needed</dt><dd>No</dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-27">27 December 2026</time></dd></div></dl></header>
+<div class="prose"><p>OneDrive works through your files one after another. A name it cannot accept, a file that is open in another program, or a full account can hold up the whole line. Find what blocks it before you reset anything.</p>
+<h2>Before you start</h2>
 <ul>
-  <li>Sync is paused.</li>
-  <li>Some files have names or paths OneDrive cannot sync, such as very long paths or reserved characters.</li>
-  <li>The OneDrive client is stalled.</li>
-</ul>
-<h2>Fix 1: Pause and resume sync</h2>
-<ol>
-  <li>Click the OneDrive icon in the notification area.</li>
-  <li>Select <strong>Help &amp; Settings &gt; Pause syncing</strong>, choose 2 hours, then resume.</li>
+<li>Open <code>onedrive.com</code> in a browser and check that your latest files are there.</li>
+<li>Copy any important file that has not synced to a folder outside OneDrive.</li>
+<li>After adding thousands of files, OneDrive can need hours. Check whether the number of remaining files goes down.</li>
+</ul></div>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">Fixes, in order</h2><ol><li><a href="#fix-1">Read what OneDrive is telling you</a> <span>3 min</span></li><li><a href="#fix-2">Fix the names it cannot accept</a> <span>5 min</span></li><li><a href="#fix-3">Close open files and pause once</a> <span>5 min</span></li><li><a href="#fix-4">Reset OneDrive</a> <span>10 min</span></li><li><a href="#fix-5">Unlink and link the PC</a> <span>10 min</span></li></ol><p>Stop as soon as one works.</p></nav>
+<div class="fixes"><section class="fix" id="fix-1"><h2><span class="plug" aria-hidden="true">1</span><span class="sr">Fix 1: </span>Read what OneDrive is telling you</h2><p class="time">About 3 min</p><ol>
+<li>Select the OneDrive cloud icon near the clock. If you do not see it, select the small arrow first.</li>
+<li>Read the message at the top. A red cross or a warning triangle names the file with the problem.</li>
+<li>If the icon has a pause symbol, select it and choose <strong>Resume syncing</strong>.</li>
+<li>Select the gear, then <strong>Settings &gt; Account</strong>, and check the space used. When the account is full, nothing uploads.</li>
 </ol>
-<h2>Fix 2: Check for file problems</h2>
-<p>Open <strong>Help &amp; Settings &gt; View sync problems</strong>. Rename files that have reserved characters (<code>* : &lt; &gt; ? / \ |</code>) or move files with very long paths to a shorter folder.</p>
-<h2>Fix 3: Reset OneDrive</h2>
-<ol>
-  <li>Press <kbd>Win</kbd> + <kbd>R</kbd> and run:</li>
+<div class="result"><strong>What you should see</strong><p>You know which case you have: paused, full, a named file, or no message at all.</p></div></section><section class="fix" id="fix-2"><h2><span class="plug" aria-hidden="true">2</span><span class="sr">Fix 2: </span>Fix the names it cannot accept</h2><p class="time">About 5 min</p><ol>
+<li>Look for these characters in the names of the file and its folders, and rename them:</li>
 </ol>
-<pre><code>%localappdata%\Microsoft\OneDrive\onedrive.exe /reset</code></pre>
-<p>Wait one to two minutes. OneDrive restarts and checks your files again. The reset does not delete your files.</p>
-<h2>How to confirm it worked</h2>
-<p>The OneDrive icon shows a checkmark, and the status reads <strong>Up to date</strong>. Save a test file and check that it appears in the cloud.</p>
-<h2>If nothing works</h2>
-<p>Confirm that you are signed in to the account you expect (<strong>Help &amp; Settings &gt; Settings &gt; Account</strong>) and that storage is not full. If you use a work account, contact your IT administrator.</p>
-
-    <div class="ad-slot"><!-- AdSense unit goes here after approval --></div>
-    <section class="related"><h2 class="section-title">Related guides</h2><ul><li><a href="outlook-stuck-connecting.html">Outlook stuck on 'Connecting': causes and fixes</a></li><li><a href="teams-notifications-missing.html">Microsoft Teams not showing notifications: fixes</a></li></ul></section>
-  </article>
-</div>
-  </main>
-  <footer class="site">
-    <div class="wrap">
-      <div>&copy; 2026 Tech Fixes</div>
-      <div><a href="../sobre-mi.html">About</a><a href="../contacto.html">Contact</a><a href="../privacidad.html">Privacy</a><a href="../cookies.html">Cookies</a><a href="../terminos.html">Terms</a></div>
-    </div>
-  </footer>
+<div class="cmd"><pre tabindex="0"><code>&quot; * : &lt; &gt; ? / \ |</code></pre><button type="button">Copy</button></div>
+<ol start="2">
+<li>Remove spaces at the start or end of a name.</li>
+<li>Shorten long paths. The whole path in OneDrive can have up to 400 characters, so many nested folders with long names reach the limit.</li>
+<li>Files ending in <code>.tmp</code>, and files that start with <code>~$</code>, do not sync. They are temporary files, so you can ignore them.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>The warning disappears after you rename the file.</p></div></section><section class="fix" id="fix-3"><h2><span class="plug" aria-hidden="true">3</span><span class="sr">Fix 3: </span>Close open files and pause once</h2><p class="time">About 5 min</p><ol>
+<li>Close Word, Excel, Outlook and any program that has files from OneDrive open.</li>
+<li>Select the OneDrive icon, then the gear, then <strong>Pause syncing &gt; 2 hours</strong>.</li>
+<li>Wait half a minute, open it again and select <strong>Resume syncing</strong>.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>The list of files starts to move.</p></div></section><section class="fix" id="fix-4"><h2><span class="plug" aria-hidden="true">4</span><span class="sr">Fix 4: </span>Reset OneDrive</h2><p class="time">About 10 min</p><p>A reset rebuilds the app's list of files. Microsoft states that you do not lose files or data.</p>
+<div class="warn"><strong>Careful</strong><p>If you had chosen to sync only some folders, you must choose them again afterwards.</p></div>
+<ol>
+<li>Press <kbd>Win</kbd> + <kbd>R</kbd>, paste this and press Enter:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>%localappdata%\Microsoft\OneDrive\onedrive.exe /reset</code></pre><button type="button">Copy</button></div>
+<ol start="2">
+<li>If Windows cannot find it, use this instead:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>C:\Program Files\Microsoft OneDrive\onedrive.exe /reset</code></pre><button type="button">Copy</button></div>
+<ol start="3">
+<li>The icon disappears. Wait two minutes.</li>
+<li>If it does not come back, open Start, type <code>OneDrive</code> and open it.</li>
+<li>Leave the PC on. OneDrive checks every file, which can take a long time.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>The icon returns, and at the end it says your files are synced.</p></div></section><section class="fix" id="fix-5"><h2><span class="plug" aria-hidden="true">5</span><span class="sr">Fix 5: </span>Unlink and link the PC</h2><p class="time">About 10 min</p><ol>
+<li>In OneDrive <strong>Settings &gt; Account</strong>, select <strong>Unlink this PC</strong>. Files that are only in the cloud disappear from the folder but stay online.</li>
+<li>Sign in again when OneDrive asks.</li>
+<li>Choose the same folder as before and confirm that you want to use it. This avoids a second copy of everything.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>A small test file you save on the PC appears at onedrive.com.</p></div></section></div>
+<div class="prose end"><h2>If it is still stuck</h2>
+<p>Look at how many files you sync. Microsoft recommends no more than 300,000 in total for best performance. Use <strong>Settings &gt; Account &gt; Choose folders</strong> to leave out archives. On a work account, your administrator can see whether a policy blocks the file type.</p></div>
+<aside class="proof"><h2>How this guide was checked</h2><p>The steps come from Microsoft's published instructions and common support practice. They have not yet been run from start to finish on a test PC.</p><ul><li><a href="https://support.microsoft.com/en-us/onedrive/reset-onedrive">Reset OneDrive</a></li><li><a href="https://support.microsoft.com/en-us/onedrive/restrictions-and-limitations-in-onedrive-and-sharepoint">Restrictions and limitations in OneDrive and SharePoint</a></li></ul>
+<p>Did a step not match your screen? <a href="https://github.com/TechFixDesk/techfixdesk.github.io/issues">Tell us</a>.</p></aside>
+<section class="related"><h2>More Microsoft 365 problems</h2><ul class="run"><li data-words="outlook will not connect outlook is stuck on trying to connect email disconnected working offline send receive password profile ost add-in new outlook classic microsoft-365"><a href="/microsoft-365/outlook-stuck-connecting.html">Outlook will not connect</a></li><li data-words="teams does not show my camera the camera does not work in microsoft teams webcam video black screen no camera found meeting zoom privacy microsoft-365"><a href="/microsoft-365/teams-camera-not-working.html">Teams does not show my camera</a></li><li data-words="teams does not notify me microsoft teams does not show notifications alerts banner sound message call muted do not disturb quiet hours focus microsoft-365"><a href="/microsoft-365/teams-notifications-missing.html">Teams does not notify me</a></li><li data-words="i closed word or excel without saving recover an unsaved word or excel file lost document autorecover autosave deleted overwritten version history powerpoint asd crash microsoft-365"><a href="/microsoft-365/recover-unsaved-office-file.html">I closed Word or Excel without saving</a></li></ul></section>
+</article></div>
+</main>
+<footer><div class="wrap">
+<p>Tech Fix Desk is an independent site. It is not connected with Microsoft.</p>
+<nav aria-label="About this site"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy and cookies</a><a href="/terms.html">Terms</a></nav>
+</div></footer>
 </body>
 </html>

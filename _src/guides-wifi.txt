@@ -1,0 +1,209 @@
+@@ wifi/wifi-keeps-disconnecting-windows-11
+short: Wi-Fi keeps dropping
+title: Wi-Fi keeps disconnecting in Windows 11
+desc: Stop Wi-Fi drops in Windows 11: find out if it is the PC or the router, turn off adapter power saving, change band and repair the driver.
+time: 10 to 40 minutes
+admin: For fixes 3 to 5
+words: wireless drops reconnect unstable signal power management netsh
+src: Fix Wi-Fi connection issues in Windows|https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows
+
+When Wi-Fi drops and comes back, either the router lost the PC or the PC switched off its own Wi-Fi to save power. The first step tells you which one, so you do not waste time on the wrong device.
+
+== Before you start
+- Use a phone on the same Wi-Fi when the PC drops. If the phone also loses internet, go straight to fix 2: the router is the problem.
+- If you use a VPN, disconnect it and test without it.
+- Have your Wi-Fi password at hand.
+
+=> Measure the drops | 15 min
+1. Find your router's address. Open Command Prompt from Start and run:
+```
+ipconfig | findstr /i "gateway"
+```
+2. Ping that address without stopping. Replace the number with yours:
+```
+ping -t 192.168.1.1
+```
+3. Open a second Command Prompt and ping an address on the internet:
+```
+ping -t 8.8.8.8
+```
+4. Wait for a drop, then look at both windows. Press [[Ctrl]] + [[C]] to stop.
+? If both windows show "Request timed out", the PC lost the router: continue with fix 3. If only the second one does, the Wi-Fi is fine and your internet service dropped: use fix 2.
+
+=> Restart the modem and router | 5 min
+1. Unplug the router, and the modem if it is a separate box.
+2. Wait at least 30 seconds.
+3. Plug in the modem first and wait until its lights stop blinking. Then plug in the router.
+4. Wait a few minutes and connect again.
+5. If your PC sees two networks from the same router, one for 2.4 GHz and one for 5 GHz, try the other one. 5 GHz is faster and less crowded. 2.4 GHz reaches further.
+? The connection holds for longer than it did before.
+
+=> Stop Windows from switching off the adapter | 3 min
+1. Right-click **Start** and select **Device Manager**.
+2. Expand **Network adapters** and double-click the one with Wi-Fi, Wireless or 802.11 in its name.
+3. Open the **Power Management** tab.
+4. Clear **Allow the computer to turn off this device to save power** and select **OK**.
+! Many recent laptops do not have this tab. That is normal: go on to the next fix.
+? Wi-Fi survives a period when you do not touch the PC, and still works after sleep.
+
+=> Forget the network and reset its settings | 10 min
+! `ipconfig /release` disconnects you until `/renew` finishes. Do not run it on a computer you are controlling remotely. If you set a fixed IP address by hand, write it down first: the reset removes it.
+1. Open **Settings > Network & internet > Wi-Fi > Manage known networks**.
+2. Select your network, then **Forget**. Connect again with the password.
+3. If it still drops, open Command Prompt as administrator and run these commands in order:
+```
+netsh winsock reset
+netsh int ip reset
+ipconfig /release
+ipconfig /renew
+ipconfig /flushdns
+```
+4. Restart the PC.
+? You reconnect after the restart and the drops stop.
+
+=> Repair the Wi-Fi driver | 10 min
+1. In **Device Manager > Network adapters**, right-click the Wi-Fi adapter and select **Properties > Driver**.
+2. If the drops began after an update, select **Roll Back Driver**.
+3. If that is grey, download the Wi-Fi driver for your model from the PC maker's website. Do this before step 4, while you still have internet.
+4. Right-click the adapter, select **Uninstall device** and restart. Windows installs it again.
+5. Install the driver you downloaded.
+? The adapter shows no warning and the connection is stable.
+
+== If it still drops
+Take the PC next to the router. If it is stable there, the signal is weak where you normally sit: move the router into the open, or add a mesh point. If it drops even beside the router while other devices are fine, a USB Wi-Fi adapter is a cheap way to confirm that the built-in one is faulty.
+
+@@ wifi/connected-no-internet
+short: Connected, but no internet
+title: Wi-Fi says connected, but there is no internet
+desc: Fix "No internet" in Windows 11 when Wi-Fi is connected: check the router, sign-in pages, VPN and proxy, DNS and network settings.
+time: 5 to 30 minutes
+admin: For fixes 4 and 5
+words: no internet secured globe icon dns limited hotel proxy vpn 169.254
+src: Fix Wi-Fi connection issues in Windows|https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows
+
+Your PC reaches the router, but nothing beyond it answers. A globe icon in place of the Wi-Fi symbol means the same thing. The fault can be your provider, the router, or a setting on the PC. Check them in that order.
+
+== Before you start
+- Open a website on a phone that uses the same Wi-Fi, with mobile data turned off. If the phone fails too, only fix 1 can help you.
+- In a hotel, airport or café, go to fix 2 first.
+
+=> Restart the router | 5 min
+1. Unplug the modem and the router. Wait at least 30 seconds.
+2. Plug in the modem, wait for steady lights, then plug in the router.
+3. After a few minutes, test on the phone and on the PC.
+4. If neither works, look for a red or orange internet light on the box and check your provider's status page with mobile data.
+? Websites open on the phone. If they open there but not on the PC, continue.
+
+=> Open the sign-in page of a public network | 2 min
+Public Wi-Fi often blocks everything until you accept its terms.
+1. Open a browser and go to this address. It has no encryption, so the network can show its own page:
+```
+http://neverssl.com
+```
+2. Complete the sign-in or accept the terms.
+3. If nothing appears, forget the network, connect again and wait for the pop-up.
+! Never type your email password on such a page. A real sign-in page asks for a room number, a voucher or a click.
+? Normal websites open.
+
+=> Turn off VPN and proxy | 3 min
+A VPN or proxy that has stopped working blocks all traffic.
+1. Disconnect any VPN and close its app.
+2. Open **Settings > Network & internet > Proxy**.
+3. Next to **Use a proxy server**, select **Edit** or **Set up** and make sure it is off. Leave **Automatically detect settings** on.
+4. Check the date and time in **Settings > Time & language > Date & time**. A wrong date breaks secure websites.
+! On a work computer, ask your IT department before you change the proxy.
+? Websites open. If they do, update or reinstall the VPN app.
+
+=> Find out if DNS is the problem | 5 min
+DNS turns names such as microsoft.com into addresses. When it fails, everything looks broken although the connection works.
+1. Open Command Prompt as administrator and run:
+```
+ping 8.8.8.8
+```
+2. Then run:
+```
+ping microsoft.com
+```
+3. If the first works and the second says it "could not find host", DNS is the problem. Clear the saved answers:
+```
+ipconfig /flushdns
+```
+4. If it still fails, open **Settings > Network & internet > Wi-Fi**, select your network's properties, then **Edit** next to **DNS server assignment**.
+5. Choose **Manual**, turn on **IPv4** and type `1.1.1.1` as preferred and `8.8.8.8` as alternate. Save.
+! Work and school networks often need their own DNS. On those, leave it on **Automatic**.
+? `ping microsoft.com` shows an address in brackets. It does not matter if the replies time out: some sites do not answer pings.
+
+=> Reset the network settings | 10 min
+! Network reset removes all saved Wi-Fi passwords, and you may need to set up VPN software again. Have your password ready.
+1. In Command Prompt as administrator, run:
+```
+netsh winsock reset
+netsh int ip reset
+ipconfig /release
+ipconfig /renew
+```
+2. Restart the PC and test.
+3. If that fails, open **Settings > Network & internet > Advanced network settings > Network reset** and select **Reset now**.
+? `ipconfig` shows an address that does not start with `169.254`. That range means the router never gave the PC an address.
+
+== If there is still no internet
+Connect the PC to your phone's hotspot. If it works there, the PC is fine and the fault is between it and your router: check whether the router blocks the PC or has reached a limit of devices. If the hotspot fails too, look for security software with its own firewall and turn that off for one minute to test.
+
+@@ wifi/slow-wifi
+short: Wi-Fi is slow
+title: Slow Wi-Fi: find the bottleneck and fix it
+desc: Find out why Wi-Fi is slow on your PC: test by cable, compare bands, move the router, stop background downloads and check the adapter's speed.
+time: 15 to 40 minutes
+admin: No
+words: speed test slow internet 5ghz 2.4ghz channel buffering router mesh lag
+src: Fix Wi-Fi connection issues in Windows|https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows
+
+Slow Wi-Fi has three possible causes: the internet service, the wireless link, or something on the PC using the connection. Three short tests show which one you have.
+
+== Before you start
+- Look up the speed you pay for on your bill. It is in Mbps.
+- Pause downloads and video streams in the house during the tests.
+- Use the same speed test site each time and run it twice.
+
+=> Test in three places | 10 min
+1. Run a speed test where you normally use the PC. Write the download figure down.
+2. Take the PC to the same room as the router and test again.
+3. If you can, connect the PC to the router with a network cable and test a third time.
+? Compare the figures. Slow by cable too: the internet service or router is the cause, so call your provider with the numbers. Fast by cable and slow everywhere on Wi-Fi: use fix 2. Fast beside the router and slow in your room: use fix 3.
+
+=> Use the faster band | 5 min
+1. Connect to Wi-Fi and open **Settings > Network & internet > Wi-Fi**, then your network's properties.
+2. Look at **Network band** and **Link speed**.
+3. If the band is 2.4 GHz and you are close to the router, connect to the 5 GHz network. Some routers use the same name for both. In that case, look for a setting called "band steering" or "smart connect" in the router.
+4. If the router and the PC both support 6 GHz, it is the best choice in the same room.
+? **Network band** shows 5 GHz or 6 GHz, and the link speed is higher than your internet speed.
+
+=> Put the router in a better place | 10 min
+1. Place it in the open, off the floor, and near the centre of the home. Not in a cupboard or behind the TV.
+2. Keep it away from microwave ovens, cordless phones, large metal objects and fish tanks.
+3. Count the walls between the router and the PC. Brick and concrete cost the most signal, above all on 5 GHz.
+4. If one room is always slow, add a mesh point halfway, not inside the slow room. It can only repeat a signal it receives well.
+? The speed in your usual place rises after the move.
+
+=> Choose a clear channel | 5 min
+In a block of flats, many routers share the same channel.
+1. Open Command Prompt and list the networks around you:
+```
+netsh wlan show networks mode=bssid
+```
+2. Look at the **Channel** lines of networks with a strong **Signal**.
+3. Sign in to your router. Its address and password are usually on a label underneath.
+4. For 2.4 GHz, use channel 1, 6 or 11, whichever has the fewest strong neighbours. These three do not overlap.
+5. For 5 GHz, automatic is normally the right choice.
+! Recent versions of Windows may ask you to turn on location before this command works. You can turn it off again afterwards.
+? The speed no longer falls in the evening, when the neighbours are home.
+
+=> Find what is using the connection | 5 min
+1. Press [[Ctrl]] + [[Shift]] + [[Esc]], select **Processes** and sort by **Network**.
+2. Pause anything large at the top, such as cloud backup, game downloads or updates.
+3. Open **Settings > Windows Update > Advanced options > Delivery Optimization** and turn off downloads from other PCs on the internet if you do not want to share your connection.
+4. Disconnect the VPN and test again. A VPN always costs some speed.
+? With nothing running, the **Network** column stays close to 0%.
+
+== If it is still slow
+Test a phone and the PC side by side in the same place. If the phone is much faster, the PC's Wi-Fi adapter is old or its driver is out of date. In **Command Prompt**, `netsh wlan show interfaces` shows the **Radio type**: 802.11n is an older standard, 802.11ac and 802.11ax are newer. A USB adapter is a simple upgrade.

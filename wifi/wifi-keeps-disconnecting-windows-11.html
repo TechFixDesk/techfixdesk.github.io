@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wi-Fi keeps disconnecting in Windows 11 | Tech Fix Desk</title>
+<meta name="description" content="Stop Wi-Fi drops in Windows 11: find out if it is the PC or the router, turn off adapter power saving, change band and repair the driver.">
+<link rel="canonical" href="https://techfixdesk.github.io/wifi/wifi-keeps-disconnecting-windows-11.html">
+<meta property="og:title" content="Wi-Fi keeps disconnecting in Windows 11">
+<meta property="og:description" content="Stop Wi-Fi drops in Windows 11: find out if it is the PC or the router, turn off adapter power saving, change band and repair the driver.">
+<meta property="og:url" content="https://techfixdesk.github.io/wifi/wifi-keeps-disconnecting-windows-11.html">
+<meta property="og:site_name" content="Tech Fix Desk">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=4">
+<script src="/assets/site.js?v=3" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Wi-Fi keeps disconnecting in Windows 11", "description": "Stop Wi-Fi drops in Windows 11: find out if it is the PC or the router, turn off adapter power saving, change band and repair the driver.", "dateModified": "2026-12-27", "mainEntityOfPage": "https://techfixdesk.github.io/wifi/wifi-keeps-disconnecting-windows-11.html", "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
+</head>
+<body class="c-wifi">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">Tech Fix Desk</a>
+<nav aria-label="Topics"><a class="c-windows" href="/windows/">Windows</a><a class="c-wifi" href="/wifi/" aria-current=page>Wi-Fi</a><a class="c-microsoft-365" href="/microsoft-365/">Microsoft 365</a><a class="c-security" href="/security/">Security</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap guide">
+<article>
+<header><p class="crumb"><a href="/">All problems</a> / <a href="/wifi/">Wi-Fi</a></p>
+<h1>Wi-Fi keeps disconnecting in Windows 11</h1>
+<dl class="facts"><div><dt>Time</dt><dd>10 to 40 minutes</dd></div><div><dt>Administrator needed</dt><dd>For fixes 3 to 5</dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-27">27 December 2026</time></dd></div></dl></header>
+<div class="prose"><p>When Wi-Fi drops and comes back, either the router lost the PC or the PC switched off its own Wi-Fi to save power. The first step tells you which one, so you do not waste time on the wrong device.</p>
+<h2>Before you start</h2>
+<ul>
+<li>Use a phone on the same Wi-Fi when the PC drops. If the phone also loses internet, go straight to fix 2: the router is the problem.</li>
+<li>If you use a VPN, disconnect it and test without it.</li>
+<li>Have your Wi-Fi password at hand.</li>
+</ul></div>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">Fixes, in order</h2><ol><li><a href="#fix-1">Measure the drops</a> <span>15 min</span></li><li><a href="#fix-2">Restart the modem and router</a> <span>5 min</span></li><li><a href="#fix-3">Stop Windows from switching off the adapter</a> <span>3 min</span></li><li><a href="#fix-4">Forget the network and reset its settings</a> <span>10 min</span></li><li><a href="#fix-5">Repair the Wi-Fi driver</a> <span>10 min</span></li></ol><p>Stop as soon as one works.</p></nav>
+<div class="fixes"><section class="fix" id="fix-1"><h2><span class="plug" aria-hidden="true">1</span><span class="sr">Fix 1: </span>Measure the drops</h2><p class="time">About 15 min</p><ol>
+<li>Find your router's address. Open Command Prompt from Start and run:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>ipconfig | findstr /i &quot;gateway&quot;</code></pre><button type="button">Copy</button></div>
+<ol start="2">
+<li>Ping that address without stopping. Replace the number with yours:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>ping -t 192.168.1.1</code></pre><button type="button">Copy</button></div>
+<ol start="3">
+<li>Open a second Command Prompt and ping an address on the internet:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>ping -t 8.8.8.8</code></pre><button type="button">Copy</button></div>
+<ol start="4">
+<li>Wait for a drop, then look at both windows. Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to stop.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>If both windows show "Request timed out", the PC lost the router: continue with fix 3. If only the second one does, the Wi-Fi is fine and your internet service dropped: use fix 2.</p></div></section><section class="fix" id="fix-2"><h2><span class="plug" aria-hidden="true">2</span><span class="sr">Fix 2: </span>Restart the modem and router</h2><p class="time">About 5 min</p><ol>
+<li>Unplug the router, and the modem if it is a separate box.</li>
+<li>Wait at least 30 seconds.</li>
+<li>Plug in the modem first and wait until its lights stop blinking. Then plug in the router.</li>
+<li>Wait a few minutes and connect again.</li>
+<li>If your PC sees two networks from the same router, one for 2.4 GHz and one for 5 GHz, try the other one. 5 GHz is faster and less crowded. 2.4 GHz reaches further.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>The connection holds for longer than it did before.</p></div></section><section class="fix" id="fix-3"><h2><span class="plug" aria-hidden="true">3</span><span class="sr">Fix 3: </span>Stop Windows from switching off the adapter</h2><p class="time">About 3 min</p><ol>
+<li>Right-click <strong>Start</strong> and select <strong>Device Manager</strong>.</li>
+<li>Expand <strong>Network adapters</strong> and double-click the one with Wi-Fi, Wireless or 802.11 in its name.</li>
+<li>Open the <strong>Power Management</strong> tab.</li>
+<li>Clear <strong>Allow the computer to turn off this device to save power</strong> and select <strong>OK</strong>.</li>
+</ol>
+<div class="warn"><strong>Careful</strong><p>Many recent laptops do not have this tab. That is normal: go on to the next fix.</p></div>
+<div class="result"><strong>What you should see</strong><p>Wi-Fi survives a period when you do not touch the PC, and still works after sleep.</p></div></section><section class="fix" id="fix-4"><h2><span class="plug" aria-hidden="true">4</span><span class="sr">Fix 4: </span>Forget the network and reset its settings</h2><p class="time">About 10 min</p><div class="warn"><strong>Careful</strong><p><code>ipconfig /release</code> disconnects you until <code>/renew</code> finishes. Do not run it on a computer you are controlling remotely. If you set a fixed IP address by hand, write it down first: the reset removes it.</p></div>
+<ol>
+<li>Open <strong>Settings &gt; Network &amp; internet &gt; Wi-Fi &gt; Manage known networks</strong>.</li>
+<li>Select your network, then <strong>Forget</strong>. Connect again with the password.</li>
+<li>If it still drops, open Command Prompt as administrator and run these commands in order:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>netsh winsock reset
+netsh int ip reset
+ipconfig /release
+ipconfig /renew
+ipconfig /flushdns</code></pre><button type="button">Copy</button></div>
+<ol start="4">
+<li>Restart the PC.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>You reconnect after the restart and the drops stop.</p></div></section><section class="fix" id="fix-5"><h2><span class="plug" aria-hidden="true">5</span><span class="sr">Fix 5: </span>Repair the Wi-Fi driver</h2><p class="time">About 10 min</p><ol>
+<li>In <strong>Device Manager &gt; Network adapters</strong>, right-click the Wi-Fi adapter and select <strong>Properties &gt; Driver</strong>.</li>
+<li>If the drops began after an update, select <strong>Roll Back Driver</strong>.</li>
+<li>If that is grey, download the Wi-Fi driver for your model from the PC maker's website. Do this before step 4, while you still have internet.</li>
+<li>Right-click the adapter, select <strong>Uninstall device</strong> and restart. Windows installs it again.</li>
+<li>Install the driver you downloaded.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>The adapter shows no warning and the connection is stable.</p></div></section></div>
+<div class="prose end"><h2>If it still drops</h2>
+<p>Take the PC next to the router. If it is stable there, the signal is weak where you normally sit: move the router into the open, or add a mesh point. If it drops even beside the router while other devices are fine, a USB Wi-Fi adapter is a cheap way to confirm that the built-in one is faulty.</p></div>
+<aside class="proof"><h2>How this guide was checked</h2><p>The steps come from Microsoft's published instructions and common support practice. They have not yet been run from start to finish on a test PC.</p><ul><li><a href="https://support.microsoft.com/en-us/windows/experience/connectivity-networking/fix-wi-fi-connection-issues-in-windows">Fix Wi-Fi connection issues in Windows</a></li></ul>
+<p>Did a step not match your screen? <a href="https://github.com/TechFixDesk/techfixdesk.github.io/issues">Tell us</a>.</p></aside>
+<section class="related"><h2>More Wi-Fi problems</h2><ul class="run"><li data-words="connected, but no internet wi-fi says connected, but there is no internet no internet secured globe icon dns limited hotel proxy vpn 169.254 wifi"><a href="/wifi/connected-no-internet.html">Connected, but no internet</a></li><li data-words="wi-fi is slow slow wi-fi: find the bottleneck and fix it speed test slow internet 5ghz 2.4ghz channel buffering router mesh lag wifi"><a href="/wifi/slow-wifi.html">Wi-Fi is slow</a></li></ul></section>
+</article></div>
+</main>
+<footer><div class="wrap">
+<p>Tech Fix Desk is an independent site. It is not connected with Microsoft.</p>
+<nav aria-label="About this site"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy and cookies</a><a href="/terms.html">Terms</a></nav>
+</div></footer>
+</body>
+</html>

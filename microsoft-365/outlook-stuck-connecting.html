@@ -1,73 +1,90 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Outlook stuck on 'Connecting': causes and fixes | Tech Fixes</title>
-  <meta name="description" content="Outlook shows Connecting or Trying to connect and never syncs? Check service status, start in Safe Mode and create a new profile.">
-  
-  <link rel="stylesheet" href="../assets/css/style.css?v=2">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Outlook is stuck on Trying to connect | Tech Fix Desk</title>
+<meta name="description" content="Fix Outlook when it shows Trying to connect, Disconnected or Working Offline: test webmail, offline mode, sign-in, add-ins and the profile.">
+<link rel="canonical" href="https://techfixdesk.github.io/microsoft-365/outlook-stuck-connecting.html">
+<meta property="og:title" content="Outlook is stuck on Trying to connect">
+<meta property="og:description" content="Fix Outlook when it shows Trying to connect, Disconnected or Working Offline: test webmail, offline mode, sign-in, add-ins and the profile.">
+<meta property="og:url" content="https://techfixdesk.github.io/microsoft-365/outlook-stuck-connecting.html">
+<meta property="og:site_name" content="Tech Fix Desk">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=4">
+<script src="/assets/site.js?v=3" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Outlook is stuck on Trying to connect", "description": "Fix Outlook when it shows Trying to connect, Disconnected or Working Offline: test webmail, offline mode, sign-in, add-ins and the profile.", "dateModified": "2026-12-27", "mainEntityOfPage": "https://techfixdesk.github.io/microsoft-365/outlook-stuck-connecting.html", "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
 </head>
-<body>
-  <header class="site">
-    <div class="wrap">
-      <a class="logo" href="../index.html">Tech<span>Fixes</span></a>
-      <nav class="main"><a href="../windows/index.html">Windows</a><a href="../microsoft-365/index.html" aria-current="page">Microsoft 365</a><a href="../redes-wifi/index.html">Wi-Fi</a><a href="../seguridad/index.html">Security</a></nav>
-    </div>
-  </header>
-  <main>
-
-<div class="narrow">
-  <article class="guide">
-    <div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Microsoft 365</a></div>
-    <h1>Outlook stuck on 'Connecting': causes and fixes</h1>
-    <p class="meta"><span class="tag">Microsoft 365</span>Last updated: 2026-12-27</p>
-    <div class="notice">This guide has not been tested on a real machine yet. Steps follow standard Windows and Microsoft 365 menus; check them on your own system before relying on them.</div>
-
-<h2>Symptom</h2>
-<p>Outlook shows <strong>Connecting...</strong> or <strong>Trying to connect</strong> in the status bar. New mail does not arrive and sent items do not sync.</p>
-<h2>Likely causes</h2>
+<body class="c-microsoft-365">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">Tech Fix Desk</a>
+<nav aria-label="Topics"><a class="c-windows" href="/windows/">Windows</a><a class="c-wifi" href="/wifi/">Wi-Fi</a><a class="c-microsoft-365" href="/microsoft-365/" aria-current=page>Microsoft 365</a><a class="c-security" href="/security/">Security</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap guide">
+<article>
+<header><p class="crumb"><a href="/">All problems</a> / <a href="/microsoft-365/">Microsoft 365</a></p>
+<h1>Outlook is stuck on Trying to connect</h1>
+<dl class="facts"><div><dt>Time</dt><dd>10 to 40 minutes</dd></div><div><dt>Administrator needed</dt><dd>No</dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-27">27 December 2026</time></dd></div></dl></header>
+<div class="prose"><p>The status bar at the bottom of Outlook says <strong>Trying to connect</strong>, <strong>Disconnected</strong> or <strong>Working Offline</strong>, and new mail stops. Your mail is safe: it is stored on the server. The task is to find out why this one program cannot reach it.</p>
+<h2>Before you start</h2>
 <ul>
-  <li>A Microsoft 365 service incident.</li>
-  <li>A sign-in prompt hidden behind other windows.</li>
-  <li>A faulty add-in.</li>
-  <li>A damaged Outlook profile.</li>
-</ul>
-<h2>Fix 1: Check for a sign-in prompt and restart Outlook</h2>
-<ol>
-  <li>Look for a sign-in window behind other windows or in the taskbar, and complete it.</li>
-  <li>Close Outlook completely, then open it again.</li>
+<li>Find out which Outlook you have. Classic Outlook has a <strong>File</strong> tab at the top left. New Outlook does not. Fixes 1 to 3 are for both, except where noted. Fixes 4 and 5 are for classic Outlook only.</li>
+<li>If you wrote messages that are still in the Outbox, copy their text somewhere before you change the profile.</li>
+</ul></div>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">Fixes, in order</h2><ol><li><a href="#fix-1">Test your account in the browser</a> <span>2 min</span></li><li><a href="#fix-2">Turn off offline mode</a> <span>1 min</span></li><li><a href="#fix-3">Sign in again</a> <span>5 min</span></li><li><a href="#fix-4">Start without add-ins</a> <span>10 min</span></li><li><a href="#fix-5">Create a new profile</a> <span>15 min</span></li></ol><p>Stop as soon as one works.</p></nav>
+<div class="fixes"><section class="fix" id="fix-1"><h2><span class="plug" aria-hidden="true">1</span><span class="sr">Fix 1: </span>Test your account in the browser</h2><p class="time">About 2 min</p><ol>
+<li>Open <code>outlook.office.com</code> for a work or school account, or <code>outlook.com</code> for a personal one.</li>
+<li>Sign in and send yourself a message.</li>
+<li>If the website also fails, check the service status and your storage. When your Microsoft storage is full, you cannot send or receive.</li>
 </ol>
-<h2>Fix 2: Check for a service incident</h2>
-<p>Check the Microsoft 365 status page. If there is an active incident for Exchange Online, wait for it to be resolved instead of changing settings.</p>
-<h2>Fix 3: Start Outlook in Safe Mode and disable add-ins</h2>
+<div class="result"><strong>What you should see</strong><p>Mail works in the browser. That proves the account is fine and the problem is on this PC, so continue.</p></div></section><section class="fix" id="fix-2"><h2><span class="plug" aria-hidden="true">2</span><span class="sr">Fix 2: </span>Turn off offline mode</h2><p class="time">About 1 min</p><p>In classic Outlook, one click can put it offline without you noticing.</p>
 <ol>
-  <li>Press <kbd>Win</kbd> + <kbd>R</kbd>, type <code>outlook.exe /safe</code>, and press Enter.</li>
-  <li>If it connects, an add-in is the cause. Go to <strong>File &gt; Options &gt; Add-ins</strong>.</li>
-  <li>Select <strong>COM Add-ins</strong>, click <strong>Go</strong>, and clear the add-ins one at a time, restarting Outlook each time.</li>
+<li>Open the <strong>Send / Receive</strong> tab.</li>
+<li>Look at <strong>Work Offline</strong> on the right. If it is highlighted, select it once.</li>
+<li>Select <strong>Send/Receive All Folders</strong>.</li>
+<li>In new Outlook, open the <strong>View</strong> tab and select <strong>Sync</strong>.</li>
 </ol>
-<h2>Fix 4: Create a new profile</h2>
+<div class="result"><strong>What you should see</strong><p>The status bar says <strong>Connected to Microsoft Exchange</strong> or <strong>All folders are up to date</strong>.</p></div></section><section class="fix" id="fix-3"><h2><span class="plug" aria-hidden="true">3</span><span class="sr">Fix 3: </span>Sign in again</h2><p class="time">About 5 min</p><p>If you changed your password recently, Outlook may be waiting behind another window for the new one.</p>
 <ol>
-  <li>Open <strong>Control Panel</strong> and search for <strong>Mail</strong>.</li>
-  <li>Click <strong>Show Profiles</strong>, then <strong>Add</strong>. Give the profile a name.</li>
-  <li>Add your email account in the wizard, then set the new profile as the default.</li>
+<li>Minimise all windows and look for a sign-in box.</li>
+<li>Close Outlook. Open Task Manager with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> and end <strong>Microsoft Outlook</strong> if it is still listed.</li>
+<li>Disconnect any VPN and open Outlook again.</li>
+<li>In classic Outlook, go to <strong>File &gt; Office Account</strong>, sign out and sign in again.</li>
 </ol>
-<p>Your old profile stays on the PC, so you can switch back if needed.</p>
-<h2>How to confirm it worked</h2>
-<p>The status bar no longer shows Connecting. Send a test message to another account and confirm it appears in Sent Items.</p>
-<h2>If nothing works</h2>
-<p>Use Outlook on the web (outlook.office.com) to check whether the problem is with your account or with the desktop app. If the web version also fails, contact your IT administrator.</p>
-
-    <div class="ad-slot"><!-- AdSense unit goes here after approval --></div>
-    <section class="related"><h2 class="section-title">Related guides</h2><ul><li><a href="onedrive-sync-stuck.html">OneDrive sync stuck: how to reset it without losing files</a></li><li><a href="teams-notifications-missing.html">Microsoft Teams not showing notifications: fixes</a></li></ul></section>
-  </article>
-</div>
-  </main>
-  <footer class="site">
-    <div class="wrap">
-      <div>&copy; 2026 Tech Fixes</div>
-      <div><a href="../sobre-mi.html">About</a><a href="../contacto.html">Contact</a><a href="../privacidad.html">Privacy</a><a href="../cookies.html">Cookies</a><a href="../terminos.html">Terms</a></div>
-    </div>
-  </footer>
+<div class="result"><strong>What you should see</strong><p>Outlook asks for the new password once and then connects.</p></div></section><section class="fix" id="fix-4"><h2><span class="plug" aria-hidden="true">4</span><span class="sr">Fix 4: </span>Start without add-ins</h2><p class="time">About 10 min</p><p>Classic Outlook only. Add-ins from other companies load with Outlook and can block it.</p>
+<ol>
+<li>Close Outlook, press <kbd>Win</kbd> + <kbd>R</kbd>, type this and press Enter:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>outlook.exe /safe</code></pre><button type="button">Copy</button></div>
+<ol start="2">
+<li>If Outlook connects now, an add-in is the cause. Go to <strong>File &gt; Options &gt; Add-ins</strong>.</li>
+<li>At the bottom, next to <strong>COM Add-ins</strong>, select <strong>Go</strong>.</li>
+<li>Write down which ones are ticked, clear them all and restart Outlook normally.</li>
+<li>Turn them on again one at a time, restarting each time, until the problem returns. Leave that one off.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>Outlook connects in normal mode without the faulty add-in.</p></div></section><section class="fix" id="fix-5"><h2><span class="plug" aria-hidden="true">5</span><span class="sr">Fix 5: </span>Create a new profile</h2><p class="time">About 15 min</p><p>Classic Outlook only. The profile holds your account settings. A new one is quicker than repairing a damaged one.</p>
+<div class="warn"><strong>Careful</strong><p>Mail in Microsoft 365, Outlook.com and other server accounts downloads again. Mail in a local <code>.pst</code> file, or from an old POP account, exists only on your PC. Do not delete the old profile if you have either.</p></div>
+<ol>
+<li>Close Outlook. Open <strong>Control Panel</strong>, search for <strong>Mail</strong> and open <strong>Mail (Microsoft Outlook)</strong>.</li>
+<li>Select <strong>Show Profiles &gt; Add</strong> and give it a name, such as <code>New</code>.</li>
+<li>Type your email address and follow the steps.</li>
+<li>Under <strong>Always use this profile</strong>, choose the new one.</li>
+<li>Open Outlook and let it download your mail. A large mailbox takes a while.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>Outlook connects with the new profile. Keep the old one until you are sure nothing is missing.</p></div></section></div>
+<div class="prose end"><h2>If it still will not connect</h2>
+<p>On a work account, send your IT department the result of each fix and the exact text in the status bar. Meanwhile, keep working in the browser. For a personal account, new Outlook or the website give you your mail while you investigate.</p></div>
+<aside class="proof"><h2>How this guide was checked</h2><p>The steps come from Microsoft's published instructions and common support practice. They have not yet been run from start to finish on a test PC.</p><ul><li><a href="https://support.microsoft.com/en-us/outlook/i-can-t-send-or-receive-messages-in-outlook">I can&#x27;t send or receive messages in Outlook</a></li></ul>
+<p>Did a step not match your screen? <a href="https://github.com/TechFixDesk/techfixdesk.github.io/issues">Tell us</a>.</p></aside>
+<section class="related"><h2>More Microsoft 365 problems</h2><ul class="run"><li data-words="onedrive does not finish syncing onedrive is stuck on syncing sync pending processing changes cloud icon red cross reset storage full path too long microsoft-365"><a href="/microsoft-365/onedrive-sync-stuck.html">OneDrive does not finish syncing</a></li><li data-words="teams does not show my camera the camera does not work in microsoft teams webcam video black screen no camera found meeting zoom privacy microsoft-365"><a href="/microsoft-365/teams-camera-not-working.html">Teams does not show my camera</a></li><li data-words="teams does not notify me microsoft teams does not show notifications alerts banner sound message call muted do not disturb quiet hours focus microsoft-365"><a href="/microsoft-365/teams-notifications-missing.html">Teams does not notify me</a></li><li data-words="i closed word or excel without saving recover an unsaved word or excel file lost document autorecover autosave deleted overwritten version history powerpoint asd crash microsoft-365"><a href="/microsoft-365/recover-unsaved-office-file.html">I closed Word or Excel without saving</a></li></ul></section>
+</article></div>
+</main>
+<footer><div class="wrap">
+<p>Tech Fix Desk is an independent site. It is not connected with Microsoft.</p>
+<nav aria-label="About this site"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy and cookies</a><a href="/terms.html">Terms</a></nav>
+</div></footer>
 </body>
 </html>

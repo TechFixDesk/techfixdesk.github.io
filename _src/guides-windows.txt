@@ -1,0 +1,442 @@
+@@ windows/printer-offline-windows-11
+short: Printer shows Offline
+title: Printer shows Offline in Windows 11
+desc: Get an offline printer working again: check the connection, clear the print queue, restart the Print Spooler, fix the port and reinstall the printer.
+time: 5 to 30 minutes
+admin: Yes, for fixes 3 and 4
+words: print queue stuck job paper spooler port ip hp epson canon brother not printing
+checked: The Print Spooler commands were run on Windows 11 Pro (build 26300) and worked. The port and reinstall steps come from Microsoft's instructions and have not been run on a real printer.
+src: Troubleshooting offline printer problems in Windows|https://support.microsoft.com/en-us/windows/hardware/printer/troubleshooting-offline-printer-problems-in-windows
+src: Fix print job stuck in queue errors in Windows|https://support.microsoft.com/en-us/windows/hardware/printer/fix-print-job-stuck-in-queue-errors-in-windows
+
+"Offline" means Windows sent a message to the printer and got no answer. The printer may be asleep, on another Wi-Fi network, or at a new network address that Windows does not know about. Work through the fixes in order: the first two solve most cases and change nothing on your PC.
+
+== Before you start
+- Look at the printer's own screen or lights. Clear any paper jam, empty ink or open door message first.
+- Note how it connects: USB cable, Wi-Fi, or through another computer. Fix 4 is only for network printers.
+- If other people use the same printer, ask if it works for them. If it fails for everyone, the problem is the printer or the network, not your PC.
+
+=> Restart the printer and check its connection | 3 min
+1. Turn the printer off and unplug it. Wait 30 seconds, plug it in and turn it on.
+2. Wait until it finishes starting up and the lights stop blinking.
+3. For a USB printer, unplug the cable and connect it directly to the PC, not through a hub.
+4. For a Wi-Fi printer, open the network menu on the printer's screen and read the network name. It must be the same network your PC uses. A guest network counts as a different one.
+5. Restart your PC and print one page.
+? The printer no longer says Offline under **Settings > Bluetooth & devices > Printers & scanners**.
+
+=> Clear the queue and turn off offline mode | 3 min
+One damaged document can block everything behind it.
+1. Open **Settings > Bluetooth & devices > Printers & scanners** and select your printer.
+2. Select **Open print queue**.
+3. Select the three dots, then **Cancel all**. Wait for the list to empty.
+4. If your version of the window has a **Printer** menu, open it and clear the ticks next to **Use Printer Offline** and **Pause Printing**.
+5. Go back to the printer's page and select **Set as default**. If the button is missing, turn off **Let Windows manage my default printer** on the previous page.
+? The queue is empty and a new test page leaves the list after a few seconds.
+
+=> Restart the Print Spooler and empty its folder | 5 min
+The Print Spooler is the Windows service that passes documents to the printer. If a job will not cancel, stop the service, delete the stuck files and start it again.
+! This deletes every document waiting to print, for all printers on this PC. The original files are not touched.
+1. Open Start, type `cmd`, right-click **Command Prompt** and select **Run as administrator**.
+2. Stop the service:
+```
+net stop spooler
+```
+3. Delete the waiting jobs:
+```
+del /q "%systemroot%\System32\spool\PRINTERS\*.*"
+```
+4. Start the service again:
+```
+net start spooler
+```
+? The last command answers "The Print Spooler service was started successfully." If you see "Access is denied", the window was not opened as administrator.
+
+=> Correct the printer's network address | 10 min
+Routers can give a printer a new address after a restart. Windows keeps sending pages to the old one. Skip this fix for USB printers.
+1. Find the printer's current IP address on its screen, usually under Network or Wi-Fi status. Many printers can also print a network report. It looks like `192.168.1.45`.
+2. In **Printers & scanners**, select the printer, then **Printer properties**.
+3. Open the **Ports** tab. The ticked row is the one in use. Compare its address with the one you wrote down.
+4. If they differ, select **Add Port**, then **Standard TCP/IP Port**, then **New Port**. Type the current address and finish the wizard.
+5. Make sure the new port is ticked and select **Apply**.
+6. To stop this happening again, reserve that address for the printer in your router. Look for "DHCP reservation" or "static lease".
+? **Print Test Page** on the **General** tab prints a page.
+
+=> Remove the printer and add it again | 10 min
+1. In **Printers & scanners**, select the printer, then **Remove**, and confirm.
+2. Restart the PC.
+3. Go back to the same page and select **Add device** next to **Add a printer or scanner**.
+4. Select your printer when it appears. If it does not, install the software from the manufacturer's website for your exact model.
+! On a PC with an ARM processor, such as many Copilot+ PCs, the manufacturer's installer may fail. Use **Add device** instead.
+? The new entry prints a test page.
+
+== If it is still offline
+Connect a network printer by USB, even for one page. If it prints, the printer works and the fault is in the Wi-Fi connection: run the printer's own network setup again. If it also fails by USB on a second computer, contact the manufacturer.
+
+@@ windows/windows-update-stuck
+short: Windows Update is stuck or fails
+title: Windows Update is stuck or keeps failing
+desc: Fix a Windows update that stops at a percentage or fails after each restart: free space, reset the update cache and repair system files with DISM and SFC.
+time: 15 minutes to 1 hour
+admin: Yes, for fixes 3 and 4
+words: 0x80070005 0x800f081f 0x80073712 error code download installing percentage pending restart softwaredistribution
+checked: The cache reset in fix 3 was run on Windows 11 Pro (build 26300) and worked. The repair commands in fix 4 come from Microsoft's instructions and have not been run to the end.
+src: Windows Update: additional resources|https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/additional-resources-for-windows-update
+src: Free up space for Windows updates|https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/free-up-space-for-windows-updates
+
+A Windows update downloads files into a cache, checks them and installs them during a restart. If one of those files is damaged or the disk is full, the update stops or undoes itself. These fixes go from the quickest to the most thorough.
+
+== Before you start
+- Give it time. A large update can sit at the same percentage for a long while. If the disk light is still flickering, leave it alone.
+- Do not turn the PC off while the screen says "Do not turn off your computer".
+- Plug in a laptop.
+- Open **Settings > Windows Update > Update history** and write down the error code next to the failed update.
+
+=> Restart and run the troubleshooter | 10 min
+1. Select **Start > Power > Restart**. Choose Restart, not Shut down.
+2. Open **Settings > System > Troubleshoot > Other troubleshooters**.
+3. Select **Run** next to **Windows Update** and follow the instructions.
+4. Go to **Settings > Windows Update** and select **Check for updates**.
+? The update gets past the point where it stopped before.
+
+=> Free up space on the Windows drive | 10 min
+Microsoft says monthly updates typically need 2 to 3 GB free or more, and yearly feature updates 6 to 11 GB or more.
+1. Open **Settings > System > Storage**.
+2. Select **Cleanup recommendations**, review each group and select **Clean up** for the ones you do not need.
+3. Disconnect USB drives and memory cards you are not using.
+4. Try the update again.
+? The Storage page shows more free space than the update needs.
+
+=> Reset the update cache | 10 min
+This makes Windows throw away the downloaded update files and fetch them again. It does not remove updates that are already installed or any personal files.
+1. Open Start, type `cmd`, right-click **Command Prompt** and select **Run as administrator**.
+2. Stop the two services that use the cache:
+```
+net stop wuauserv
+net stop bits
+```
+3. Rename the cache folder, so you can go back if needed:
+```
+ren %systemroot%\SoftwareDistribution SoftwareDistribution.old
+```
+4. Start the services again:
+```
+net start wuauserv
+net start bits
+```
+5. Restart the PC and check for updates. The first check takes longer than usual.
+! "The service is not started" after `net stop` is normal. Continue. If `ren` says "Access is denied", the service started again by itself: repeat step 2 and run `ren` straight away.
+? Windows creates a new `SoftwareDistribution` folder. When updates work again, you can delete `SoftwareDistribution.old` to recover its space.
+
+=> Repair Windows system files | 30 min
+DISM repairs the copy of Windows that repairs are taken from. SFC then uses that copy to replace damaged files. Run them in this order.
+1. In the same administrator window, run:
+```
+DISM /Online /Cleanup-Image /RestoreHealth
+```
+2. Wait for "The restore operation completed successfully." It needs an internet connection and may pause at one percentage for several minutes.
+3. Then run:
+```
+sfc /scannow
+```
+4. Restart the PC and try the update again.
+? SFC ends with "did not find any integrity violations" or "found corrupt files and successfully repaired them". If it says it could not fix some files, restart and run both commands once more.
+
+== If the update still fails
+Search Microsoft's website for the error code you wrote down, together with the update number that starts with KB. If only one update fails, download that KB from the Microsoft Update Catalog and install it by hand. If every update fails, back up your files before you try a Windows repair installation.
+
+@@ windows/windows-slow-startup-apps
+short: PC is slow after signing in
+title: Windows 11 is slow after you sign in
+desc: Find out what slows your PC after sign-in: disable startup apps, spot the process using the disk or memory, free space and check for malware.
+time: 15 to 30 minutes
+admin: No
+words: startup boot slow laggy 100% disk memory task manager lag freeze
+src: Tips to improve PC performance in Windows|https://support.microsoft.com/en-gb/topic/b3b3ef5b-5953-fb6a-2528-4bbed82fba96
+
+When you sign in, every app that is set to start with Windows competes for the disk and memory at the same moment. The desktop appears, but clicks take seconds to respond. Measure first, then change one thing at a time so you know what helped.
+
+== Before you start
+- Restart the PC and time how long it takes from typing your PIN until you can open a browser. Write it down.
+- If the slowness began after a large Windows update, wait an hour with the PC on. Windows does background work after updates.
+
+=> Turn off apps that start with Windows | 5 min
+1. Press [[Ctrl]] + [[Shift]] + [[Esc]] to open Task Manager.
+2. Select **Startup apps** on the left.
+3. Select the **Startup impact** column to put the heaviest apps first.
+4. Right-click an app you do not need straight away and select **Disable**. Chat apps, game launchers, music players and updaters are good candidates.
+5. Restart and time the sign-in again.
+! Leave security software, touchpad, audio and graphics entries enabled. If you do not recognise a name, right-click it and select **Search online** before you decide.
+? Disabled apps still open normally when you start them yourself.
+
+=> Find what is using the PC | 5 min
+1. Open Task Manager and select **Processes**.
+2. Select the **Disk** column title, wait half a minute, and look at the top entries. Repeat with **Memory** and **CPU**.
+3. If one app stays at the top, close it and see if the PC recovers. Then update or uninstall that app.
+4. If **Memory** is above about 85% with only a few programs open, close browser tabs first. If it is always that high, the PC needs more memory for the way you use it.
+? With nothing open, the Disk column settles close to 0% within a few minutes of signing in.
+
+=> Make room on the Windows drive | 10 min
+Windows needs free space for temporary files. A nearly full drive slows everything.
+1. Open **Settings > System > Storage** and check how much of drive C is used.
+2. Select **Cleanup recommendations** and remove what you do not need.
+3. Turn on **Storage Sense** so Windows does this regularly.
+? Drive C has at least 15 to 20 GB free. For more ways to do this, see [the guide to freeing space](disk-full.html).
+
+=> Check the power mode | 2 min
+1. Open **Settings > System > Power & battery**, or **Power** on a desktop PC.
+2. Under **Power mode**, choose **Balanced** or **Best performance**.
+3. On a laptop, test again with the charger connected. Some laptops slow down on battery.
+? The PC feels the same on battery and on mains, or you know that battery saving was the cause.
+
+=> Scan for malware | 15 min
+1. Open **Windows Security** from Start.
+2. Select **Virus & threat protection**, then **Scan options**.
+3. Choose **Full scan** and select **Scan now**. You can keep using the PC, but it will be slower during the scan.
+? The scan finishes with no current threats.
+
+== If it is still slow
+Open Task Manager, select **Performance** and then your disk. If it says **HDD**, the PC has a mechanical drive. Replacing it with an SSD usually makes a bigger difference than any setting. If it already has an SSD, note which process stays busy and search for that name.
+
+@@ windows/disk-full
+short: Drive C is full
+title: Drive C is full: how to free up space safely
+desc: Free up space on drive C in Windows 11 without deleting anything important: cleanup recommendations, large files, old Windows versions and OneDrive.
+time: 15 to 40 minutes
+admin: Only to delete old Windows files
+words: low disk space storage sense clean temporary files windows.old ssd red bar hibernation
+src: Manage drive space with Storage Sense|https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense
+src: Delete your previous version of Windows|https://support.microsoft.com/en-us/windows/deployment/install-upgrade/delete-your-previous-version-of-windows
+
+A full Windows drive stops updates, makes apps crash and slows the PC. The aim here is to remove things Windows can recreate first, and your own files last.
+
+== Before you start
+- Look at how much space you have now: open **Settings > System > Storage**.
+- Check your Recycle Bin and Downloads folder for anything you still want. Both appear in the cleanup lists.
+- Never delete files by hand from `C:\Windows`, `C:\Program Files` or `C:\ProgramData`.
+
+=> Use the built-in cleanup | 10 min
+1. In **Settings > System > Storage**, select **Cleanup recommendations**.
+2. Open each group. **Temporary files** is safe for almost everyone.
+3. Untick **Downloads** unless you have checked that folder.
+4. Select **Clean up** under each group.
+5. Go back and select **Temporary files** in the list to see further categories, such as delivery optimisation files and thumbnails.
+? The free space figure at the top of the Storage page goes up.
+
+=> Remove the previous version of Windows | 10 min
+After a large upgrade, Windows keeps the old version so you can go back. It can take many gigabytes. Windows normally deletes it by itself 10 days after the upgrade.
+! After this you cannot go back to the previous version. Only do it if the PC has been working well since the upgrade.
+1. In **Settings > System > Storage**, open **Cleanup recommendations** or **Temporary files**.
+2. Tick **Previous Windows installation(s)**. If it is not listed, there is nothing to remove.
+3. Select **Clean up** or **Remove files**.
+? The folder `C:\Windows.old` is gone.
+
+=> Find your largest files and apps | 10 min
+1. Open **Settings > Apps > Installed apps** and sort by **Size**.
+2. Uninstall games and programs you no longer use, with the three dots next to each one.
+3. Open File Explorer, go to **This PC > C:** and click in the search box.
+4. Type this and press Enter:
+```
+size:gigantic
+```
+5. Windows lists files larger than 4 GB. Look at the folder of each one. Move videos, backups and disc images you recognise to another drive.
+! Leave files such as `pagefile.sys`, `hiberfil.sys` and `swapfile.sys` alone. Windows manages them.
+? You have moved or removed the few items that take the most space.
+
+=> Keep OneDrive files in the cloud only | 5 min
+If you use OneDrive, files can stay visible on the PC without taking space.
+1. Open File Explorer and select your OneDrive folder.
+2. Right-click a folder you rarely open and select **Free up space**.
+3. The icon changes to a cloud. The files download again when you open them, so you need internet at that moment.
+! Do not use Delete for this. Deleting a file in the OneDrive folder also deletes it from the cloud.
+? The folder shows cloud icons and the free space goes up.
+
+=> Let Windows keep it clean | 2 min
+1. In **Settings > System > Storage**, turn on **Storage Sense**.
+2. Select the words **Storage Sense** to open its options.
+3. Set it to run every month, and set **Downloads** to **Never** if you keep things there.
+? Storage Sense shows **On**.
+
+== If the drive fills up again
+Check the Storage page a week later and compare the categories. The one that grew tells you where to look. If your PC has a 128 GB drive or smaller, a larger SSD or an external drive for photos and videos is the lasting solution.
+
+@@ windows/no-sound
+short: No sound from the PC
+title: No sound in Windows 11
+desc: Get sound back in Windows 11: choose the right output, check the volume mixer, turn off enhancements, restart the audio service and fix the driver.
+time: 5 to 20 minutes
+admin: For fixes 4 and 5
+words: audio speakers headphones mute volume realtek hdmi headset silent
+src: Fix audio issues when no sound plays from speakers or headphones in Windows|https://support.microsoft.com/en-us/windows/hardware/audio/fix-audio-issues-when-no-sound-plays-from-speakers-or-headphones-in-windows
+src: Fix sound or audio problems in Windows|https://support.microsoft.com/en-us/windows/hardware/audio/fix-sound-or-audio-problems-in-windows
+
+Most "no sound" problems are not a broken speaker. Windows is sending the sound to a different device, such as a monitor, a TV or headphones in a drawer. Start there.
+
+== Before you start
+- Play something that will not stop, such as a long video, so you can hear the moment it works.
+- Check the volume wheel or mute button on the speakers, headset and keyboard.
+- Try the headphones on a phone. If they are silent there too, the headphones are the problem.
+
+=> Send the sound to the right device | 2 min
+1. Open **Settings > System > Sound**.
+2. Under **Output**, look at every device in the list. Select the one you want to hear.
+3. Raise the **Volume** slider and make sure the speaker icon beside it is not crossed out.
+4. If the list has several similar names, select them one by one while the video plays.
+? You hear the video. If only this fix was needed, unplugging or connecting a screen probably changed the device.
+
+=> Check the app's own volume | 2 min
+If one app is silent and others are not, this is the cause.
+1. In **Settings > System > Sound**, select **Volume mixer**.
+2. Find the app. It appears only while it is open.
+3. Raise its slider and set its **Output device** to **Default**.
+4. In a browser, right-click the tab and check that it does not offer **Unmute site** or **Unmute tab**.
+? The silent app now follows the system volume.
+
+=> Turn off audio enhancements | 3 min
+Extra effects from the sound driver can block sound.
+1. In **Settings > System > Sound**, select your output device to open its page.
+2. Find **Audio enhancements** and set it to **Off**.
+3. On the same page, select **Test** if it is available.
+? You hear the test sound.
+
+=> Restart the Windows Audio service | 3 min
+1. Close the apps that use sound.
+2. Press [[Win]] + [[R]], type `services.msc` and press Enter.
+3. Right-click **Windows Audio** and select **Restart**.
+4. If Windows offers to restart another service with it, accept.
+5. Do the same with **Windows Audio Endpoint Builder**.
+? Both services show **Running** and the volume icon has no red cross.
+
+=> Repair the sound driver | 10 min
+1. Right-click **Start** and select **Device Manager**.
+2. Expand **Sound, video and game controllers**.
+3. If the sound stopped after an update, right-click your audio device, select **Properties > Driver > Roll Back Driver**. The button is grey when there is no earlier driver.
+4. Otherwise right-click the device and select **Uninstall device**, then confirm. Do not worry: Windows installs it again.
+5. Restart the PC and test.
+6. If it is still silent, download the audio driver for your exact model from the PC maker's website.
+? The device appears in the list without a yellow triangle.
+
+== If there is still no sound
+Connect USB or Bluetooth headphones. They do not use the PC's built-in sound chip. If they work, the built-in sound hardware or its socket is probably damaged, and USB headphones or a small USB sound adapter solve it cheaply.
+
+@@ windows/bluetooth-not-working
+short: Bluetooth will not connect
+title: Bluetooth is missing or will not connect in Windows 11
+desc: Fix Bluetooth in Windows 11: a missing Bluetooth switch, a device that will not pair, or headphones and mice that keep disconnecting.
+time: 5 to 25 minutes
+admin: For fix 4
+words: pair pairing headphones mouse keyboard airpods missing toggle disappeared disconnecting
+src: Fix Bluetooth problems in Windows|https://support.microsoft.com/en-us/windows/hardware/bluetooth/fix-bluetooth-problems-in-windows
+src: Fix Bluetooth disappeared in Windows|https://support.microsoft.com/en-us/windows/hardware/bluetooth/fix-bluetooth-disappeared-in-windows
+
+There are two different problems here. If you cannot find the Bluetooth switch at all, the PC has lost contact with its Bluetooth hardware: start with fix 2. If the switch is there but a device will not connect, start with fix 1.
+
+== Before you start
+- Charge the device or change its batteries.
+- Turn off Bluetooth on phones and tablets it has been paired with. Many headphones connect to the last phone first and ignore the PC.
+- If the mouse or keyboard itself is Bluetooth, have a USB one ready. You will lose control for a moment.
+
+=> Remove the device and pair it again | 5 min
+1. Open **Settings > Bluetooth & devices** and check that **Bluetooth** is on.
+2. Select **Devices**, find the device, select its three dots and then **Remove device**.
+3. Put the device in pairing mode. On most headphones and mice, hold the power or Bluetooth button until a light flashes quickly.
+4. Select **Add device > Bluetooth** and choose it from the list.
+5. If it does not appear, go to **Bluetooth & devices > Devices**, set **Bluetooth devices discovery** to **Advanced** and search again.
+? The device shows **Connected**.
+
+=> Turn the PC off completely | 3 min
+Restarting is not enough to reset the Bluetooth hardware. This is the best first step when the switch has disappeared.
+1. Save your work.
+2. Open **Start > Power**, hold [[Shift]] and select **Shut down**.
+3. When the PC is off, wait one minute. On a laptop, unplug the charger too.
+4. Turn it on and look at **Settings > Bluetooth & devices**.
+5. Press [[Win]] + [[A]] and make sure **Airplane mode** is off.
+? The Bluetooth switch is back.
+
+=> Run the troubleshooter | 5 min
+1. Open **Settings > System > Troubleshoot > Other troubleshooters**.
+2. Select **Run** next to **Bluetooth** and follow the instructions.
+? It reports a problem it fixed, or says it found none. Either way, test the device again.
+
+=> Update or reinstall the Bluetooth driver | 10 min
+1. Right-click **Start** and select **Device Manager**.
+2. Expand **Bluetooth**. Your adapter usually has Intel, Realtek, MediaTek or Qualcomm in its name.
+3. Right-click the adapter and select **Update driver > Search automatically for drivers**.
+4. If nothing newer is found, right-click it again, select **Uninstall device** and restart the PC. Windows installs the driver again.
+5. Open **Settings > Windows Update > Advanced options > Optional updates** and install any Bluetooth, driver or firmware updates listed there.
+6. If there is no **Bluetooth** group at all, download the Bluetooth driver for your model from the PC maker's website.
+? The adapter appears without a yellow triangle.
+
+=> Remove interference | 2 min
+If the device connects but stutters or drops:
+1. Move it within a metre of the PC and test.
+2. Unplug USB 3.0 drives and hubs near the device or a Bluetooth adapter. Poorly shielded ones can disturb Bluetooth.
+3. If you use a small USB Bluetooth adapter, move it to a front port or a short extension cable.
+? The connection stays stable for several minutes.
+
+== If Bluetooth still does not work
+Pair the device with a phone. If it fails there too, the device is faulty. If it works, the PC's Bluetooth hardware is the likely cause. A USB Bluetooth adapter is inexpensive and avoids a repair. Disable the built-in adapter in Device Manager before you use one.
+
+@@ windows/blue-screen
+short: Blue or black screen with a stop code
+title: Blue screen in Windows 11: find the cause
+desc: What to do after a Windows stop code: write it down, undo recent changes, start in Safe Mode, check drivers, system files, memory and disk.
+time: 20 minutes to 1 hour
+admin: Yes
+words: bsod crash stop code critical process died memory management restart loop minidump black screen
+src: Troubleshoot blue screen errors|https://support.microsoft.com/en-us/windows/resolving-blue-screen-errors-in-windows-60b01860-58f2-be66-7516-5c45a66ae3c6
+
+Windows shows this screen and restarts when it finds a problem it cannot safely continue from. Recent versions of Windows 11 may show it in black instead of blue. One crash on its own is rarely serious. Repeated crashes usually come from a driver, new hardware, failing memory or a failing disk.
+
+== Before you start
+- Back up your important files now, while the PC still starts. If the disk is failing, this is the step that matters.
+- Take a photo of the screen. You need the stop code, for example `MEMORY_MANAGEMENT`, and the "What failed" file name if it shows one.
+- Think about what changed: a new device, driver, program or update in the days before.
+
+=> Undo the last change | 10 min
+1. Turn the PC off and unplug everything except the screen, keyboard, mouse and power.
+2. Turn it on. If the crashes stop, connect the devices one at a time until they return.
+3. Open **Settings > Apps > Installed apps**, sort by date and uninstall what you added just before the first crash.
+4. If it began after an update, open **Settings > Windows Update > Update history > Uninstall updates**.
+? The PC runs for as long as it used to take to crash.
+
+=> Start in Safe Mode if Windows will not stay on | 10 min
+Safe Mode loads only the basic drivers. If the PC is stable there, a driver or program is to blame, not the hardware.
+1. If you can reach the sign-in screen, select the power icon, then hold [[Shift]] and select **Restart**.
+2. If you cannot, turn the PC off with the power button as soon as Windows begins to load. Do this two or three times and the recovery screen opens.
+3. Select **Troubleshoot > Advanced options > Startup Settings > Restart**.
+4. Press [[4]] for Safe Mode, or [[5]] for Safe Mode with internet.
+! If the drive is encrypted, Windows may ask for the BitLocker recovery key. Find it from another device at account.microsoft.com under your devices, or ask your IT department.
+? You see "Safe Mode" in the corners of the screen. Restart normally to leave it.
+
+=> Repair the driver | 15 min
+1. Right-click **Start** and select **Device Manager**.
+2. Look for a yellow triangle. Also check **Display adapters** and **Network adapters**, which are common causes.
+3. Right-click the device, then select **Properties > Driver**.
+4. If the crashes started recently, select **Roll Back Driver**. If it is grey, install the current driver from the maker of the PC or the graphics card.
+? No device shows a warning and the crashes stop.
+
+=> Repair Windows files | 30 min
+1. Open Start, type `cmd`, right-click **Command Prompt** and select **Run as administrator**.
+2. Run these commands one after the other and wait for each to finish:
+```
+DISM /Online /Cleanup-Image /RestoreHealth
+sfc /scannow
+```
+3. Restart the PC.
+? SFC reports no integrity violations, or says it repaired the files.
+
+=> Test the memory and the disk | 30 min
+1. Save your work, press [[Win]] + [[R]], type `mdsched.exe` and press Enter.
+2. Select **Restart now and check for problems**. The test runs before Windows starts, and the result appears after you sign in.
+3. To check the disk without changing anything, open Command Prompt as administrator and run:
+```
+chkdsk C: /scan
+```
+4. If the memory test finds errors, turn the PC off and test with one memory module at a time, if your PC allows it.
+? Both tests finish with no errors. Any memory error means that module needs replacing.
+
+== Read the history of crashes
+Press [[Win]] + [[R]], type `perfmon /rel` and press Enter. Reliability Monitor shows a calendar with a red cross on each crash. Compare those days with the installs listed on them: the match often names the cause.
+
+== When to ask for help
+If the crashes continue in Safe Mode, or the memory or disk test finds errors, the problem is likely hardware. Take the PC to a technician with the stop code, the photo and the dates. If it is under warranty, contact the manufacturer before you open it.

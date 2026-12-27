@@ -1,70 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Printer offline in Windows 11: fixes that work | Tech Fixes</title>
-  <meta name="description" content="Printer shows Offline in Windows 11? Restart the spooler, check the port and reinstall the driver.">
-  
-  <link rel="stylesheet" href="../assets/css/style.css?v=2">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printer shows Offline in Windows 11 | Tech Fix Desk</title>
+<meta name="description" content="Get an offline printer working again: check the connection, clear the print queue, restart the Print Spooler, fix the port and reinstall the printer.">
+<link rel="canonical" href="https://techfixdesk.github.io/windows/printer-offline-windows-11.html">
+<meta property="og:title" content="Printer shows Offline in Windows 11">
+<meta property="og:description" content="Get an offline printer working again: check the connection, clear the print queue, restart the Print Spooler, fix the port and reinstall the printer.">
+<meta property="og:url" content="https://techfixdesk.github.io/windows/printer-offline-windows-11.html">
+<meta property="og:site_name" content="Tech Fix Desk">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=4">
+<script src="/assets/site.js?v=3" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Printer shows Offline in Windows 11", "description": "Get an offline printer working again: check the connection, clear the print queue, restart the Print Spooler, fix the port and reinstall the printer.", "dateModified": "2026-12-27", "mainEntityOfPage": "https://techfixdesk.github.io/windows/printer-offline-windows-11.html", "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
 </head>
-<body>
-  <header class="site">
-    <div class="wrap">
-      <a class="logo" href="../index.html">Tech<span>Fixes</span></a>
-      <nav class="main"><a href="../windows/index.html" aria-current="page">Windows</a><a href="../microsoft-365/index.html">Microsoft 365</a><a href="../redes-wifi/index.html">Wi-Fi</a><a href="../seguridad/index.html">Security</a></nav>
-    </div>
-  </header>
-  <main>
-
-<div class="narrow">
-  <article class="guide">
-    <div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Windows</a></div>
-    <h1>Printer offline in Windows 11: fixes that work</h1>
-    <p class="meta"><span class="tag">Windows</span>Last updated: 2026-12-27</p>
-    <div class="notice">The Print Spooler steps were tested on Windows 11 (build 26300) in a virtual machine. The printer port and driver steps have not been tested, because a virtual machine has no real printer.</div>
-
-<h2>Symptom</h2>
-<p>The printer shows <strong>Offline</strong> in Settings &gt; Bluetooth &amp; devices &gt; Printers &amp; scanners, and print jobs stay in the queue.</p>
-<h2>Likely causes</h2>
+<body class="c-windows">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">Tech Fix Desk</a>
+<nav aria-label="Topics"><a class="c-windows" href="/windows/" aria-current=page>Windows</a><a class="c-wifi" href="/wifi/">Wi-Fi</a><a class="c-microsoft-365" href="/microsoft-365/">Microsoft 365</a><a class="c-security" href="/security/">Security</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap guide">
+<article>
+<header><p class="crumb"><a href="/">All problems</a> / <a href="/windows/">Windows</a></p>
+<h1>Printer shows Offline in Windows 11</h1>
+<dl class="facts"><div><dt>Time</dt><dd>5 to 30 minutes</dd></div><div><dt>Administrator needed</dt><dd>Yes, for fixes 3 and 4</dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-27">27 December 2026</time></dd></div></dl></header>
+<div class="prose"><p>"Offline" means Windows sent a message to the printer and got no answer. The printer may be asleep, on another Wi-Fi network, or at a new network address that Windows does not know about. Work through the fixes in order: the first two solve most cases and change nothing on your PC.</p>
+<h2>Before you start</h2>
 <ul>
-  <li>The Print Spooler service is stuck.</li>
-  <li>The printer's IP address changed, so the port points to the wrong place.</li>
-  <li>The driver is corrupted or outdated.</li>
-</ul>
-<h2>Fix 1: Restart the Print Spooler</h2>
-<ol>
-  <li>Press <kbd>Win</kbd> + <kbd>R</kbd>, type <code>services.msc</code>, press Enter.</li>
-  <li>Right-click <strong>Print Spooler</strong> and choose <strong>Restart</strong>.</li>
-  <li>To clear stuck jobs: stop the service, delete the files in <code>C:\Windows\System32\spool\PRINTERS</code>, then start the service again.</li>
+<li>Look at the printer's own screen or lights. Clear any paper jam, empty ink or open door message first.</li>
+<li>Note how it connects: USB cable, Wi-Fi, or through another computer. Fix 4 is only for network printers.</li>
+<li>If other people use the same printer, ask if it works for them. If it fails for everyone, the problem is the printer or the network, not your PC.</li>
+</ul></div>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">Fixes, in order</h2><ol><li><a href="#fix-1">Restart the printer and check its connection</a> <span>3 min</span></li><li><a href="#fix-2">Clear the queue and turn off offline mode</a> <span>3 min</span></li><li><a href="#fix-3">Restart the Print Spooler and empty its folder</a> <span>5 min</span></li><li><a href="#fix-4">Correct the printer's network address</a> <span>10 min</span></li><li><a href="#fix-5">Remove the printer and add it again</a> <span>10 min</span></li></ol><p>Stop as soon as one works.</p></nav>
+<div class="fixes"><section class="fix" id="fix-1"><h2><span class="plug" aria-hidden="true">1</span><span class="sr">Fix 1: </span>Restart the printer and check its connection</h2><p class="time">About 3 min</p><ol>
+<li>Turn the printer off and unplug it. Wait 30 seconds, plug it in and turn it on.</li>
+<li>Wait until it finishes starting up and the lights stop blinking.</li>
+<li>For a USB printer, unplug the cable and connect it directly to the PC, not through a hub.</li>
+<li>For a Wi-Fi printer, open the network menu on the printer's screen and read the network name. It must be the same network your PC uses. A guest network counts as a different one.</li>
+<li>Restart your PC and print one page.</li>
 </ol>
-<h2>Fix 2: Check the printer port</h2>
+<div class="result"><strong>What you should see</strong><p>The printer no longer says Offline under <strong>Settings &gt; Bluetooth &amp; devices &gt; Printers &amp; scanners</strong>.</p></div></section><section class="fix" id="fix-2"><h2><span class="plug" aria-hidden="true">2</span><span class="sr">Fix 2: </span>Clear the queue and turn off offline mode</h2><p class="time">About 3 min</p><p>One damaged document can block everything behind it.</p>
 <ol>
-  <li>Open <strong>Printers &amp; scanners</strong>, select your printer, then <strong>Printer properties</strong>.</li>
-  <li>On the <strong>Ports</strong> tab, confirm the IP address matches the one on the printer's network report.</li>
-  <li>If it does not match, add a new port with the correct IP, or give the printer a fixed IP in your router.</li>
+<li>Open <strong>Settings &gt; Bluetooth &amp; devices &gt; Printers &amp; scanners</strong> and select your printer.</li>
+<li>Select <strong>Open print queue</strong>.</li>
+<li>Select the three dots, then <strong>Cancel all</strong>. Wait for the list to empty.</li>
+<li>If your version of the window has a <strong>Printer</strong> menu, open it and clear the ticks next to <strong>Use Printer Offline</strong> and <strong>Pause Printing</strong>.</li>
+<li>Go back to the printer's page and select <strong>Set as default</strong>. If the button is missing, turn off <strong>Let Windows manage my default printer</strong> on the previous page.</li>
 </ol>
-<h2>Fix 3: Reinstall the driver</h2>
+<div class="result"><strong>What you should see</strong><p>The queue is empty and a new test page leaves the list after a few seconds.</p></div></section><section class="fix" id="fix-3"><h2><span class="plug" aria-hidden="true">3</span><span class="sr">Fix 3: </span>Restart the Print Spooler and empty its folder</h2><p class="time">About 5 min</p><p>The Print Spooler is the Windows service that passes documents to the printer. If a job will not cancel, stop the service, delete the stuck files and start it again.</p>
+<div class="warn"><strong>Careful</strong><p>This deletes every document waiting to print, for all printers on this PC. The original files are not touched.</p></div>
 <ol>
-  <li>Remove the printer in <strong>Printers &amp; scanners</strong>.</li>
-  <li>Download the latest driver from the manufacturer's website.</li>
-  <li>Install it, then add the printer again.</li>
+<li>Open Start, type <code>cmd</code>, right-click <strong>Command Prompt</strong> and select <strong>Run as administrator</strong>.</li>
+<li>Stop the service:</li>
 </ol>
-<h2>How to confirm it worked</h2>
-<p>The status reads <strong>Ready</strong>, and a test page prints from <strong>Printer properties &gt; Print Test Page</strong>.</p>
-<h2>If nothing works</h2>
-<p>Restart the printer and the router, then try a USB connection. If it still fails over USB, the hardware or firmware is the likely cause. Contact the manufacturer's support.</p>
-
-    <div class="ad-slot"><!-- AdSense unit goes here after approval --></div>
-    <section class="related"><h2 class="section-title">Related guides</h2><ul><li><a href="teams-camera-not-working.html">Microsoft Teams camera not working: fixes for Windows 11</a></li><li><a href="windows-update-stuck.html">Windows Update stuck or failing: fixes that work</a></li><li><a href="windows-slow-startup-apps.html">Windows 11 slow after sign-in: disable startup apps</a></li></ul></section>
-  </article>
-</div>
-  </main>
-  <footer class="site">
-    <div class="wrap">
-      <div>&copy; 2026 Tech Fixes</div>
-      <div><a href="../sobre-mi.html">About</a><a href="../contacto.html">Contact</a><a href="../privacidad.html">Privacy</a><a href="../cookies.html">Cookies</a><a href="../terminos.html">Terms</a></div>
-    </div>
-  </footer>
+<div class="cmd"><pre tabindex="0"><code>net stop spooler</code></pre><button type="button">Copy</button></div>
+<ol start="3">
+<li>Delete the waiting jobs:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>del /q &quot;%systemroot%\System32\spool\PRINTERS\*.*&quot;</code></pre><button type="button">Copy</button></div>
+<ol start="4">
+<li>Start the service again:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>net start spooler</code></pre><button type="button">Copy</button></div>
+<div class="result"><strong>What you should see</strong><p>The last command answers "The Print Spooler service was started successfully." If you see "Access is denied", the window was not opened as administrator.</p></div></section><section class="fix" id="fix-4"><h2><span class="plug" aria-hidden="true">4</span><span class="sr">Fix 4: </span>Correct the printer's network address</h2><p class="time">About 10 min</p><p>Routers can give a printer a new address after a restart. Windows keeps sending pages to the old one. Skip this fix for USB printers.</p>
+<ol>
+<li>Find the printer's current IP address on its screen, usually under Network or Wi-Fi status. Many printers can also print a network report. It looks like <code>192.168.1.45</code>.</li>
+<li>In <strong>Printers &amp; scanners</strong>, select the printer, then <strong>Printer properties</strong>.</li>
+<li>Open the <strong>Ports</strong> tab. The ticked row is the one in use. Compare its address with the one you wrote down.</li>
+<li>If they differ, select <strong>Add Port</strong>, then <strong>Standard TCP/IP Port</strong>, then <strong>New Port</strong>. Type the current address and finish the wizard.</li>
+<li>Make sure the new port is ticked and select <strong>Apply</strong>.</li>
+<li>To stop this happening again, reserve that address for the printer in your router. Look for "DHCP reservation" or "static lease".</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p><strong>Print Test Page</strong> on the <strong>General</strong> tab prints a page.</p></div></section><section class="fix" id="fix-5"><h2><span class="plug" aria-hidden="true">5</span><span class="sr">Fix 5: </span>Remove the printer and add it again</h2><p class="time">About 10 min</p><ol>
+<li>In <strong>Printers &amp; scanners</strong>, select the printer, then <strong>Remove</strong>, and confirm.</li>
+<li>Restart the PC.</li>
+<li>Go back to the same page and select <strong>Add device</strong> next to <strong>Add a printer or scanner</strong>.</li>
+<li>Select your printer when it appears. If it does not, install the software from the manufacturer's website for your exact model.</li>
+</ol>
+<div class="warn"><strong>Careful</strong><p>On a PC with an ARM processor, such as many Copilot+ PCs, the manufacturer's installer may fail. Use <strong>Add device</strong> instead.</p></div>
+<div class="result"><strong>What you should see</strong><p>The new entry prints a test page.</p></div></section></div>
+<div class="prose end"><h2>If it is still offline</h2>
+<p>Connect a network printer by USB, even for one page. If it prints, the printer works and the fault is in the Wi-Fi connection: run the printer's own network setup again. If it also fails by USB on a second computer, contact the manufacturer.</p></div>
+<aside class="proof"><h2>How this guide was checked</h2><p>The Print Spooler commands were run on Windows 11 Pro (build 26300) and worked. The port and reinstall steps come from Microsoft's instructions and have not been run on a real printer.</p><ul><li><a href="https://support.microsoft.com/en-us/windows/hardware/printer/troubleshooting-offline-printer-problems-in-windows">Troubleshooting offline printer problems in Windows</a></li><li><a href="https://support.microsoft.com/en-us/windows/hardware/printer/fix-print-job-stuck-in-queue-errors-in-windows">Fix print job stuck in queue errors in Windows</a></li></ul>
+<p>Did a step not match your screen? <a href="https://github.com/TechFixDesk/techfixdesk.github.io/issues">Tell us</a>.</p></aside>
+<section class="related"><h2>More Windows problems</h2><ul class="run"><li data-words="windows update is stuck or fails windows update is stuck or keeps failing 0x80070005 0x800f081f 0x80073712 error code download installing percentage pending restart softwaredistribution windows"><a href="/windows/windows-update-stuck.html">Windows Update is stuck or fails</a></li><li data-words="pc is slow after signing in windows 11 is slow after you sign in startup boot slow laggy 100% disk memory task manager lag freeze windows"><a href="/windows/windows-slow-startup-apps.html">PC is slow after signing in</a></li><li data-words="drive c is full drive c is full: how to free up space safely low disk space storage sense clean temporary files windows.old ssd red bar hibernation windows"><a href="/windows/disk-full.html">Drive C is full</a></li><li data-words="no sound from the pc no sound in windows 11 audio speakers headphones mute volume realtek hdmi headset silent windows"><a href="/windows/no-sound.html">No sound from the PC</a></li></ul></section>
+</article></div>
+</main>
+<footer><div class="wrap">
+<p>Tech Fix Desk is an independent site. It is not connected with Microsoft.</p>
+<nav aria-label="About this site"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy and cookies</a><a href="/terms.html">Terms</a></nav>
+</div></footer>
 </body>
 </html>

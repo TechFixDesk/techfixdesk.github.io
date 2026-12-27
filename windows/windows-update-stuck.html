@@ -1,69 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Windows Update stuck or failing: fixes that work | Tech Fixes</title>
-  <meta name="description" content="Windows Update stuck at a percentage or failing on every restart? Run the troubleshooter, reset the update cache and repair system files.">
-  
-  <link rel="stylesheet" href="../assets/css/style.css?v=2">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows Update is stuck or keeps failing | Tech Fix Desk</title>
+<meta name="description" content="Fix a Windows update that stops at a percentage or fails after each restart: free space, reset the update cache and repair system files with DISM and SFC.">
+<link rel="canonical" href="https://techfixdesk.github.io/windows/windows-update-stuck.html">
+<meta property="og:title" content="Windows Update is stuck or keeps failing">
+<meta property="og:description" content="Fix a Windows update that stops at a percentage or fails after each restart: free space, reset the update cache and repair system files with DISM and SFC.">
+<meta property="og:url" content="https://techfixdesk.github.io/windows/windows-update-stuck.html">
+<meta property="og:site_name" content="Tech Fix Desk">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=4">
+<script src="/assets/site.js?v=3" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Windows Update is stuck or keeps failing", "description": "Fix a Windows update that stops at a percentage or fails after each restart: free space, reset the update cache and repair system files with DISM and SFC.", "dateModified": "2026-12-27", "mainEntityOfPage": "https://techfixdesk.github.io/windows/windows-update-stuck.html", "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
 </head>
-<body>
-  <header class="site">
-    <div class="wrap">
-      <a class="logo" href="../index.html">Tech<span>Fixes</span></a>
-      <nav class="main"><a href="../windows/index.html" aria-current="page">Windows</a><a href="../microsoft-365/index.html">Microsoft 365</a><a href="../redes-wifi/index.html">Wi-Fi</a><a href="../seguridad/index.html">Security</a></nav>
-    </div>
-  </header>
-  <main>
-
-<div class="narrow">
-  <article class="guide">
-    <div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Windows</a></div>
-    <h1>Windows Update stuck or failing: fixes that work</h1>
-    <p class="meta"><span class="tag">Windows</span>Last updated: 2026-12-27</p>
-    <div class="notice">The cache reset steps were tested on Windows 11 (build 26300) in a virtual machine. The DISM and sfc steps were not completed yet. If net stop says a service is not started, that is harmless: continue with the next command.</div>
-
-<h2>Symptom</h2>
-<p>Updates stay at the same percentage for hours, or they fail and retry after every restart.</p>
-<h2>Likely causes</h2>
+<body class="c-windows">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">Tech Fix Desk</a>
+<nav aria-label="Topics"><a class="c-windows" href="/windows/" aria-current=page>Windows</a><a class="c-wifi" href="/wifi/">Wi-Fi</a><a class="c-microsoft-365" href="/microsoft-365/">Microsoft 365</a><a class="c-security" href="/security/">Security</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap guide">
+<article>
+<header><p class="crumb"><a href="/">All problems</a> / <a href="/windows/">Windows</a></p>
+<h1>Windows Update is stuck or keeps failing</h1>
+<dl class="facts"><div><dt>Time</dt><dd>15 minutes to 1 hour</dd></div><div><dt>Administrator needed</dt><dd>Yes, for fixes 3 and 4</dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-27">27 December 2026</time></dd></div></dl></header>
+<div class="prose"><p>A Windows update downloads files into a cache, checks them and installs them during a restart. If one of those files is damaged or the disk is full, the update stops or undoes itself. These fixes go from the quickest to the most thorough.</p>
+<h2>Before you start</h2>
 <ul>
-  <li>The Windows Update cache is corrupted.</li>
-  <li>The Windows Update or BITS services stopped.</li>
-  <li>System files are damaged.</li>
-</ul>
-<h2>Fix 1: Run the Windows Update troubleshooter</h2>
-<ol>
-  <li>Go to <strong>Settings &gt; System &gt; Troubleshoot &gt; Other troubleshooters</strong>.</li>
-  <li>Click <strong>Run</strong> next to <strong>Windows Update</strong> and follow the prompts.</li>
+<li>Give it time. A large update can sit at the same percentage for a long while. If the disk light is still flickering, leave it alone.</li>
+<li>Do not turn the PC off while the screen says "Do not turn off your computer".</li>
+<li>Plug in a laptop.</li>
+<li>Open <strong>Settings &gt; Windows Update &gt; Update history</strong> and write down the error code next to the failed update.</li>
+</ul></div>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">Fixes, in order</h2><ol><li><a href="#fix-1">Restart and run the troubleshooter</a> <span>10 min</span></li><li><a href="#fix-2">Free up space on the Windows drive</a> <span>10 min</span></li><li><a href="#fix-3">Reset the update cache</a> <span>10 min</span></li><li><a href="#fix-4">Repair Windows system files</a> <span>30 min</span></li></ol><p>Stop as soon as one works.</p></nav>
+<div class="fixes"><section class="fix" id="fix-1"><h2><span class="plug" aria-hidden="true">1</span><span class="sr">Fix 1: </span>Restart and run the troubleshooter</h2><p class="time">About 10 min</p><ol>
+<li>Select <strong>Start &gt; Power &gt; Restart</strong>. Choose Restart, not Shut down.</li>
+<li>Open <strong>Settings &gt; System &gt; Troubleshoot &gt; Other troubleshooters</strong>.</li>
+<li>Select <strong>Run</strong> next to <strong>Windows Update</strong> and follow the instructions.</li>
+<li>Go to <strong>Settings &gt; Windows Update</strong> and select <strong>Check for updates</strong>.</li>
 </ol>
-<h2>Fix 2: Reset the update cache</h2>
-<p>Open Terminal (Admin) and run these commands in order:</p>
-<pre><code>net stop wuauserv
-net stop bits
-ren C:\Windows\SoftwareDistribution SoftwareDistribution.old
-net start wuauserv
-net start bits</code></pre>
-<p>Restart the PC, then check for updates again. Windows creates a new update cache automatically.</p>
-<h2>Fix 3: Repair system files</h2>
-<p>In Terminal (Admin), run these commands. DISM can take 15 minutes or more, so let it finish before you start the second one.</p>
-<pre><code>DISM /Online /Cleanup-Image /RestoreHealth
-sfc /scannow</code></pre>
-<h2>How to confirm it worked</h2>
-<p>Go to <strong>Settings &gt; Windows Update</strong>. It shows <strong>You're up to date</strong>, or the update installs and completes without an error code.</p>
-<h2>If nothing works</h2>
-<p>Open <strong>Settings &gt; Windows Update &gt; Update history</strong> and note the error code. Search that code on Microsoft's support site for the specific fix.</p>
-
-    <div class="ad-slot"><!-- AdSense unit goes here after approval --></div>
-    <section class="related"><h2 class="section-title">Related guides</h2><ul><li><a href="printer-offline-windows-11.html">Printer offline in Windows 11: fixes that work</a></li><li><a href="teams-camera-not-working.html">Microsoft Teams camera not working: fixes for Windows 11</a></li><li><a href="windows-slow-startup-apps.html">Windows 11 slow after sign-in: disable startup apps</a></li></ul></section>
-  </article>
-</div>
-  </main>
-  <footer class="site">
-    <div class="wrap">
-      <div>&copy; 2026 Tech Fixes</div>
-      <div><a href="../sobre-mi.html">About</a><a href="../contacto.html">Contact</a><a href="../privacidad.html">Privacy</a><a href="../cookies.html">Cookies</a><a href="../terminos.html">Terms</a></div>
-    </div>
-  </footer>
+<div class="result"><strong>What you should see</strong><p>The update gets past the point where it stopped before.</p></div></section><section class="fix" id="fix-2"><h2><span class="plug" aria-hidden="true">2</span><span class="sr">Fix 2: </span>Free up space on the Windows drive</h2><p class="time">About 10 min</p><p>Microsoft says monthly updates typically need 2 to 3 GB free or more, and yearly feature updates 6 to 11 GB or more.</p>
+<ol>
+<li>Open <strong>Settings &gt; System &gt; Storage</strong>.</li>
+<li>Select <strong>Cleanup recommendations</strong>, review each group and select <strong>Clean up</strong> for the ones you do not need.</li>
+<li>Disconnect USB drives and memory cards you are not using.</li>
+<li>Try the update again.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>The Storage page shows more free space than the update needs.</p></div></section><section class="fix" id="fix-3"><h2><span class="plug" aria-hidden="true">3</span><span class="sr">Fix 3: </span>Reset the update cache</h2><p class="time">About 10 min</p><p>This makes Windows throw away the downloaded update files and fetch them again. It does not remove updates that are already installed or any personal files.</p>
+<ol>
+<li>Open Start, type <code>cmd</code>, right-click <strong>Command Prompt</strong> and select <strong>Run as administrator</strong>.</li>
+<li>Stop the two services that use the cache:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>net stop wuauserv
+net stop bits</code></pre><button type="button">Copy</button></div>
+<ol start="3">
+<li>Rename the cache folder, so you can go back if needed:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>ren %systemroot%\SoftwareDistribution SoftwareDistribution.old</code></pre><button type="button">Copy</button></div>
+<ol start="4">
+<li>Start the services again:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>net start wuauserv
+net start bits</code></pre><button type="button">Copy</button></div>
+<ol start="5">
+<li>Restart the PC and check for updates. The first check takes longer than usual.</li>
+</ol>
+<div class="warn"><strong>Careful</strong><p>"The service is not started" after <code>net stop</code> is normal. Continue. If <code>ren</code> says "Access is denied", the service started again by itself: repeat step 2 and run <code>ren</code> straight away.</p></div>
+<div class="result"><strong>What you should see</strong><p>Windows creates a new <code>SoftwareDistribution</code> folder. When updates work again, you can delete <code>SoftwareDistribution.old</code> to recover its space.</p></div></section><section class="fix" id="fix-4"><h2><span class="plug" aria-hidden="true">4</span><span class="sr">Fix 4: </span>Repair Windows system files</h2><p class="time">About 30 min</p><p>DISM repairs the copy of Windows that repairs are taken from. SFC then uses that copy to replace damaged files. Run them in this order.</p>
+<ol>
+<li>In the same administrator window, run:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>DISM /Online /Cleanup-Image /RestoreHealth</code></pre><button type="button">Copy</button></div>
+<ol start="2">
+<li>Wait for "The restore operation completed successfully." It needs an internet connection and may pause at one percentage for several minutes.</li>
+<li>Then run:</li>
+</ol>
+<div class="cmd"><pre tabindex="0"><code>sfc /scannow</code></pre><button type="button">Copy</button></div>
+<ol start="4">
+<li>Restart the PC and try the update again.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>SFC ends with "did not find any integrity violations" or "found corrupt files and successfully repaired them". If it says it could not fix some files, restart and run both commands once more.</p></div></section></div>
+<div class="prose end"><h2>If the update still fails</h2>
+<p>Search Microsoft's website for the error code you wrote down, together with the update number that starts with KB. If only one update fails, download that KB from the Microsoft Update Catalog and install it by hand. If every update fails, back up your files before you try a Windows repair installation.</p></div>
+<aside class="proof"><h2>How this guide was checked</h2><p>The cache reset in fix 3 was run on Windows 11 Pro (build 26300) and worked. The repair commands in fix 4 come from Microsoft's instructions and have not been run to the end.</p><ul><li><a href="https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/additional-resources-for-windows-update">Windows Update: additional resources</a></li><li><a href="https://support.microsoft.com/en-us/windows/deployment/updates-lifecycle/free-up-space-for-windows-updates">Free up space for Windows updates</a></li></ul>
+<p>Did a step not match your screen? <a href="https://github.com/TechFixDesk/techfixdesk.github.io/issues">Tell us</a>.</p></aside>
+<section class="related"><h2>More Windows problems</h2><ul class="run"><li data-words="printer shows offline printer shows offline in windows 11 print queue stuck job paper spooler port ip hp epson canon brother not printing windows"><a href="/windows/printer-offline-windows-11.html">Printer shows Offline</a></li><li data-words="pc is slow after signing in windows 11 is slow after you sign in startup boot slow laggy 100% disk memory task manager lag freeze windows"><a href="/windows/windows-slow-startup-apps.html">PC is slow after signing in</a></li><li data-words="drive c is full drive c is full: how to free up space safely low disk space storage sense clean temporary files windows.old ssd red bar hibernation windows"><a href="/windows/disk-full.html">Drive C is full</a></li><li data-words="no sound from the pc no sound in windows 11 audio speakers headphones mute volume realtek hdmi headset silent windows"><a href="/windows/no-sound.html">No sound from the PC</a></li></ul></section>
+</article></div>
+</main>
+<footer><div class="wrap">
+<p>Tech Fix Desk is an independent site. It is not connected with Microsoft.</p>
+<nav aria-label="About this site"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy and cookies</a><a href="/terms.html">Terms</a></nav>
+</div></footer>
 </body>
 </html>

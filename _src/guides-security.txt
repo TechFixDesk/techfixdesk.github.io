@@ -1,0 +1,176 @@
+@@ security/check-if-password-leaked
+short: My password may have leaked
+title: Check if your password leaked, and what to do next
+desc: Find out whether your email or password was in a data breach, then secure your accounts in the right order.
+time: 15 to 45 minutes
+admin: No
+words: breach hacked haveibeenpwned account stolen password manager 2fa two-step
+src: Have I Been Pwned|https://haveibeenpwned.com/
+
+When a website is broken into, lists of emails and passwords end up for sale. Criminals try each pair on other services, because many people use one password everywhere. The damage comes from that reuse, so that is what you fix first.
+
+== Before you start
+- Use a device you trust. If you think your PC is infected, [clean it first](remove-malware.html) or use another device. Otherwise, the new passwords can be stolen too.
+- Have your phone with you for the verification codes.
+
+=> Look up your email address | 5 min
+1. Type `haveibeenpwned.com` into the browser yourself. Do not follow a link from an email.
+2. Enter your email address. The site lists the known breaches it appears in and what was taken: passwords, phone numbers, addresses.
+3. Repeat it with any old addresses you still use to sign in.
+4. Write down the affected services.
+! No result means the address is not in the breaches this site knows about. It does not prove that nothing leaked.
+? You have a list of services to fix.
+
+=> Secure your email first | 10 min
+Whoever controls your email can reset every other password.
+1. Open your email provider's security page from its official site.
+2. Set a new password that you have never used anywhere. Four or more random words are easy to type and hard to guess.
+3. Turn on two-step verification. An authenticator app is safer than text messages.
+4. Save the recovery codes on paper or in a password manager, not in the same email account.
+5. Check the recovery phone number and address. Remove any that are not yours.
+? Signing in on another device asks for the password and a second step.
+
+=> Look for signs that someone got in | 5 min
+1. Open the recent activity page of your email account and look for places and devices you do not know.
+2. Sign out of all other sessions.
+3. Check the forwarding settings and the rules or filters. Attackers add a rule that sends them your mail, and it keeps working after you change the password.
+4. Look at the connected apps and remove those you do not use.
+? No unknown device, rule or app is left.
+
+=> Change the reused passwords | 20 min
+1. Start with banks, payment services and shops that store your card.
+2. Continue with the services on your list, and with any other account where you used the same password.
+3. Use a password manager to create and remember a different one for each. The one in your browser is far better than repeating passwords.
+4. Turn on two-step verification wherever it is offered. Where you can, use a passkey.
+? No two important accounts share a password.
+
+=> Watch for what comes after | 5 min
+1. Expect messages that mention real details from the breach. That does not make them genuine.
+2. If card details were taken, tell your bank and ask for a new card.
+3. If an identity document leaked, look up how to report it in your country.
+4. Turn on breach alerts in the password manager or on the same site.
+? You know [how to spot a phishing email](spot-phishing-email.html) and you check your bank statement this month.
+
+== If you are locked out
+Use the provider's official account recovery page, from a device and place where you have signed in before. Nobody who contacts you and offers to recover the account for a fee can do it. Tell your contacts not to trust messages from that account until you have it back.
+
+@@ security/spot-phishing-email
+short: Is this email a scam?
+title: How to tell if an email is a scam
+desc: Check a suspicious email in two minutes: the real sender, where the links go, what it asks for, and what to do if you already clicked.
+time: 2 to 15 minutes
+admin: No
+words: phishing fake invoice delivery bank link attachment spam fraud clicked qr
+src: Protect yourself from phishing|https://support.microsoft.com/en-us/windows/protect-yourself-from-phishing-0c7ea947-ba98-3bd9-7184-430e1f860a44
+
+Good spelling and a real logo no longer prove anything. What gives a scam away is what it wants: a password, a code, a payment or a click, and quickly. Go through these checks before you touch anything in the message.
+
+== Before you start
+- Do not reply, and do not call a phone number given in the message.
+- If you have already clicked or typed something, go to step 5 now.
+
+=> Read the real address | 1 min
+1. Select the sender's name to see the full address. The name can say anything. The address is harder to fake.
+2. Read the part after the @, from right to left. In `support@microsoft.com.account-help.net` the owner is `account-help.net`, not Microsoft.
+3. Look for swapped letters: `rn` in place of `m`, or a zero in place of the letter o.
+! A correct address is not proof. The sender's real account may have been stolen. Be careful with odd requests from people you know.
+? You can say who really owns the domain.
+
+=> See where the links go | 1 min
+1. On a PC, hold the mouse over the link without clicking. The address appears at the bottom of the window.
+2. On a phone, press and hold the link until a preview appears. Then cancel.
+3. Compare the domain with the company's real one. Look just before the first single slash.
+4. Treat QR codes as links. They hide the address, which is why scammers like them.
+? The link goes to a domain you know, or you have decided not to open it.
+
+=> Ask what it wants | 1 min
+Each of these is a reason to stop:
+- It asks for a password, a verification code or card details.
+- It threatens to close your account today.
+- It wants payment by gift card, cryptocurrency or to a new bank account.
+- It has an attachment you did not expect, above all ZIP, HTML or an Office file that asks you to enable content.
+- It says it is your boss, is in a hurry, and must not be disturbed.
+? You know what would happen if you did what the message says.
+
+=> Check with the company yourself | 5 min
+1. Close the message.
+2. Open the company's app, or type its address into the browser.
+3. Sign in there and look for the same notice. Real invoices and warnings also appear in your account.
+4. For a payment request at work, call the person on a number you already had.
+5. Report the message. In Outlook, select it and use **Report > Report phishing**. In Gmail, open the three dots and select **Report phishing**. Then delete it.
+? The company's own site confirms the message, or there is nothing there and it was a scam.
+
+=> If you already clicked | 10 min
+1. If you only opened the page and typed nothing, close it. The risk is low. Run a virus scan if something downloaded.
+2. If you typed a password, change it now from the official site, and everywhere else you use it. Sign out of all other sessions.
+3. If you gave a verification code, do the same and check the recovery details of the account.
+4. If you gave card or bank details, call your bank on the number printed on the card.
+5. If you opened an attachment or installed something, disconnect the PC from the internet and [scan it for malware](remove-malware.html).
+6. If it was a work account, tell your IT department at once. Minutes matter, and they would rather hear it from you.
+? The password is changed, the bank knows, and no unknown sessions remain.
+
+== When you still cannot decide
+Treat it as a scam. A genuine sender will contact you another way, and nothing real is lost by checking for five minutes.
+
+@@ security/remove-malware
+short: I think my PC has a virus
+title: Remove a virus or other malware from Windows 11
+desc: Clean an infected Windows PC with the tools it already has: disconnect, scan, run Microsoft Defender Offline, clean the browser and secure your accounts.
+time: 45 minutes to 2 hours
+admin: Yes
+words: virus infected popups trojan defender offline scan ransomware browser hijack adware slow
+src: Microsoft Defender Offline scan in Windows|https://learn.microsoft.com/en-us/defender-endpoint/microsoft-defender-offline
+src: Troubleshoot problems with detecting and removing malware|https://support.microsoft.com/en-us/defender/troubleshoot-problems-with-detecting-and-removing-malware
+
+Pop-ups outside the browser, a home page you did not choose, security software that turns itself off, or friends receiving strange messages from you: these are good reasons to check. Windows already includes the tools you need. You do not have to buy or download a cleaner.
+
+== Before you start
+- A web page or phone call that says your PC is infected is almost always a scam. Close the page, with Task Manager if necessary. Do not call the number.
+- If your files have changed names and a note demands money, it is ransomware. Disconnect the PC, do not pay in a hurry, and get help before you delete anything.
+- For a work computer, stop here and call your IT department.
+
+=> Disconnect and protect what matters | 5 min
+1. Turn off Wi-Fi or unplug the network cable. This stops malware from sending data or spreading.
+2. Do not sign in to your bank or email on this PC until it is clean.
+3. Copy your irreplaceable documents and photos to an external drive. Do not copy programs or installers. Unplug the drive when you finish.
+? The PC is offline and your documents exist somewhere else.
+
+=> Remove suspicious programs | 10 min
+1. Open **Settings > Apps > Installed apps** and sort by install date.
+2. Uninstall what you do not recognise and that appeared when the trouble began. Search for the name on another device if you are not sure.
+3. Press [[Ctrl]] + [[Shift]] + [[Esc]], open **Startup apps** and disable unknown entries.
+4. Restart the PC.
+? Every program in the list is one you can explain.
+
+=> Run a full scan | 45 min
+1. Connect to the internet for a moment. Open **Windows Security > Virus & threat protection** and select **Check for updates** under protection updates. Disconnect again.
+2. Select **Scan options**, choose **Full scan** and then **Scan now**.
+3. When it finishes, select **Start actions** if it found something. Choose **Remove** or **Quarantine**.
+4. Open **Protection history** to see what it found and where.
+! If Windows Security says another antivirus is in charge, run the full scan from that program.
+? The scan ends with no current threats.
+
+=> Scan before Windows starts | 20 min
+Some malware hides while Windows is running. The offline scan restarts the PC and checks it from outside. It takes about 15 minutes.
+! Save your work, because the PC restarts. If your drive uses BitLocker, suspend it first or have the recovery key ready, or you may be locked out until you find it.
+1. In **Windows Security > Virus & threat protection > Scan options**, select **Microsoft Defender Antivirus (offline scan)**.
+2. Select **Scan now** and confirm.
+3. Leave the PC alone until Windows comes back.
+4. Open **Protection history** to see the result.
+? The history shows no active threat. The offline scan is not available on PCs with an ARM processor.
+
+=> Clean the browser | 10 min
+1. Open the browser's extensions page and remove those you did not add.
+2. Check the home page and the search engine in the settings.
+3. In the site permissions, open **Notifications** and remove sites you do not know. Many "virus" pop-ups are just notifications from a website.
+4. If it still misbehaves, use the option to reset settings. It keeps bookmarks and saved passwords.
+? The browser opens on your page and the pop-ups are gone.
+
+=> Change your passwords from a clean device | 15 min
+1. On another device, change the password of your email, then your bank, then the rest.
+2. Sign out of all sessions on each account. Malware often steals the session, not only the password.
+3. Turn on two-step verification.
+? Follow [the guide to leaked passwords](check-if-password-leaked.html) for the full order.
+
+== If it comes back
+If the same threat returns after both scans, stop cleaning and reinstall Windows: **Settings > System > Recovery > Reset this PC**, then **Remove everything**, with the cloud download option. This erases the drive, so make sure your copy of your files is complete first. Scan that copy before you open anything from it.
