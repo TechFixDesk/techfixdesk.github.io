@@ -75,4 +75,29 @@
       .from('.line h2', { y: 12, opacity: 0, duration: .5, stagger: .08 }, '-=.3')
       .fromTo('.line .run', { '--draw': 0 }, { '--draw': 1, duration: .8, stagger: .08 }, '-=.4');
   }
+
+  // Hero background: a slow mesh gradient in the site's own colours (Paper Shaders, MIT).
+  // Colours follow the theme. If WebGL fails, the hero keeps its plain background.
+  const bg = document.querySelector('.hero-bg');
+  if (bg && !still) {
+    Promise.all([
+      import('/assets/vendor/paper/shader-mount.js'),
+      import('/assets/vendor/paper/shaders/mesh-gradient.js'),
+      import('/assets/vendor/paper/get-shader-color-from-string.js'),
+    ]).then(([{ ShaderMount }, { meshGradientFragmentShader }, { getShaderColorFromString }]) => {
+      const uniforms = () => {
+        const cs = getComputedStyle(root);
+        const colors = ['--steel', '--windows', '--wifi', '--m365'].map(v => getShaderColorFromString(cs.getPropertyValue(v).trim()));
+        return {
+          u_colors: colors, u_colorsCount: colors.length, u_distortion: .6, u_swirl: .3, u_grainMixer: 0, u_grainOverlay: 0,
+          u_fit: 2, u_rotation: 0, u_scale: 1, u_offsetX: 0, u_offsetY: 0, u_originX: .5, u_originY: .5, u_worldWidth: 0, u_worldHeight: 0,
+        };
+      };
+      try {
+        const mount = new ShaderMount(bg, meshGradientFragmentShader, uniforms(), {}, .35);
+        new MutationObserver(() => mount.setUniforms(uniforms())).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+        matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => mount.setUniforms(uniforms()));
+      } catch (e) { bg.remove(); }
+    }).catch(() => bg.remove());
+  }
 })();

@@ -14,7 +14,7 @@ BASE = "https://techfixdesk.github.io"
 NAME = "Tech Fix Desk"
 UPDATED = "2026-12-27"
 ISSUES = "https://github.com/TechFixDesk/techfixdesk.github.io/issues"
-ASSET_V = "6"
+ASSET_V = "7"
 LANGS = ("en", "es")
 
 T = {
@@ -263,7 +263,7 @@ def home(lang, guides):
         f'<section class="line c-{k}"><h2><a href="{lp("/" + k + "/", lang)}">{PORT}<span>{v[0]}</span></a></h2>'
         f'{run_list(lang, [g for g in guides if g["cat"] == k and g["lang"] == lang])}</section>'
         for k, v in cats.items())
-    return shell(lang, t["home"], t["home_desc"], "/", f"""<div class="hero"><div class="wrap">
+    return shell(lang, t["home"], t["home_desc"], "/", f"""<div class="hero"><div class="hero-bg" aria-hidden="true"></div><div class="wrap">
 <h1>{t["h1"]}</h1>
 <p>{t["lead"]}</p>
 <form role="search" id="find"><label for="q">{t["label"]}</label>
