@@ -14,7 +14,7 @@ BASE = "https://techfixdesk.github.io"
 NAME = "Tech Fix Desk"
 UPDATED = "2026-12-27"
 ISSUES = "https://github.com/TechFixDesk/techfixdesk.github.io/issues"
-ASSET_V = "8"
+ASSET_V = "9"
 LANGS = ("en", "es")
 
 T = {
