@@ -14,7 +14,7 @@ BASE = "https://techfixdesk.github.io"
 NAME = "Tech Fix Desk"
 UPDATED = "2026-12-27"
 ISSUES = "https://github.com/TechFixDesk/techfixdesk.github.io/issues"
-ASSET_V = "10"
+ASSET_V = "11"
 LANGS = ("en", "es")
 
 T = {
@@ -37,8 +37,12 @@ T = {
         js=dict(copy="Copy", copied="Copied", ctrl="Press Ctrl+C", n="{n} guides match", one="1 guide matches",
                 none="No guide matches. Try one word, such as “printer” or “sound”.",
                 theme_auto="Theme: auto", theme_light="Theme: light", theme_dark="Theme: dark",
+                print="Print", share="Copy link", shared="Link copied",
                 stop=["a", "an", "the", "is", "in", "on", "to", "of", "and", "my", "pc", "i", "it", "not", "with", "does", "wont", "cant", "problem"]),
-        dictlabel="Ask a question"),
+        dictlabel="Ask a question", articles="Articles", latest="Latest articles", all_articles="All articles",
+        more_articles="More articles", published="Published", sources_t="Sources", articles_h1="Articles and news",
+        articles_lead="Longer explanations and news about Windows, Microsoft 365 and online safety. For step-by-step fixes, go back to the topics.",
+        articles_desc="News and explanations about Windows 11, Microsoft 365 and online safety, with the sources linked."),
     "es": dict(
         date="27 de diciembre de 2026", home="Arreglos prácticos para problemas de informática",
         home_desc="Arreglos paso a paso para problemas de Windows 11, Wi-Fi, Microsoft 365, seguridad, navegadores, móviles y PCs lentos. Busca el problema que ves y sigue los pasos en orden.",
@@ -58,8 +62,12 @@ T = {
         js=dict(copy="Copiar", copied="Copiado", ctrl="Pulsa Ctrl+C", n="{n} guías coinciden", one="1 guía coincide",
                 none="Ninguna guía coincide. Prueba con una palabra, como «impresora» o «sonido».",
                 theme_auto="Tema: automático", theme_light="Tema: claro", theme_dark="Tema: oscuro",
+                print="Imprimir", share="Copiar enlace", shared="Enlace copiado",
                 stop=["el", "la", "los", "las", "de", "del", "un", "una", "mi", "mis", "pc", "no", "con", "que", "se", "es", "en", "y", "a", "va", "me", "problema"]),
-        dictlabel="Haz una pregunta"),
+        dictlabel="Haz una pregunta", articles="Artículos", latest="Últimas noticias", all_articles="Todos los artículos",
+        more_articles="Más artículos", published="Publicado", sources_t="Fuentes", articles_h1="Artículos y noticias",
+        articles_lead="Explicaciones más largas y noticias sobre Windows, Microsoft 365 y seguridad en internet. Si buscas pasos concretos, vuelve a los temas.",
+        articles_desc="Noticias y explicaciones sobre Windows 11, Microsoft 365 y seguridad en internet, con las fuentes enlazadas."),
 }
 
 CATS = {
@@ -205,6 +213,80 @@ def load():
     return guides
 
 
+EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+ES_MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def fmt_date(iso, lang):
+    y, m, d = iso.split("-")
+    if lang == "en":
+        return f"{int(d)} {EN_MONTHS[int(m) - 1]} {y}"
+    return f"{int(d)} de {ES_MONTHS[int(m) - 1]} de {y}"
+
+
+def load_articles():
+    """Articles live in _src/{lang}/articles.txt: "@@ slug", then title/desc/date/src lines, a blank line, the body."""
+    arts = []
+    for lang in LANGS:
+        with open(os.path.join(SRC, lang, "articles.txt"), encoding="utf-8") as f:
+            for block in f.read().split("@@ ")[1:]:
+                head, body = block.split("\n\n", 1)
+                first, *meta = head.split("\n")
+                a = {"lang": lang, "slug": first.strip(), "src": []}
+                for m in meta:
+                    k, v = m.split(": ", 1)
+                    a["src"].append(v.split("|")) if k == "src" else a.update({k: v})
+                a["pre"] = parse(body, lang)[0]
+                arts.append(a)
+    return arts
+
+
+def actions(lang):
+    js = T[lang]["js"]
+    return f'<div class="actions"><button type="button" data-print>{js["print"]}</button><button type="button" data-share>{js["share"]}</button></div>'
+
+
+def article_cards(lang, items):
+    cards = "".join(
+        f'<li><time datetime="{a["date"]}">{fmt_date(a["date"], lang)}</time>'
+        f'<a href="{lp("/articles/" + a["slug"] + ".html", lang)}">{html.escape(a["title"])}</a>'
+        f'<span>{html.escape(a["desc"])}</span></li>'
+        for a in items)
+    return f'<ul class="cards">{cards}</ul>'
+
+
+def articles_index(lang, arts):
+    t = T[lang]
+    items = sorted([a for a in arts if a["lang"] == lang], key=lambda a: a["date"], reverse=True)
+    return shell(lang, f"{t['articles_h1']} - {t['home']}", t["articles_desc"], "/articles/",
+                 f"""<div class="wrap page"><p class="crumb"><a href="{lp('/', lang)}">{t['home']}</a> / {t['articles']}</p>
+<h1>{t['articles_h1']}</h1><p class="lead">{t['articles_lead']}</p>
+{article_cards(lang, items)}</div>""", "articles")
+
+
+def article(lang, a, items):
+    t = T[lang]
+    path = f"/articles/{a['slug']}.html"
+    src = "".join(f'<li><a href="{html.escape(u)}">{html.escape(ti)}</a></li>' for ti, u in a["src"])
+    others = [x for x in items if x is not a][:2]
+    more = f'<section class="related"><h2>{t["more_articles"]}</h2>{article_cards(lang, others)}</section>' if others else ""
+    ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": a["title"],
+                     "description": a["desc"], "inLanguage": lang, "datePublished": a["date"],
+                     "dateModified": a["date"], "mainEntityOfPage": BASE + lp(path, lang),
+                     "author": {"@type": "Organization", "name": NAME, "url": BASE},
+                     "publisher": {"@type": "Organization", "name": NAME, "url": BASE}},
+                    ensure_ascii=False).replace("<", "\\u003c")
+    return shell(lang, a["title"], a["desc"], path, f"""<div class="wrap guide">
+<article>
+<header><p class="crumb"><a href="{lp('/', lang)}">{t['home']}</a> / <a href="{lp('/articles/', lang)}">{t['articles']}</a></p>
+<h1>{html.escape(a['title'])}</h1>
+<dl class="facts"><div><dt>{t['published']}</dt><dd><time datetime="{a['date']}">{fmt_date(a['date'], lang)}</time></dd></div></dl>{actions(lang)}</header>
+<div class="prose">{a['pre']}</div>
+<aside class="proof"><h2>{t['sources_t']}</h2><ul>{src}</ul></aside>
+{more}
+</article></div>""", "articles", f'\n<script type="application/ld+json">{ld}</script>')
+
+
 PORT = ('<svg class="port" viewBox="0 0 44 36" aria-hidden="true"><rect class="port-frame" x="1" y="1" width="42" height="34" rx="3"/>'
         '<path class="port-hole" d="M8 8h28v14h-5v5h-4v4H17v-4h-4v-5H8z"/><path class="port-plug" d="M13 10h18v11h-3v5h-3v10h-6V26h-3v-5h-3z"/></svg>')
 
@@ -214,6 +296,7 @@ def shell(lang, title, desc, path, content, cat="", extra="", index=True, site_n
     cats = CATS[lang]
     nav = "".join(f'<a class="c-{k}" href="{lp("/" + k + "/", lang)}"{" aria-current=page" if k == cat else ""}>{v[0]}</a>'
                   for k, v in cats.items())
+    nav += f'<a href="{lp("/articles/", lang)}"{" aria-current=page" if cat == "articles" else ""}>{t["articles"]}</a>'
     robots = "" if index else '\n<meta name="robots" content="noindex">'
     full = title if title.startswith(site_name) else f"{title} | {site_name}"
     canon = BASE + lp(path, lang)
@@ -278,8 +361,9 @@ def run_list(lang, items, long=False):
     return f'<ul class="run">{"".join(out)}</ul>'
 
 
-def home(lang, guides):
+def home(lang, guides, arts):
     t, cats = T[lang], CATS[lang]
+    top = sorted([a for a in arts if a["lang"] == lang], key=lambda a: a["date"], reverse=True)[:3]
     cols = "".join(
         f'<section class="line c-{k}"><h2><a href="{lp("/" + k + "/", lang)}">{PORT}<span>{v[0]}</span></a></h2>'
         f'{run_list(lang, [g for g in guides if g["cat"] == k and g["lang"] == lang])}</section>'
@@ -291,7 +375,8 @@ def home(lang, guides):
 <input id="q" type="search" placeholder="{t["placeholder"]}" autocomplete="off"></form>
 <p id="count" role="status"></p>
 </div></div>
-<div class="panel"><div class="wrap lines">{cols}</div></div>""")
+<div class="panel"><div class="wrap lines">{cols}</div></div>
+<section class="latest"><div class="wrap"><h2>{t["latest"]}</h2>{article_cards(lang, top)}<p><a href="{lp("/articles/", lang)}">{t["all_articles"]}</a></p></div></section>""")
 
 
 def category(lang, key, guides):
@@ -327,7 +412,7 @@ def guide(lang, g, guides):
 <article>
 <header><p class="crumb"><a href="{lp('/', lang)}">{t["all"]}</a> / <a href="{lp('/' + g['cat'] + '/', lang)}">{cats[g['cat']][0]}</a></p>
 <h1>{html.escape(g['title'])}</h1>
-<dl class="facts"><div><dt>{t["time"]}</dt><dd>{g['time']}</dd></div><div><dt>{t["admin"]}</dt><dd>{g['admin']}</dd></div><div><dt>{t["updated"]}</dt><dd><time datetime="{UPDATED}">{T[lang]["date"]}</time></dd></div></dl></header>
+<dl class="facts"><div><dt>{t["time"]}</dt><dd>{g['time']}</dd></div><div><dt>{t["admin"]}</dt><dd>{g['admin']}</dd></div><div><dt>{t["updated"]}</dt><dd><time datetime="{UPDATED}">{T[lang]["date"]}</time></dd></div></dl>{actions(lang)}</header>
 <div class="prose">{g['pre']}</div>
 <nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">{toc_title}</h2><ol>{toc}</ol><p>{rule}</p></nav>
 <div class="fixes">{fixes}</div>
@@ -466,14 +551,18 @@ def check(guides):
 
 
 def main():
-    guides = load()
+    guides, arts = load(), load_articles()
     for lang in LANGS:
         base = "" if lang == "en" else "es"
         if lang == "es":
             shutil.rmtree(os.path.join(OUT, "es"), ignore_errors=True)
         for k in CATS[lang]:
             write(os.path.join(base, k, "index.html"), category(lang, k, guides))
-        write(os.path.join(base, "index.html"), home(lang, guides))
+        write(os.path.join(base, "index.html"), home(lang, guides, arts))
+        items = sorted([a for a in arts if a["lang"] == lang], key=lambda a: a["date"], reverse=True)
+        write(os.path.join(base, "articles", "index.html"), articles_index(lang, arts))
+        for a in items:
+            write(os.path.join(base, "articles", a["slug"] + ".html"), article(lang, a, items))
         for g in guides:
             if g["lang"] == lang:
                 write(os.path.join(base, g["cat"], g["slug"] + ".html"), guide(lang, g, guides))
@@ -485,6 +574,7 @@ def main():
         urls += [lp("/", lang)] + [lp(f"/{k}/", lang) for k in CATS[lang]]
         urls += [lp(f"/{g['cat']}/{g['slug']}.html", lang) for g in guides if g["lang"] == lang]
         urls += [lp(f"/{k}.html", lang) for k in PAGES[lang]]
+        urls += [lp("/articles/", lang)] + [lp(f"/articles/{a['slug']}.html", lang) for a in arts if a["lang"] == lang]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")

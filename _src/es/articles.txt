@@ -1,0 +1,96 @@
+@@ windows-11-december-2026-update
+title: Actualización de Windows 11 de diciembre de 2026: qué cambia y qué vigilar
+desc: La actualización de seguridad de diciembre de 2026 corrige la impresión, la tecla Copilot y los certificados Secure Boot, y tiene problemas conocidos. Qué revisar después de instalarla.
+date: 2026-12-08
+src: Microsoft Support: notas de la versión KB5135566|https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update
+src: Guía de actualizaciones de seguridad de Microsoft, diciembre de 2026|https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec
+
+Microsoft publicó **KB5135566** el 8 de diciembre de 2026. Es la actualización mensual de seguridad para Windows 11 versiones 24H2, 25H2 y 26H2. La versión 26H1 recibe las mismas correcciones de diciembre con KB5135564.
+
+== Qué cambia
+- **Correcciones de seguridad.** Las correcciones están detalladas en la [Guía de actualizaciones de seguridad](https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec) de Microsoft. Son lo más importante de la actualización, así que instálala pronto.
+- **Secure Boot.** Los certificados antiguos de Secure Boot empezaron a caducar en 2026. Esta actualización ayuda a Windows Update a detectar los PCs preparados para los certificados nuevos. Un PC sin los certificados nuevos arranca igual y recibe las actualizaciones normales.
+- **Tecla Copilot.** En algunas cuentas nuevas, la tecla Copilot abría Configuración. Ahora abre Microsoft 365 Copilot.
+- **Impresión.** Corrige los fallos al imprimir documentos de Word que tienen imágenes de anchura o altura cero, cuando se usa la ruta de impresión GDI.
+- **PowerShell.** Seguridad más estricta en las sesiones remotas restringidas. Los scripts que ejecutan dos comandos seguidos en la misma sesión remota pueden fallar con el mensaje «Creation of nested pipelines is not supported». Recoge la salida del primer comando antes de lanzar el siguiente, o usa otra sesión.
+- **Números de compilación.** La revisión de compilación ahora tiene cinco cifras. Las herramientas o directivas que esperan un máximo de 9999 pueden no funcionar como antes.
+
+== Problemas conocidos
+- **Llamadas por Bluetooth.** Phone Link no podía hacer llamadas en algunos PCs. Lo corrigen las actualizaciones publicadas desde el 11 de diciembre de 2026, como KB5143899. Si instalaste una de ellas, no necesitas ninguna solución alternativa.
+- **Autodesk Desktop Connector.** Algunos archivos sincronizados pueden quedar ilegibles en Revit y otras aplicaciones. Microsoft ofrece una solución para organizaciones a través de Microsoft Support para empresas.
+- **Error de instalación 0x800f081f.** Algunos PCs fallan cerca del 99 %. Windows suele repararse solo y volver a intentarlo. Si no lo hace, sigue los pasos de abajo.
+- **Velocidad de CPU en el Administrador de tareas.** Algunos equipos 24H2 Enterprise y Education muestran una velocidad de CPU incorrecta. Microsoft dice que solo afecta a lo que se muestra, no al rendimiento.
+
+== Qué hacer ahora
+1. Abre **Configuración > Windows Update** y pulsa **Buscar actualizaciones**. Reinicia cuando Windows lo pida.
+2. Abre **Configuración > Sistema > Acerca de** y compara la compilación del sistema con esta lista: 26100.10248 para 24H2, 26200.10248 para 25H2 y 26300.10248 para 26H2.
+? Deberías ver la misma compilación de la lista, o una superior dentro de la misma serie.
+3. Si la instalación falla con 0x800f081f, espera a la reparación automática. Si no pasa nada, ve a **Configuración > Sistema > Recuperación** y pulsa **Reinstalar ahora** en **Solucionar problemas con Windows Update**. Tus aplicaciones, archivos y ajustes se conservan.
+
+! Guarda tu trabajo y cierra los archivos antes de reiniciar.
+
+== Qué esperar
+Microsoft indica que no habrá una actualización opcional en la segunda mitad de diciembre, por las fiestas. Las actualizaciones mensuales normales vuelven en enero de 2027.
+
+Las actualizaciones mensuales cierran agujeros de seguridad. Un PC que se queda semanas atrás sigue expuesto a ataques conocidos. Busca actualizaciones al menos una vez por semana y no desactives Windows Update.
+
+@@ classic-outlook-support-2035
+title: Outlook clásico seguirá funcionando al menos hasta 2035
+desc: Microsoft amplía el soporte de Outlook clásico para Windows y cancela el cambio automático al nuevo Outlook. Qué significa para ti.
+date: 2026-12-16
+src: PCWorld: Microsoft da marcha atrás, Outlook clásico seguirá en uso hasta 2035|https://www.pcworld.com/article/3316348/microsoft-backs-down-classic-outlook-will-remain-in-use-until-2035.html
+src: Thurrott: Microsoft amplía el soporte de Outlook clásico para Windows hasta 2035|https://thurrott.com/windows/345037/microsoft-extends-support-for-classic-outlook-for-windows-until-2035
+src: Office Watch: soporte de Outlook clásico ampliado hasta 2035, pero no para todos|https://office-watch.com/2026/classic-outlook-support-2035/
+
+Microsoft ha ampliado el soporte de **Outlook clásico para Windows** hasta al menos 2035. Antes, el soporte terminaba en 2029. Microsoft lo comunicó a los administradores el 16 de diciembre de 2026, y varios medios tecnológicos lo recogieron esa misma semana.
+
+== Qué cambia
+- **Soporte hasta al menos 2035.** Microsoft vincula esta fecha a Exchange Server local, que tiene soporte hasta al menos finales de 2035. «Al menos» marca un mínimo, no una fecha de cierre.
+- **Sin cambio forzado.** Microsoft había previsto pasar automáticamente al nuevo Outlook en marzo de 2027. Ese cambio queda cancelado. Cada organización decide cuándo cambiar.
+- **Dos versiones a la vez.** Desde enero de 2027, un botón permitirá abrir el nuevo Outlook junto al clásico, sin cerrar el otro.
+
+== ¿Afecta a los usuarios particulares?
+Los informes describen el Outlook clásico que viene con Microsoft 365 Apps para empresas. Microsoft no ha dicho con claridad lo mismo para Microsoft 365 Personal y Familiar. Hasta que lo haga, considera el 2035 un compromiso para empresas.
+
+Las versiones sueltas siguen sus propias fechas. Según los informes, Outlook 2024 tiene fin de soporte el 9 de octubre de 2029. Las páginas públicas de Microsoft pueden tardar en actualizarse, así que algunas todavía mostrarán 2029.
+
+== Qué hacer ahora
+- Si el Outlook clásico te funciona, no tienes que cambiar nada.
+- Para ver tu versión, abre **Archivo > Cuenta de Office > Acerca de Outlook**.
+- Haz una copia de seguridad de tu correo y tus contactos antes de cualquier cambio grande.
+
+! No desinstales el Outlook clásico hasta haber probado el nuevo con tus propias cuentas.
+
+@@ tech-support-scam-calls
+title: Llamadas falsas de soporte técnico: cómo reconocerlas y qué hacer
+desc: Alguien asegura que tu PC tiene un virus y pide acceso remoto o un pago. Señales de aviso y pasos a seguir si ya diste acceso.
+date: 2026-12-27
+src: Microsoft Support: informar de una estafa|https://support.microsoft.com
+src: INCIBE: Línea de ayuda en ciberseguridad 017|https://www.incibe.es
+
+Las estafas de falso soporte técnico son muy frecuentes. La persona que llama o la ventana emergente dice que tu PC está infectado y ofrece arreglarlo a cambio de dinero. Normalmente buscan entrar en tu PC, en tu cuenta bancaria o en tus contraseñas.
+
+== Señales de aviso
+- Una llamada, un correo o una ventana te pide llamar a un número porque «tu ordenador está infectado».
+- Te piden instalar una herramienta de acceso remoto, como AnyDesk, TeamViewer o Asistencia rápida.
+- Piden pagar con tarjeta regalo, transferencia o una aplicación de pagos.
+- Dicen que llaman de Microsoft, de tu banco o de tu compañía de internet, y que tienes que actuar ya.
+- Una alarma a pantalla completa con sonido. Ciérrala con **Alt+F4** y no llames al número.
+
+Las empresas de confianza no piden tarjetas regalo ni te pedirán que llames a un número que aparece en una ventana emergente.
+
+== Si no has dado acceso
+1. No llames al número y no sigas sus instrucciones.
+2. Cierra la ventana de aviso o la pestaña del navegador.
+3. Revisa tu PC con **Seguridad de Windows**. Abre **Protección contra virus y amenazas**, luego **Opciones de análisis** y elige **Análisis rápido**.
+
+== Si has dado acceso o has pagado
+! Actúa ya. Desconecta el PC de internet apagando el Wi-Fi o quitando el cable. Después:
+1. Cierra la herramienta de acceso remoto. Si sigue funcionando, abre el Administrador de tareas y finaliza su proceso.
+2. Desde el móvil u otro ordenador, cambia primero la contraseña del correo. Luego cambia las de tu banco y otras cuentas importantes. Activa la verificación en dos pasos donde se ofrezca.
+3. Llama a tu banco o a la entidad de tu tarjeta usando el número que figura en la tarjeta. Pide que bloqueen el pago o la tarjeta.
+4. Vuelve a conectar el PC y haz un **Análisis completo** con Seguridad de Windows. Después, desinstala en **Configuración > Aplicaciones > Aplicaciones instaladas** cualquier programa que no reconozcas.
+? Deberías ver que Seguridad de Windows no encuentra amenazas y que tu banco no muestra pagos que no reconozcas.
+
+== Denúnciala
+Avisa a tu banco y denuncia la llamada. En España, puedes llamar gratis a la línea 017 de [INCIBE](https://www.incibe.es) para recibir ayuda. En otros países hay servicios similares de consumo o de ciberdelincuencia.

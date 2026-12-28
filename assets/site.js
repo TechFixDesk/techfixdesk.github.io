@@ -35,6 +35,17 @@
     setTimeout(() => { b.textContent = strings.copy || 'Copy'; }, 2000);
   }));
 
+  // Print and copy-link buttons under guide and article titles
+  document.querySelectorAll('[data-print]').forEach(b => b.addEventListener('click', () => window.print()));
+  document.querySelectorAll('[data-share]').forEach(b => b.addEventListener('click', async () => {
+    const label = b.textContent;
+    try {
+      await navigator.clipboard.writeText(location.href);
+      b.textContent = strings.shared || 'Link copied';
+      setTimeout(() => { b.textContent = label; }, 2000);
+    } catch (e) {}
+  }));
+
   // Home search: every word typed must match the start of a word in the guide
   const q = document.getElementById('q');
   if (q) {

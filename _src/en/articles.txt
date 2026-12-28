@@ -1,0 +1,96 @@
+@@ windows-11-december-2026-update
+title: Windows 11 December 2026 update: what changed and what to watch
+desc: Microsoft's December 2026 security update fixes printing, the Copilot key and Secure Boot targeting, and lists known issues. What to check after you install it.
+date: 2026-12-08
+src: Microsoft Support: KB5135566 release notes|https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update
+src: Microsoft Security Update Guide, December 2026|https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec
+
+Microsoft released **KB5135566** on 8 December 2026. It is the monthly security update for Windows 11 versions 24H2, 25H2 and 26H2. Version 26H1 gets the same December fixes under KB5135564.
+
+== What the update changes
+- **Security fixes.** The fixes are listed in Microsoft's [Security Update Guide](https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec). Security fixes matter most, so install this update soon.
+- **Secure Boot.** Older Secure Boot certificates began expiring in 2026. This update helps Windows Update find the PCs that are ready for the newer certificates. A PC without the new certificates still starts and receives normal updates.
+- **Copilot key.** On some new accounts, the Copilot key opened Settings. It now opens Microsoft 365 Copilot.
+- **Printing.** Fixes failed printing of Word documents that contain images with zero width or height, when the GDI printing path is used.
+- **PowerShell.** Stricter security for constrained PowerShell remoting. Scripts that run two commands in the same remote session can fail with "Creation of nested pipelines is not supported." Collect the output of the first command before you run the next one, or use a separate session.
+- **Build numbers.** Build revision numbers now have five digits. Tools or policies that expect a maximum of 9999 may not work as before.
+
+== Known issues
+- **Phone calls over Bluetooth.** Phone Link could not place calls on some PCs. Updates released on or after 11 December 2026, such as KB5143899, fix this. If you installed one of them, you need no workaround.
+- **Autodesk Desktop Connector.** Some synced files can become unreadable in Revit and other apps. Microsoft offers a workaround for organisations through Microsoft Support for business.
+- **Install error 0x800f081f.** Some PCs fail near 99 %. Windows usually repairs itself and tries again. If it does not, follow the steps below.
+- **CPU speed in Task Manager.** Some 24H2 Enterprise and Education devices show the wrong CPU speed. Microsoft says this affects only the display, not performance.
+
+== What to do now
+1. Open **Settings > Windows Update** and select **Check for updates**. Restart when Windows asks.
+2. Open **Settings > System > About** and compare the OS build with this list: 26100.10248 for 24H2, 26200.10248 for 25H2, 26300.10248 for 26H2.
+? Expected result: your OS build is the same as the list, or a higher number in the same series.
+3. If the install fails with 0x800f081f, wait for the automatic repair. If nothing happens, open **Settings > System > Recovery** and select **Reinstall now** under **Fix problems using Windows Update**. Your apps, files and settings stay.
+
+! Save your open work and close your files before you restart.
+
+== What to expect next
+Microsoft says there will be no non-security preview update in the second half of December, because of the holidays. Normal monthly updates return in January 2027.
+
+Monthly updates close security holes. A PC that stays weeks behind stays open to known attacks. Check for updates at least once a week, and do not switch off Windows Update.
+
+@@ classic-outlook-support-2035
+title: Classic Outlook will keep working until at least 2035
+desc: Microsoft has extended support for classic Outlook for Windows and dropped its planned automatic switch to the new Outlook. What it means for you.
+date: 2026-12-16
+src: PCWorld: Microsoft backs down, classic Outlook will remain in use until 2035|https://www.pcworld.com/article/3316348/microsoft-backs-down-classic-outlook-will-remain-in-use-until-2035.html
+src: Thurrott: Microsoft Extends Support for Classic Outlook for Windows Until 2035|https://thurrott.com/windows/345037/microsoft-extends-support-for-classic-outlook-for-windows-until-2035
+src: Office Watch: Classic Outlook support extended to 2035, but not for everyone|https://office-watch.com/2026/classic-outlook-support-2035/
+
+Microsoft has extended support for **classic Outlook for Windows** to at least 2035. Earlier plans ended support in 2029. Microsoft told administrators on 16 December 2026, and several technology sites reported it the same week.
+
+== What changed
+- **Support until at least 2035.** Microsoft ties this date to on-premises Exchange Server, which it supports until at least the end of 2035. "At least" is a minimum. It is not a shutdown date.
+- **No forced switch.** Microsoft had planned an automatic move to the new Outlook for March 2027. That move is dropped. Each organisation now chooses when to switch.
+- **Two versions side by side.** From January 2027, a button lets administrators open the new Outlook next to classic Outlook, without closing the other one.
+
+== Does it apply to home users?
+The reports describe classic Outlook that comes with Microsoft 365 Apps for business. Microsoft has not clearly said the same for Microsoft 365 Personal and Family. Until it does, treat 2035 as a business commitment.
+
+Standalone versions follow their own dates. According to reports, Outlook 2024 is listed for support end on 9 October 2029. Microsoft's public pages may lag behind this news, so some pages may still show 2029.
+
+== What to do now
+- If classic Outlook works for you, you do not need to change anything.
+- To check your version, open **File > Office Account > About Outlook**.
+- Back up your mail and contacts before any large change.
+
+! Do not uninstall classic Outlook until you have tested the new one with your own accounts.
+
+@@ tech-support-scam-calls
+title: Fake tech support calls: how to spot them and what to do
+desc: Someone says your PC has a virus and asks for remote access or a payment. Learn the warning signs and the steps to take if you already gave access.
+date: 2026-12-27
+src: Microsoft Support: report a scam|https://support.microsoft.com
+src: Federal Trade Commission: consumer advice|https://consumer.ftc.gov/
+
+Fake tech support scams are very common. The caller or the pop-up says your PC is infected, and offers to fix it for a fee. The goal is usually to get into your PC, your bank account or your passwords.
+
+== Warning signs
+- A call, an email or a pop-up asks you to phone a number because "your computer is infected."
+- Someone asks you to install a remote access tool, such as AnyDesk, TeamViewer or Quick Assist.
+- They ask you to pay with a gift card, a bank transfer or a payment app.
+- They say they are from Microsoft, your bank or your internet company, and that you must act now.
+- A full-screen warning with an alarm sound. Close it with **Alt+F4**, and do not call the number.
+
+Legitimate companies do not ask for gift cards and do not ask you to call a number from a pop-up.
+
+== If you have not given access
+1. Do not call the number and do not follow their instructions.
+2. Close the warning window or the browser tab.
+3. Scan your PC with **Windows Security**. Open **Virus & threat protection**, then **Scan options**, then select **Quick scan**.
+
+== If you gave access or paid
+! Act at once. Disconnect the PC from the internet by turning off Wi-Fi or unplugging the cable. Then:
+1. Quit the remote access tool. If it still runs, open Task Manager and end its process.
+2. From a phone or another computer, change your email password first. Then change the passwords for your bank and other important accounts. Turn on two-step verification where it is offered.
+3. Call your bank or card company using the number on your card. Ask them to block the payment or the card.
+4. Reconnect the PC and run a **Full scan** in Windows Security. Then remove any app you do not recognise in **Settings > Apps > Installed apps**.
+? Expected result: Windows Security finds no threats, and your bank shows no payments you do not recognise.
+
+== Report it
+Tell your bank and report the call. In the United States, report the scam to the [Federal Trade Commission](https://reportfraud.ftc.gov/). Other countries have similar consumer and cybercrime services.
