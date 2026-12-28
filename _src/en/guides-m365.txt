@@ -175,6 +175,8 @@ If you have a meeting in a few minutes, join from a browser at `teams.microsoft.
 5. Open **Settings > Windows Update > Advanced options > Optional updates** and install camera drivers if there are any.
 ? The camera appears without a warning and works in the Camera app.
 
+~ teams-devices.png | Devices page in Teams settings, showing Video settings. The camera list reads None because the test PC has no camera
+
 == If the camera is not in Device Manager
 Check whether it is disabled in the PC's BIOS or in the manufacturer's own app, such as Lenovo Vantage or MyASUS. If it is not listed there either, it may be disconnected or broken inside. A USB camera solves the meeting today.
 
@@ -225,6 +227,8 @@ A Teams message passes three gates before you see it: your status in Teams, the 
 2. Open Teams again and test.
 3. If nothing changed, open Windows **Settings > Apps > Installed apps > Microsoft Teams**, select the three dots, **Advanced options** and then **Reset**. You will have to sign in again.
 ? Notifications arrive after you sign in.
+
+~ teams-notifications.png | Notifications and activity page in Teams settings, with sound and Do not disturb options
 
 == If your phone gets them and the PC does not
 Teams can hold back alerts on the phone while you use the PC, and the reverse is a sign that Windows blocks them. Repeat fixes 2 and 3 slowly. On a work PC, your organisation may control notifications, so ask your IT department.

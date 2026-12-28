@@ -175,6 +175,8 @@ Si tienes una reunión en unos minutos, entra desde el navegador en `teams.micro
 5. Abre **Configuración > Windows Update > Opciones avanzadas > Actualizaciones opcionales** e instala los controladores de cámara que haya.
 ? La cámara aparece sin avisos y funciona en la aplicación Cámara.
 
+~ teams-devices.png | Página Dispositivos de la configuración de Teams, con la sección de video (captura en inglés; la lista de cámaras dice None porque el PC de prueba no tiene cámara)
+
 == Si la cámara no está en el Administrador de dispositivos
 Mira si está desactivada en la BIOS del PC o en la aplicación del fabricante, como Lenovo Vantage o MyASUS. Si tampoco aparece ahí, puede estar desconectada o rota por dentro. Una cámara USB te salva la reunión de hoy.
 
@@ -225,6 +227,8 @@ Un mensaje de Teams pasa por tres puertas antes de que lo veas: tu estado en Tea
 2. Abre Teams otra vez y prueba.
 3. Si no cambia nada, abre **Configuración > Aplicaciones > Aplicaciones instaladas > Microsoft Teams** en Windows, pulsa los tres puntos, **Opciones avanzadas** y **Restablecer**. Tendrás que iniciar sesión de nuevo.
 ? Los avisos llegan después de iniciar sesión.
+
+~ teams-notifications.png | Página Notificaciones y actividad de la configuración de Teams (captura en inglés)
 
 == Si llegan al móvil y no al PC
 Teams puede retener los avisos del móvil mientras usas el PC. Si pasa lo contrario, es señal de que los bloquea Windows: repite con calma los arreglos 2 y 3. En un PC del trabajo, puede que tu organización controle las notificaciones, así que pregunta a informática.
