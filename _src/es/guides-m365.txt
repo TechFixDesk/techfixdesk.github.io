@@ -57,6 +57,8 @@ Solo para el Outlook clásico. El perfil guarda los ajustes de tu cuenta. Crear 
 5. Abre Outlook y deja que descargue el correo. Un buzón grande tarda un rato.
 ? Outlook se conecta con el perfil nuevo. Conserva el antiguo hasta estar seguro de que no falta nada.
 
+~ outlook-ribbon.png | Cinta de opciones de Outlook para Windows en la pestaña Inicio, con la lista de correos oculta (captura en inglés)
+
 == Si sigue sin conectarse
 Si la cuenta es de trabajo, envía a informática el resultado de cada arreglo y el texto exacto de la barra inferior. Mientras tanto, sigue trabajando en el navegador. Si es personal, el Outlook nuevo o la web te dan acceso al correo mientras investigas.
 

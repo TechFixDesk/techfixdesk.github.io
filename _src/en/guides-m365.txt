@@ -57,6 +57,8 @@ Classic Outlook only. The profile holds your account settings. A new one is quic
 5. Open Outlook and let it download your mail. A large mailbox takes a while.
 ? Outlook connects with the new profile. Keep the old one until you are sure nothing is missing.
 
+~ outlook-ribbon.png | Outlook for Windows ribbon on the Home tab, with the mail list hidden
+
 == If it still will not connect
 On a work account, send your IT department the result of each fix and the exact text in the status bar. Meanwhile, keep working in the browser. For a personal account, new Outlook or the website give you your mail while you investigate.
 
