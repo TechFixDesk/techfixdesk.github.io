@@ -447,6 +447,8 @@ chkdsk C: /scan
 4. If the memory test finds errors, turn the PC off and test with one memory module at a time, if your PC allows it.
 ? Both tests finish with no errors. Any memory error means that module needs replacing.
 
+~ reliability-monitor.png | Reliability Monitor in Windows 11, with red crosses on the days of failures
+
 == Read the history of crashes
 Press [[Win]] + [[R]], type `perfmon /rel` and press Enter. Reliability Monitor shows a calendar with a red cross on each crash. Compare those days with the installs listed on them: the match often names the cause.
 

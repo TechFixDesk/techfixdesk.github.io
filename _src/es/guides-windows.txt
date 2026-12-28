@@ -447,6 +447,8 @@ chkdsk C: /scan
 4. Si la prueba de memoria encuentra errores, apaga el PC y prueba con un solo módulo cada vez, si tu PC lo permite.
 ? Las dos pruebas terminan sin errores. Cualquier error de memoria significa que hay que cambiar ese módulo.
 
+~ reliability-monitor.png | Monitor de confiabilidad de Windows 11 (captura en inglés, con cruces rojas en los días de fallo)
+
 == Consulta el historial de fallos
 Pulsa [[Win]] + [[R]], escribe `perfmon /rel` y pulsa Entrar. El Monitor de confiabilidad muestra un calendario con una cruz roja en cada fallo. Compara esos días con lo que se instaló en ellos: la coincidencia suele señalar la causa.
 
