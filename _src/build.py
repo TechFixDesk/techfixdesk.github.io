@@ -221,6 +221,8 @@ def shell(lang, title, desc, path, content, cat="", extra="", index=True, site_n
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/style.css?v={ASSET_V}">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2QZTS3XVGK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","G-2QZTS3XVGK");</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9251125759368621" crossorigin="anonymous"></script>
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
@@ -337,7 +339,7 @@ PAGES = {
         "privacy": ("Privacy and cookies", "What data Tech Fix Desk handles, and how cookies and advertising work.", f"""
 <p>Last updated: 27 December 2026</p>
 <h2>What we collect</h2>
-<p>We do not ask you to register, we have no contact forms, and we do not use analytics. At the moment, this site sets no cookies. The search box on the home page works inside your browser and sends nothing. The language and theme buttons store your choice on your device only.</p>
+<p>We do not ask you to register, we have no contact forms, and we use Google Analytics to count visits. Google Analytics sets cookies to tell visitors apart. It does not record names or contact details. The search box on the home page works inside your browser and sends nothing. The language and theme buttons store your choice on your device only.</p>
 <h2>Hosting</h2>
 <p>The site is hosted on GitHub Pages. GitHub may record technical data such as your IP address to run and protect its service. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</p>
 <h2>Advertising</h2>
@@ -376,7 +378,7 @@ PAGES = {
         "privacy": ("Privacidad y cookies", "Qué datos gestiona Tech Fix Desk y cómo funcionan las cookies y la publicidad.", f"""
 <p>Última actualización: 27 de diciembre de 2026</p>
 <h2>Qué recogemos</h2>
-<p>No te pedimos que te registres, no tenemos formularios de contacto y no usamos analítica. De momento, este sitio no instala cookies. El buscador de la portada funciona en tu navegador y no envía nada. Los botones de idioma y de tema guardan tu elección solo en tu dispositivo.</p>
+<p>No te pedimos que te registres, no tenemos formularios de contacto y usamos Google Analytics para contar visitas. Google Analytics instala cookies para distinguir a los visitantes. No guarda nombres ni datos de contacto. El buscador de la portada funciona en tu navegador y no envía nada. Los botones de idioma y de tema guardan tu elección solo en tu dispositivo.</p>
 <h2>Alojamiento</h2>
 <p>El sitio está alojado en GitHub Pages. GitHub puede registrar datos técnicos, como tu dirección IP, para prestar y proteger su servicio. Consulta la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">declaración de privacidad de GitHub</a>.</p>
 <h2>Publicidad</h2>
