@@ -1,0 +1,146 @@
+@@ mobile/phone-storage-full
+short: Phone storage is full
+title: Phone storage is full on Android or iPhone
+desc: Free up space on an Android or iPhone safely: find what takes the most room, move photos to the cloud, clear app caches and remove old downloads.
+time: 15 to 30 minutes
+admin: No
+words: storage full space memory cache photos android iphone icloud google photos downloads cannot take photo
+src: Apple iPhone support|https://support.apple.com/iphone
+src: Android help|https://support.google.com/android/
+
+A full phone cannot take photos, install updates or save messages. Most of the space goes to photos, videos, downloads and app data. Start with the biggest items, and do not delete anything you have not backed up.
+
+== Before you start
+- Make sure the phone is charged to at least 50 %, or plug it in.
+- Check that your photos are backed up to Google Photos, iCloud or another cloud service before you delete them from the phone.
+
+=> See what takes the most space | 3 min
+1. On Android, open **Settings > Storage**.
+2. On iPhone, open **Settings > General > iPhone Storage**.
+3. Read the list from the top. Note the two or three biggest items.
+? You know whether photos, apps, downloads or messages take most of the space.
+
+=> Move photos and videos to the cloud | 10 min
+1. On iPhone, open **Settings > [your name] > iCloud > Photos** and turn on **Sync this iPhone**. Then turn on **Optimize iPhone Storage**.
+2. On Android, open **Google Photos**, tap your profile picture and select **Free up space**.
+! Wait for the upload to finish before you delete anything. Check that the photos appear in the cloud app first.
+? The storage bar shows more free space and the photos still open in the cloud app.
+
+=> Clear downloads and large files | 5 min
+1. Open the **Files** app on Android, or **Files** on iPhone.
+2. Open **Downloads** and delete installers, old PDFs and videos you no longer need.
+3. On Android, the **Clean** section of the Files app suggests large or old files.
+! Do not delete files whose names you do not recognise until you have checked what they are.
+? The downloads folder holds only files you still use.
+
+=> Clear app caches and offload unused apps | 5 min
+1. On Android, open **Settings > Apps**, choose an app that is large, and select **Storage & cache > Clear cache**. Do not select **Clear storage** for apps where you would lose your sign-in or your data.
+2. On iPhone, open **Settings > General > iPhone Storage** and select **Offload Unused Apps** to remove apps you do not use. Their data is kept.
+? The space in the storage list goes up, and the apps you use still open.
+
+=> Clear message and chat attachments | 5 min
+1. In WhatsApp, open **Settings > Storage and data > Manage storage** and delete the large chats you do not need.
+2. On iPhone, open **Settings > Messages** and set **Keep Messages** to **30 Days** or **1 Year**.
+! Deleting a chat from WhatsApp removes it from your phone. Turn on the backup before you clean up.
+? The chat list is shorter, and the storage list shows less space used by messages.
+
+== If it is still full
+Restart the phone. Then open the storage list again. If the list says "System" or "Other" is very large, back up the phone and reset it to its factory settings, then restore from the backup. Do not do a reset without a backup.
+
+@@ mobile/battery-drains-fast
+short: Battery drains fast
+title: Phone battery drains too fast
+desc: Find the app that uses the most battery on Android or iPhone, limit background activity, check battery health and decide when a battery replacement is the right fix.
+time: 10 to 20 minutes
+admin: No
+words: battery drain fast hot heat android iphone usage background battery health low power mode replace
+src: Maximize battery life and battery health on your iPhone|https://support.apple.com/en-us/HT201585
+src: Manage battery usage on Android|https://support.google.com/android/
+
+A phone that loses charge in a few hours usually has one app that runs in the background too much, or an old battery. The usage list shows the app. Battery health shows the battery.
+
+== Before you start
+- Note whether the phone is hot, slow or both. Heat often points to an app in the background.
+- Do not open unknown battery-saver apps from ads. Use the phone's own settings.
+
+=> Find the app that uses the most battery | 5 min
+1. On iPhone, open **Settings > Battery** and look at **Battery Usage by App** for the last 24 hours.
+2. On Android, open **Settings > Battery** and select **Battery usage**.
+3. Note the top two apps. Ignore the screen, which always uses the most.
+? You know which app uses the most battery.
+
+=> Limit background activity | 5 min
+1. On iPhone, open **Settings > General > Background App Refresh** and turn it off for that app, or for all apps you do not need.
+2. On Android, open **Settings > Apps**, select the app and choose **Battery**, then **Restricted** or **Optimized**.
+3. Turn on **Low Power Mode** on iPhone or **Battery saver** on Android when you need extra time.
+! Do not restrict messaging apps, alarms or banking apps, or you will miss messages and alerts.
+? The top app uses less battery over the next few hours.
+
+=> Lower the screen and location use | 5 min
+1. Lower the brightness or turn on automatic brightness.
+2. Set the screen timeout to 30 seconds or 1 minute.
+3. Open **Location** settings and change apps you do not need to **While Using** or **Never**.
+? Overnight standby drains less than before.
+
+=> Check battery health | 3 min
+1. On iPhone, open **Settings > Battery > Battery Health & Charging**. Read **Maximum Capacity**.
+2. On Android, the level differs by brand. Check the phone's own manual or support site for a battery report, or use the manufacturer's diagnostic app from the store.
+! On iPhone, a maximum capacity below 80 % means the battery is worn. Replacing it at an official service point usually restores the old run time.
+? You know whether the battery itself is worn or the app is the problem.
+
+=> Update the phone and the apps | 10 min
+1. Install the latest system update from **Settings > General > Software Update** on iPhone, or **Settings > System > System update** on Android.
+2. Open your app store and update the apps listed as using the most battery.
+? After the update, the phone runs for longer, with the same use as before.
+
+== If it still drains
+If the battery health is below 80 % and the phone shuts off before 20 %, a battery replacement is the right fix. Ask an official service point for a quote before you buy a cheap battery from an online shop.
+
+@@ mobile/whatsapp-messages-not-sending
+short: WhatsApp messages do not send
+title: WhatsApp messages do not send or arrive
+desc: Fix WhatsApp messages stuck on one tick: check the internet, date and time, data permissions and the app's connection, then reinstall without losing your chats.
+time: 10 to 25 minutes
+admin: No
+words: whatsapp not sending stuck clock one tick message failed not delivered internet date time backup
+src: WhatsApp Help Center|https://faq.whatsapp.com/
+src: Apple iPhone support|https://support.apple.com/iphone
+
+A message with a clock icon is waiting for the internet. One grey tick means it left your phone but has not reached the other person. The fixes check the connection first and the app last, so you keep your chats.
+
+== Before you start
+- Check that the message is not blocked by the other person. A blocked contact shows one tick and no second tick.
+- Back up your chats first. WhatsApp settings can show the last backup date.
+
+=> Check the internet and the date | 3 min
+1. Open a website in your phone's browser. If it does not load, switch from Wi-Fi to mobile data or back.
+2. On Android, open **Settings > General management > Date and time** and turn on **Automatic date and time**. On iPhone, open **Settings > General > Date & Time** and turn on **Set Automatically**.
+3. Send a message again.
+? The clock icon becomes one tick, and then two.
+
+=> Allow WhatsApp to use data | 3 min
+1. On Android, open **Settings > Apps > WhatsApp > Mobile data & Wi-Fi** and turn on **Background data** and **Unrestricted data**.
+2. On iPhone, open **Settings > WhatsApp** and turn on **Cellular Data** and **Wi-Fi**.
+! Turning off data stops messages from arriving in the background, so you may only see them when you open the app.
+? WhatsApp receives messages with the screen off.
+
+=> Update WhatsApp | 3 min
+1. Open the Google Play Store or the App Store.
+2. Search for WhatsApp and select **Update** if it is available.
+3. Open WhatsApp and wait for it to sync.
+? The app no longer shows a message about an old version.
+
+=> Check the linked devices | 3 min
+1. Open **Settings > Linked devices** in WhatsApp.
+2. Remove any device you do not use. A linked computer or tablet can take over the messages.
+? Messages arrive on the phone when you are not using WhatsApp Web.
+
+=> Reinstall without losing chats | 15 min
+! Back up before you do this. Without a backup, the chats cannot be restored.
+1. Open WhatsApp, go to **Settings > Chats > Chat backup** and select **Back up now**.
+2. Uninstall WhatsApp and install it again from the store.
+3. Sign in with the same number and restore the backup when WhatsApp offers it.
+? The new messages you send show two ticks, and your old chats are back.
+
+== If it still does not send
+Ask the other person to restart their phone and check their internet. If it works for everyone except you, contact WhatsApp support from **Settings > Help**.

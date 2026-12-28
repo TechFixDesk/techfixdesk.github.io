@@ -1,0 +1,134 @@
+@@ slow-pc/slow-startup
+short: PC takes ages to start
+title: Windows 11 takes too long to start
+desc: Speed up Windows 11 startup: disable startup apps you do not need, check the start-up time and find the update or driver that slows the PC.
+time: 10 to 20 minutes
+admin: For fix 4
+words: slow start boot startup apps task manager slow windows boot time fast startup
+src: Windows help and learning|https://support.microsoft.com/windows
+src: Windows 11 help|https://support.microsoft.com/windows
+
+Windows starts slowly when many programs launch at the same time when you log in. Most of them are updaters, chat apps and launchers that you do not need at startup. Turning them off does not uninstall anything.
+
+== Before you start
+- Note the time it takes for the desktop to be usable. Use a watch or the phone's timer.
+- Do not turn off anything you do not recognise. Look it up first.
+
+=> Turn off startup apps you do not need | 5 min
+1. Press [[Ctrl]] + [[Shift]] + [[Esc]] and select **Startup apps**.
+2. Sort by **Startup impact**. Items marked **High** are the slowest.
+3. Select an app you do not need at startup and select **Disable**.
+4. Repeat for the other apps you do not need.
+! Keep antivirus, your keyboard or touchpad driver, and your security tools enabled.
+? The list shows **Disabled** next to each app you turned off.
+
+=> Check the startup time | 3 min
+1. Restart the PC and count the time from the logo until the desktop is ready and the mouse responds.
+2. Compare with the time before your changes.
+? The PC starts faster, or the difference is small and the slow apps are no longer on the list.
+
+=> Turn off recent apps and tips at startup | 3 min
+1. Open **Settings > Personalization > Start**.
+2. Turn off **Show recommendations for tips, shortcuts, new apps, and more**.
+3. Open **Settings > Apps > Startup** and check the list again for apps added after the first run.
+? The Start menu opens faster, and no new app appears at login.
+
+=> Check for pending updates and drivers | 10 min
+1. Open **Settings > Windows Update** and select **Check for updates**.
+2. Restart the PC after the updates install.
+3. If the slowdown started after a driver update, open **Device Manager**, right-click the device, select **Properties > Driver**, then **Roll Back Driver** if it is available.
+! Do not turn off Windows Update to save time. Install updates when your PC is not busy.
+? Windows shows no pending updates, and the startup time has not gone up.
+
+== If it is still slow
+Open **Settings > System > Storage** and check whether the drive is nearly full. A system drive with less than 10 % free space starts slowly. Use the cleanup steps in the storage guide, then restart.
+
+@@ slow-pc/disk-100-percent
+short: Disk is at 100 %
+title: Windows disk usage stays at 100 %
+desc: Fix a PC that freezes because the disk is at 100 %: find the process that uses it, pause background tasks, and free space on drive C.
+time: 10 to 25 minutes
+admin: For fix 3
+words: disk 100 percent usage freeze slow hard drive ssd task manager high disk windows update search indexing
+src: Windows 11 help|https://support.microsoft.com/windows
+
+A disk at 100 % means the drive is busy and everything waits for it. The usual causes are a program or Windows update that reads and writes a lot of files, or a drive that is nearly full. Find the cause first, then decide what to pause.
+
+== Before you start
+- Save your open work. Restarting the PC stops all programs.
+- Note whether the PC slows down at a particular time, such as after startup or during an update.
+
+=> Find the process that uses the disk | 5 min
+1. Press [[Ctrl]] + [[Shift]] + [[Esc]] and select **Processes**.
+2. Select the **Disk** column header to sort by disk use.
+3. Note the name of the top process and whether it is a program, a backup or an update.
+? You know which process keeps the disk busy.
+
+=> Pause the background work | 5 min
+1. If the top process is **Windows Update**, wait for it to finish or restart the PC after it completes.
+2. If it is a backup or cloud sync app, pause that app from its own icon in the system tray.
+3. If it is a program you installed, close it and check its settings for scheduled tasks.
+! Do not end system processes such as **Service Host** or **System**. Close only programs you recognise.
+? The **Disk** column falls below 50 % after a short time.
+
+=> Free space on drive C | 10 min
+1. Open **Settings > System > Storage** and select **Temporary files**.
+2. Tick the boxes you want to clean, such as **Temporary files** and **Recycle Bin**, and select **Remove files**.
+3. Check the list of large files and delete only the ones you know you do not need.
+! Keep at least 15 % of drive C free. A nearly full system drive is one of the most common causes of 100 % disk use.
+? The free space on drive C goes up, and the disk use falls after a restart.
+
+=> Restart and test | 5 min
+1. Restart the PC.
+2. Open Task Manager again and check the **Disk** column for a few minutes while you use the PC normally.
+? The disk stays under 50 % during normal use.
+
+== If it still stays at 100 %
+Run a disk check. Open **Windows Terminal (Admin)** and run `chkdsk C: /scan`. If it reports errors, back up your files first, then run `chkdsk C: /f` and restart. On an old hard drive, a failing disk causes this problem, and a new drive is the only lasting fix.
+
+@@ slow-pc/high-memory-use
+short: PC freezes when many programs are open
+title: Windows freezes when many programs are open
+desc: Find which programs use the most memory in Windows 11, close or limit them, and decide whether the PC needs more RAM or a faster way of working.
+time: 10 to 20 minutes
+admin: No
+words: memory ram high memory freeze slow many tabs windows 11 task manager out of memory paging
+src: Windows 11 help|https://support.microsoft.com/windows
+
+When the PC runs out of memory, it moves data to the disk and everything feels slow. A browser with many tabs, a video call and a large document can use all of it. The Task Manager shows which program is the greedy one.
+
+== Before you start
+- Save your open work. Closing a program can lose unsaved changes.
+- Note which programs you were using when the freeze happened.
+
+=> See how much memory is used | 3 min
+1. Press [[Ctrl]] + [[Shift]] + [[Esc]] and select **Performance**, then **Memory**.
+2. Read **In use** and the total. If the percentage stays above 85 % for a long time, the PC needs less work or more RAM.
+? You know how much memory is in use when the PC feels slow.
+
+=> Close programs you are not using | 5 min
+1. Select **Processes** in Task Manager and sort by **Memory**.
+2. Close the programs at the top that you are not using. Right-click a program and select **End task**.
+3. If a browser uses most of the memory, close the tabs you no longer need.
+! Do not end anything called **Service Host**, **System** or **Antimalware**. Close only programs you recognise.
+? The memory percentage falls after you close the programs.
+
+=> Limit the browser's tabs and extensions | 5 min
+1. In Chrome or Edge, press [[Shift]] + [[Esc]] to open the browser's own task manager.
+2. Close the tabs and extensions that use the most memory.
+3. Turn off extensions you do not use from the browser settings.
+? The browser uses less memory with the same tabs open.
+
+=> Turn off programs that start with Windows | 5 min
+1. Open **Task Manager > Startup apps** and select **Disable** for programs you do not need at login.
+2. Restart the PC and check the memory use again after a few minutes.
+? After a restart, the memory percentage at the desktop is lower.
+
+=> Decide whether to add memory | 5 min
+1. Open **Settings > System > About** and read **Installed RAM**.
+2. If the PC has 8 GB or less and the memory is often above 85 % with your normal programs open, more RAM helps.
+! Many laptops have memory soldered to the board and cannot be upgraded. Check your model before you buy.
+? You know whether the problem is the programs you run or the amount of memory in the PC.
+
+== If it still freezes
+Check for malware with **Windows Security > Virus & threat protection > Quick scan**. A background program that uses a lot of memory can be malware, so scan before you buy anything.

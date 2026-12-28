@@ -1,0 +1,146 @@
+@@ mobile/phone-storage-full
+short: Almacenamiento del móvil lleno
+title: El almacenamiento del móvil está lleno en Android o iPhone
+desc: Libera espacio en un Android o iPhone sin riesgos: mira qué ocupa más, pasa las fotos a la nube, borra la caché de las apps y quita las descargas antiguas.
+time: 15 a 30 minutos
+admin: No
+words: almacenamiento lleno espacio memoria caché fotos android iphone icloud google fotos descargas no puedo hacer fotos
+src: Apple iPhone soporte|https://support.apple.com/es-es/iphone
+src: Ayuda de Android|https://support.google.com/android/
+
+Un móvil lleno no puede hacer fotos, instalar actualizaciones ni guardar mensajes. La mayor parte del espacio es de fotos, vídeos, descargas y datos de apps. Empieza por lo más grande y no borres nada que no tengas copiado.
+
+== Antes de empezar
+- Carga el móvil al menos al 50 % o conéctalo a la corriente.
+- Comprueba que tus fotos están en Google Fotos, iCloud u otra nube antes de borrarlas del móvil.
+
+=> Mira qué ocupa más espacio | 3 min
+1. En Android, abre **Ajustes > Almacenamiento**.
+2. En iPhone, abre **Ajustes > General > Almacenamiento de iPhone**.
+3. Lee la lista desde arriba. Anota los dos o tres elementos más grandes.
+? Sabes si las fotos, las apps, las descargas o los mensajes ocupan más espacio.
+
+=> Pasa las fotos y los vídeos a la nube | 10 min
+1. En iPhone, abre **Ajustes > [tu nombre] > iCloud > Fotos** y activa **Sincronizar este iPhone**. Después activa **Optimizar almacenamiento**.
+2. En Android, abre **Google Fotos**, toca tu foto de perfil y elige **Liberar espacio**.
+! Espera a que termine la subida antes de borrar nada. Comprueba primero que las fotos aparecen en la app de la nube.
+? La barra de almacenamiento muestra más espacio libre y las fotos siguen abriéndose en la app de la nube.
+
+=> Borra descargas y archivos grandes | 5 min
+1. Abre la app **Archivos** en Android, o **Archivos** en iPhone.
+2. Abre **Descargas** y borra instaladores, PDF antiguos y vídeos que ya no necesitas.
+3. En Android, la sección **Limpiar** de la app Archivos sugiere archivos grandes o antiguos.
+! No borres archivos cuyo nombre no reconozcas hasta comprobar qué son.
+? La carpeta de descargas solo tiene archivos que todavía usas.
+
+=> Borra la caché de las apps y descarga las apps que no usas | 5 min
+1. En Android, abre **Ajustes > Aplicaciones**, elige una app muy grande y selecciona **Almacenamiento y caché > Borrar caché**. No pulses **Borrar almacenamiento** en apps donde perderías tu sesión o tus datos.
+2. En iPhone, abre **Ajustes > General > Almacenamiento de iPhone** y pulsa **Descargar apps no usadas** para quitar las apps que no usas. Sus datos se conservan.
+? El espacio de la lista aumenta y las apps que usas siguen abriéndose.
+
+=> Borra chats y adjuntos de mensajes | 5 min
+1. En WhatsApp, abre **Ajustes > Almacenamiento y datos > Administrar almacenamiento** y borra los chats grandes que no necesitas.
+2. En iPhone, abre **Ajustes > Mensajes** y pon **Conservar mensajes** en **30 días** o **1 año**.
+! Borrar un chat de WhatsApp lo quita del móvil. Activa la copia de seguridad antes de limpiar.
+? La lista de chats es más corta y la lista de almacenamiento muestra menos espacio ocupado por mensajes.
+
+== Si sigue lleno
+Reinicia el móvil y mira otra vez la lista de almacenamiento. Si **Sistema** u **Otros** ocupa mucho, haz una copia de seguridad, restablece el móvil de fábrica y restaura la copia. No restablezcas sin copia.
+
+@@ mobile/battery-drains-fast
+short: La batería se gasta rápido
+title: La batería del móvil se gasta demasiado rápido
+desc: Encuentra la app que más batería gasta en Android o iPhone, limita la actividad en segundo plano, revisa el estado de la batería y decide cuándo toca cambiarla.
+time: 10 a 20 minutos
+admin: No
+words: batería se gasta rápido calor android iphone uso segundo plano salud batería modo bajo consumo cambiar
+src: Apple iPhone soporte|https://support.apple.com/es-es/iphone
+src: Ayuda de Android|https://support.google.com/android/
+
+Un móvil que pierde carga en pocas horas suele tener una app que trabaja demasiado en segundo plano o una batería gastada. La lista de uso muestra la app. El estado de la batería muestra la batería.
+
+== Antes de empezar
+- Anota si el móvil se calienta, va lento o ambas cosas. El calor suele indicar una app en segundo plano.
+- No abras apps de ahorro de batería de anuncios. Usa los ajustes del propio móvil.
+
+=> Encuentra la app que más batería gasta | 5 min
+1. En iPhone, abre **Ajustes > Batería** y mira **Uso de la batería por app** de las últimas 24 horas.
+2. En Android, abre **Ajustes > Batería** y selecciona **Uso de batería**.
+3. Anota las dos apps principales. Ignora la pantalla, que siempre gasta más.
+? Sabes qué app gasta más batería.
+
+=> Limita la actividad en segundo plano | 5 min
+1. En iPhone, abre **Ajustes > General > Actualización en segundo plano** y desactívala para esa app, o para todas las que no necesites.
+2. En Android, abre **Ajustes > Aplicaciones**, elige la app y pulsa **Batería**, luego **Restringida** u **Optimizada**.
+3. Activa **Modo de bajo consumo** en iPhone o **Ahorro de batería** en Android cuando necesites más autonomía.
+! No restrinjas apps de mensajería, alarmas ni banca, o dejarás de recibir avisos.
+? La app principal gasta menos batería en las siguientes horas.
+
+=> Reduce el uso de pantalla y ubicación | 5 min
+1. Baja el brillo o activa el brillo automático.
+2. Pon el tiempo de apagado de pantalla en 30 segundos o 1 minuto.
+3. Abre los ajustes de **Ubicación** y pon las apps que no necesiten ubicación en **Solo mientras se usa** o **Nunca**.
+? El consumo durante la noche baja respecto a antes.
+
+=> Revisa el estado de la batería | 3 min
+1. En iPhone, abre **Ajustes > Batería > Estado de la batería y carga** y lee **Capacidad máxima**.
+2. En Android, el dato depende de la marca. Busca en el manual o la web del fabricante cómo ver el estado de la batería.
+! En iPhone, una capacidad máxima por debajo del 80 % indica una batería desgastada. Cambiarla en un servicio oficial suele devolver la autonomía de antes.
+? Sabes si la batería está gastada o si el problema es la app.
+
+=> Actualiza el móvil y las apps | 10 min
+1. Instala la última actualización desde **Ajustes > General > Actualización de software** en iPhone, o **Ajustes > Sistema > Actualización del sistema** en Android.
+2. Abre la tienda de apps y actualiza las apps que aparecen como las que más batería usan.
+? Después de la actualización, el móvil dura más con el mismo uso.
+
+== Si sigue gastándose
+Si la salud de la batería está por debajo del 80 % y el móvil se apaga antes del 20 %, cambiar la batería es la solución. Pide un presupuesto en un servicio oficial antes de comprar una batería barata en una tienda online.
+
+@@ mobile/whatsapp-messages-not-sending
+short: WhatsApp no envía mensajes
+title: Los mensajes de WhatsApp no se envían ni llegan
+desc: Arregla los mensajes de WhatsApp que se quedan con un solo tic: revisa internet, fecha y hora, permisos de datos y la conexión de la app, y reinstala sin perder tus chats.
+time: 10 a 25 minutos
+admin: No
+words: whatsapp no envía mensaje reloj un tic fallido no entregado internet fecha hora copia de seguridad
+src: Centro de ayuda de WhatsApp|https://faq.whatsapp.com/
+src: Apple iPhone soporte|https://support.apple.com/es-es/iphone
+
+Un mensaje con icono de reloj espera a tener internet. Un tic gris significa que salió de tu móvil pero aún no llegó a la otra persona. Los arreglos revisan primero la conexión y al final la app, para que no pierdas tus chats.
+
+== Antes de empezar
+- Comprueba que la otra persona no te ha bloqueado. Un contacto que te bloquea muestra un tic y no el segundo.
+- Haz primero una copia de seguridad de tus chats. En los ajustes de WhatsApp verás la fecha de la última copia.
+
+=> Revisa internet y la fecha | 3 min
+1. Abre una web en el navegador del móvil. Si no carga, cambia de Wi-Fi a datos móviles o al revés.
+2. En Android, abre **Ajustes > Gestión general > Fecha y hora** y activa **Fecha y hora automáticas**. En iPhone, abre **Ajustes > General > Fecha y hora** y activa **Ajustar automáticamente**.
+3. Envía el mensaje otra vez.
+? El icono de reloj se convierte en un tic y luego en dos.
+
+=> Permite que WhatsApp use datos | 3 min
+1. En Android, abre **Ajustes > Aplicaciones > WhatsApp > Datos móviles y Wi-Fi** y activa **Datos en segundo plano** y **Datos sin restricciones**.
+2. En iPhone, abre **Ajustes > WhatsApp** y activa **Datos móviles** y **Wi-Fi**.
+! Si desactivas los datos, los mensajes solo aparecerán al abrir la app.
+? WhatsApp recibe mensajes con la pantalla apagada.
+
+=> Actualiza WhatsApp | 3 min
+1. Abre Google Play Store o la App Store.
+2. Busca WhatsApp y pulsa **Actualizar** si está disponible.
+3. Abre WhatsApp y espera a que se sincronice.
+? La app ya no muestra un aviso de versión antigua.
+
+=> Revisa los dispositivos vinculados | 3 min
+1. Abre **Ajustes > Dispositivos vinculados** en WhatsApp.
+2. Quita cualquier dispositivo que no uses. Un ordenador o una tableta vinculados pueden quedarse con los mensajes.
+? Los mensajes llegan al móvil cuando no estás usando WhatsApp Web.
+
+=> Reinstala sin perder los chats | 15 min
+! Haz la copia de seguridad antes. Sin copia, los chats no se pueden recuperar.
+1. Abre WhatsApp, ve a **Ajustes > Chats > Copia de seguridad** y pulsa **Hacer copia de seguridad**.
+2. Desinstala WhatsApp e instálalo de nuevo desde la tienda.
+3. Inicia sesión con el mismo número y restaura la copia cuando WhatsApp lo ofrezca.
+? Los mensajes nuevos que envías muestran dos tics y tus chats antiguos vuelven.
+
+== Si sigue sin enviar
+Pide a la otra persona que reinicie su móvil y revise su conexión. Si funciona para todos menos para ti, contacta con el soporte de WhatsApp desde **Ajustes > Ayuda**.

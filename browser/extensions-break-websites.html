@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An extension makes websites fail to load | Tech Fix Desk</title>
+<meta name="description" content="Find the browser extension that breaks a site: test in a private window, turn extensions off one by one, then update or remove the one that causes the problem.">
+<link rel="canonical" href="https://techfixdesk.github.io/browser/extensions-break-websites.html">
+<link rel="alternate" hreflang="en" href="https://techfixdesk.github.io/browser/extensions-break-websites.html"><link rel="alternate" hreflang="es" href="https://techfixdesk.github.io/es/browser/extensions-break-websites.html"><link rel="alternate" hreflang="x-default" href="https://techfixdesk.github.io/browser/extensions-break-websites.html">
+<meta property="og:title" content="An extension makes websites fail to load">
+<meta property="og:description" content="Find the browser extension that breaks a site: test in a private window, turn extensions off one by one, then update or remove the one that causes the problem.">
+<meta property="og:url" content="https://techfixdesk.github.io/browser/extensions-break-websites.html">
+<meta property="og:site_name" content="Tech Fix Desk">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=8">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2QZTS3XVGK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-2QZTS3XVGK");</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9251125759368621" crossorigin="anonymous"></script>
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/lenis.min.js" defer></script>
+<script src="/assets/site.js?v=8" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "An extension makes websites fail to load", "description": "Find the browser extension that breaks a site: test in a private window, turn extensions off one by one, then update or remove the one that causes the problem.", "inLanguage": "en", "dateModified": "2026-12-27", "mainEntityOfPage": "https://techfixdesk.github.io/browser/extensions-break-websites.html", "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
+</head>
+<body class="c-browser">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">Tech Fix Desk</a>
+<nav aria-label="Topics"><a class="c-windows" href="/windows/">Windows</a><a class="c-wifi" href="/wifi/">Wi-Fi</a><a class="c-microsoft-365" href="/microsoft-365/">Microsoft 365</a><a class="c-security" href="/security/">Security</a><a class="c-browser" href="/browser/" aria-current=page>Browser</a><a class="c-mobile" href="/mobile/">Phone</a><a class="c-slow-pc" href="/slow-pc/">Slow PC</a></nav>
+<div class="tools">
+<button type="button" class="theme" id="theme" aria-label="Theme">Auto</button>
+<a class="lang" href="/es/browser/extensions-break-websites.html" hreflang="es" lang="es">Español</a>
+</div>
+</div></header>
+<main id="main">
+<div class="wrap guide">
+<article>
+<header><p class="crumb"><a href="/">All problems</a> / <a href="/browser/">Browser</a></p>
+<h1>An extension makes websites fail to load</h1>
+<dl class="facts"><div><dt>Time</dt><dd>10 to 20 minutes</dd></div><div><dt>Administrator needed</dt><dd>No</dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-27">27 December 2026</time></dd></div></dl></header>
+<div class="prose"><p>Many browser extensions change how a page loads. An ad blocker, a password manager or a translator can stop a site from showing its login box, its images or its menus. You can find the guilty extension without guessing.</p>
+<h2>Before you start</h2>
+<ul>
+<li>Note the website that fails and the message it shows, if any.</li>
+<li>Make sure the website works in another browser. If it does not, the problem is the site, not your extensions.</li>
+</ul></div>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">Fixes, in order</h2><ol><li><a href="#fix-1">Test in a private window</a> <span>2 min</span></li><li><a href="#fix-2">Turn off extensions one by one</a> <span>10 min</span></li><li><a href="#fix-3">Update or remove the extension</a> <span>5 min</span></li><li><a href="#fix-4">Allow the extension on one site only</a> <span>3 min</span></li></ol><p>Stop as soon as one works.</p></nav>
+<div class="fixes"><section class="fix" id="fix-1"><h2><span class="plug" aria-hidden="true">1</span><span class="sr">Fix 1: </span>Test in a private window</h2><p class="time">About 2 min</p><ol>
+<li>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>N</kbd> in Chrome or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> in Edge.</li>
+<li>Open the same website.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>If it works, one of your extensions is the cause. Continue with the next fix. If it still fails, go to the last fix.</p></div></section><section class="fix" id="fix-2"><h2><span class="plug" aria-hidden="true">2</span><span class="sr">Fix 2: </span>Turn off extensions one by one</h2><p class="time">About 10 min</p><ol>
+<li>Open <code>chrome://extensions</code> or <code>edge://extensions</code> in a normal window.</li>
+<li>Turn off the first half of the extensions and reload the website.</li>
+<li>If it works, turn the first half back on and turn off half of those. If it still fails, turn off the other half.</li>
+<li>Keep halving until you find the one extension that makes the page fail.</li>
+</ol>
+<div class="warn"><strong>Careful</strong><p>Turn an extension back on only after you finish testing, so you know which one is the cause.</p></div>
+<div class="result"><strong>What you should see</strong><p>You know the name of the extension that causes the problem.</p></div></section><section class="fix" id="fix-3"><h2><span class="plug" aria-hidden="true">3</span><span class="sr">Fix 3: </span>Update or remove the extension</h2><p class="time">About 5 min</p><ol>
+<li>Open the extension's page in the extensions list and select <strong>Update</strong> if it is available.</li>
+<li>If the problem remains, select <strong>Remove</strong>.</li>
+<li>Try an alternative from the store, or disable the feature the site needs for that single site.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>The website loads normally in your normal window.</p></div></section><section class="fix" id="fix-4"><h2><span class="plug" aria-hidden="true">4</span><span class="sr">Fix 4: </span>Allow the extension on one site only</h2><p class="time">About 3 min</p><p>Some extensions, such as ad blockers, let you turn them off for one site and keep them on for the rest.</p>
+<ol>
+<li>Open the website in the same window.</li>
+<li>Select the extension's icon in the toolbar.</li>
+<li>Choose the option to pause or turn off the extension on this site.</li>
+</ol>
+<div class="warn"><strong>Careful</strong><p>Do not turn off a password manager on a bank site unless you know why. Turn it off only for the one site that fails.</p></div>
+<div class="result"><strong>What you should see</strong><p>The website works, and the other websites are still protected.</p></div></section></div>
+<div class="prose end"><h2>If it still fails</h2>
+<p>Clear the cache with <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Delete</kbd>, then restart the browser. If every browser fails on this site, the problem is on the site's side: try again later or contact the site.</p></div>
+<aside class="proof"><h2>How this guide was checked</h2><p>The steps come from Microsoft's published instructions and common support practice. They have not yet been run from start to finish on a test PC.</p><ul><li><a href="https://support.google.com/chrome/">Google Chrome Help</a></li><li><a href="https://support.microsoft.com/microsoft-edge">Microsoft Edge Help</a></li></ul>
+<p>Did a step not match your screen? <a href="https://github.com/TechFixDesk/techfixdesk.github.io/issues">Tell us</a>.</p></aside>
+<section class="related"><h2>More Browser problems</h2><ul class="run"><li data-words="Chrome is slow Google Chrome is slow or freezes slow chrome freezes lag memory tabs extensions cache hardware acceleration reset browser"><a href="/browser/chrome-is-slow.html">Chrome is slow</a></li><li data-words="Pop-ups and unwanted pages Pop-ups and pages open on their own pop-up popup redirect ads adware unwanted new tab homepage warning virus fake browser hijack browser"><a href="/browser/pop-ups-and-unwanted-pages.html">Pop-ups and unwanted pages</a></li></ul></section>
+</article></div>
+</main>
+<footer><div class="wrap">
+<p>Tech Fix Desk is an independent site. It is not connected with Microsoft.</p>
+<nav aria-label="About"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy and cookies</a><a href="/terms.html">Terms</a></nav>
+</div></footer>
+<div class="consent" id="consent" hidden role="dialog" aria-label="Cookies"><p>We use cookies to count visits and to show ads. You can accept them or keep only what the site needs. <a href="/privacy.html">Privacy and cookies</a></p><div><button type="button" id="ck-no">Only necessary</button> <button type="button" id="ck-yes">Accept</button></div></div>
+<script id="i18n" type="application/json">{"copy": "Copy", "copied": "Copied", "ctrl": "Press Ctrl+C", "n": "{n} guides match", "one": "1 guide matches", "none": "No guide matches. Try one word, such as “printer” or “sound”.", "theme_auto": "Theme: auto", "theme_light": "Theme: light", "theme_dark": "Theme: dark", "stop": ["a", "an", "the", "is", "in", "on", "to", "of", "and", "my", "pc", "i", "it", "not", "with", "does", "wont", "cant", "problem"]}</script>
+</body>
+</html>

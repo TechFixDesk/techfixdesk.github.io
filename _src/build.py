@@ -20,7 +20,7 @@ LANGS = ("en", "es")
 T = {
     "en": dict(
         date="27 December 2026", home="Practical IT fixes",
-        home_desc="Step-by-step fixes for Windows 11, Wi-Fi, Microsoft 365 and security problems. Find the problem you see and follow the steps in order.",
+        home_desc="Step-by-step fixes for Windows 11, Wi-Fi, Microsoft 365, security, browsers, phones and slow PCs. Find the problem you see and follow the steps in order.",
         h1="What is your PC doing wrong?",
         lead="Pick the problem you see. Each guide starts with the quickest fix and tells you how to know it worked.",
         label="Describe the problem", placeholder="printer, no sound, blue screen",
@@ -41,7 +41,7 @@ T = {
         dictlabel="Ask a question"),
     "es": dict(
         date="27 de diciembre de 2026", home="Arreglos prácticos para problemas de informática",
-        home_desc="Arreglos paso a paso para problemas de Windows 11, Wi-Fi, Microsoft 365 y seguridad. Busca el problema que ves y sigue los pasos en orden.",
+        home_desc="Arreglos paso a paso para problemas de Windows 11, Wi-Fi, Microsoft 365, seguridad, navegadores, móviles y PCs lentos. Busca el problema que ves y sigue los pasos en orden.",
         h1="¿Qué hace mal tu PC?",
         lead="Elige el problema que ves. Cada guía empieza por el arreglo más rápido y te dice cómo saber que ha funcionado.",
         label="Describe el problema", placeholder="impresora, sin sonido, pantalla azul",
@@ -68,12 +68,18 @@ CATS = {
         "wifi": ("Wi-Fi", "Fix Wi-Fi that drops, runs slowly or connects without internet."),
         "microsoft-365": ("Microsoft 365", "Fix Outlook, OneDrive, Teams, Word and Excel problems."),
         "security": ("Security", "Deal with leaked passwords, scam emails and malware."),
+        "browser": ("Browser", "Fix Chrome and Edge problems: slow pages, pop-ups and extensions that break sites."),
+        "mobile": ("Phone", "Fix Android and iPhone problems: full storage, fast battery drain and WhatsApp messages that do not send."),
+        "slow-pc": ("Slow PC", "Speed up Windows 11: slow startup, disk at 100 % and freezes when memory runs out."),
     },
     "es": {
         "windows": ("Windows", "Arreglos para Windows 11: impresoras, actualizaciones, sonido, Bluetooth, espacio en disco y pantallas azules."),
         "wifi": ("Wi-Fi", "Arreglos para Wi-Fi que se corta, va lenta o conecta sin internet."),
         "microsoft-365": ("Microsoft 365", "Arreglos para Outlook, OneDrive, Teams, Word y Excel."),
         "security": ("Seguridad", "Qué hacer con contraseñas filtradas, correos falsos y malware."),
+        "browser": ("Navegador", "Arreglos para Chrome y Edge: páginas lentas, ventanas emergentes y extensiones que rompen webs."),
+        "mobile": ("Móvil", "Arreglos para Android y iPhone: almacenamiento lleno, batería que se gasta y WhatsApp que no envía."),
+        "slow-pc": ("PC lento", "Acelera Windows 11: arranque lento, disco al 100 % y bloqueos cuando se acaba la memoria."),
     },
 }
 

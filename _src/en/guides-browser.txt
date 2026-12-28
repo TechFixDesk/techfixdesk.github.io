@@ -1,0 +1,143 @@
+@@ browser/chrome-is-slow
+short: Chrome is slow
+title: Google Chrome is slow or freezes
+desc: Speed up Chrome: find the tab or extension that uses the most memory, clear the cache, turn off hardware acceleration and reset the settings if nothing else works.
+time: 10 to 20 minutes
+admin: No
+words: slow chrome freezes lag memory tabs extensions cache hardware acceleration reset
+src: Google Chrome Help|https://support.google.com/chrome/
+
+Chrome slows down when one tab, one extension or old data uses too much memory. The Chrome Task Manager shows which one it is, so you can fix that one first.
+
+== Before you start
+- Save any open work. Closing Chrome can lose unsaved forms.
+- Note which websites you use most. You will need to sign in again if you clear cookies.
+
+=> Find the heavy tab or extension | 5 min
+1. Open Chrome and press [[Shift]] + [[Esc]] to open the Chrome Task Manager.
+2. Click **Memory footprint** to sort the list. The biggest entries are at the top.
+3. Select any tab or extension that uses a lot of memory and click **End process**. Do not end the **Browser** entry.
+? The list shows less memory in use, and the browser responds faster.
+
+=> Turn off extensions you do not need | 5 min
+1. Type `chrome://extensions` in the address bar and press Enter.
+2. Turn off every extension you do not recognise or no longer use.
+3. Restart Chrome and test the same page again.
+! Some extensions, such as password managers and antivirus add-ons, are useful. Turn them off one at a time so you know which one caused the slowdown.
+? Pages load in a similar time to when Chrome was new.
+
+=> Clear the cache | 5 min
+1. Press [[Ctrl]] + [[Shift]] + [[Delete]].
+2. Choose a time range such as **Last 7 days** or **All time**.
+3. Tick **Cached images and files** and leave the other boxes as they are unless you want to sign out of sites.
+4. Select **Clear data** and restart Chrome.
+? Chrome opens websites that were slow before, and it does not show a cache error.
+
+=> Turn off hardware acceleration | 5 min
+Hardware acceleration uses your graphics card. On some older graphics drivers it makes pages freeze or flicker.
+1. Open **Settings > System**.
+2. Turn off **Use graphics acceleration when available**.
+3. Select **Relaunch**.
+! Turn it back on if videos become choppy after this change.
+? Scrolling and video playback are smoother on the sites where they were stuck.
+
+=> Reset Chrome's settings | 10 min
+! This removes your custom search engine, startup pages, pinned tabs and all extensions. Bookmarks, saved passwords and history are kept.
+1. Open **Settings > Reset settings**.
+2. Select **Restore settings to their original defaults**, then **Reset settings**.
+3. Sign in again and turn back on only the extensions you need.
+? Chrome starts fast and runs a new profile, with the same bookmarks and passwords.
+
+== If it is still slow
+Open a new profile with **Settings > You and Google > Add**. If the new profile is fast, the old one has a damaged setting or many extensions. Move your bookmarks to the new profile and use only that one.
+
+@@ browser/pop-ups-and-unwanted-pages
+short: Pop-ups and unwanted pages
+title: Pop-ups and pages open on their own
+desc: Stop browser pop-ups, fake warnings and pages that open by themselves: block them in Chrome and Edge, remove unknown extensions and scan the PC for adware.
+time: 15 to 30 minutes
+admin: No
+words: pop-up popup redirect ads adware unwanted new tab homepage warning virus fake browser hijack
+src: Google Chrome Help|https://support.google.com/chrome/
+src: Microsoft Edge Help|https://support.microsoft.com/microsoft-edge
+
+Pop-ups and pages that open by themselves are usually caused by a site you allowed to send notifications, an extension you did not install on purpose, or a program that changed the browser. Work through the fixes in order.
+
+== Before you start
+- Do not call any phone number or install anything that a pop-up asks for.
+- Close the pop-up. If it will not close, press [[Ctrl]] + [[Shift]] + [[Esc]] and end the browser.
+
+=> Block pop-ups and redirects | 3 min
+1. In Chrome, open **Settings > Privacy and security > Site settings**.
+2. Select **Pop-ups and redirects** and choose **Don't allow sites to send pop-ups or use redirects**.
+3. Select **Notifications** and remove any site you do not recognise.
+4. In Edge, the same options are under **Settings > Cookies and site permissions**.
+? Pop-ups stop appearing on the sites where they were a problem.
+
+=> Remove unknown extensions | 5 min
+1. Type `chrome://extensions` or `edge://extensions` in the address bar.
+2. Select **Remove** for every extension you did not install on purpose or do not recognise.
+3. Restart the browser.
+? The new tab page and the home page are the ones you chose.
+
+=> Reset the home page and search engine | 3 min
+1. Open **Settings > On startup** in Chrome, or **Settings > Start, home, and new tabs** in Edge.
+2. Set the page you want to open at startup.
+3. Open **Settings > Search engine** and choose the search engine you use.
+? Starting the browser opens your chosen page, not an unknown site.
+
+=> Scan the PC and check installed programs | 15 min
+1. Open **Windows Security > Virus & threat protection** and select **Quick scan**.
+2. Open **Settings > Apps > Installed apps**, sort by **Installed on**, and uninstall any program you do not remember installing.
+3. If a fake warning says your PC has a virus, close it. Real Windows warnings do not ask you to call a number.
+! If a program keeps coming back after you remove it, run a full scan from **Virus & threat protection**, then change your passwords from a phone.
+? The Quick scan finishes with no threats, and no unknown program is left in the list.
+
+== If it still happens
+Check the browser's own extension list again after a restart. If pop-ups continue with every browser, the problem is in Windows: use the scan and the installed programs list above, and look for a program you installed around the time the problem started.
+
+@@ browser/extensions-break-websites
+short: Extensions break websites
+title: An extension makes websites fail to load
+desc: Find the browser extension that breaks a site: test in a private window, turn extensions off one by one, then update or remove the one that causes the problem.
+time: 10 to 20 minutes
+admin: No
+words: extension add-on broken site blank page not loading login error adblock ad blocker chrome edge firefox private window
+src: Google Chrome Help|https://support.google.com/chrome/
+src: Microsoft Edge Help|https://support.microsoft.com/microsoft-edge
+
+Many browser extensions change how a page loads. An ad blocker, a password manager or a translator can stop a site from showing its login box, its images or its menus. You can find the guilty extension without guessing.
+
+== Before you start
+- Note the website that fails and the message it shows, if any.
+- Make sure the website works in another browser. If it does not, the problem is the site, not your extensions.
+
+=> Test in a private window | 2 min
+1. Press [[Ctrl]] + [[Shift]] + [[N]] in Chrome or [[Ctrl]] + [[Shift]] + [[P]] in Edge.
+2. Open the same website.
+? If it works, one of your extensions is the cause. Continue with the next fix. If it still fails, go to the last fix.
+
+=> Turn off extensions one by one | 10 min
+1. Open `chrome://extensions` or `edge://extensions` in a normal window.
+2. Turn off the first half of the extensions and reload the website.
+3. If it works, turn the first half back on and turn off half of those. If it still fails, turn off the other half.
+4. Keep halving until you find the one extension that makes the page fail.
+! Turn an extension back on only after you finish testing, so you know which one is the cause.
+? You know the name of the extension that causes the problem.
+
+=> Update or remove the extension | 5 min
+1. Open the extension's page in the extensions list and select **Update** if it is available.
+2. If the problem remains, select **Remove**.
+3. Try an alternative from the store, or disable the feature the site needs for that single site.
+? The website loads normally in your normal window.
+
+=> Allow the extension on one site only | 3 min
+Some extensions, such as ad blockers, let you turn them off for one site and keep them on for the rest.
+1. Open the website in the same window.
+2. Select the extension's icon in the toolbar.
+3. Choose the option to pause or turn off the extension on this site.
+! Do not turn off a password manager on a bank site unless you know why. Turn it off only for the one site that fails.
+? The website works, and the other websites are still protected.
+
+== If it still fails
+Clear the cache with [[Ctrl]] + [[Shift]] + [[Delete]], then restart the browser. If every browser fails on this site, the problem is on the site's side: try again later or contact the site.

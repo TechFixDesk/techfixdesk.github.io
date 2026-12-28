@@ -1,0 +1,133 @@
+@@ slow-pc/slow-startup
+short: El PC tarda mucho en arrancar
+title: Windows 11 tarda demasiado en arrancar
+desc: Acelera el arranque de Windows 11: desactiva las apps de inicio que no necesitas, mide el tiempo de arranque y busca la actualización o el controlador que lo ralentiza.
+time: 10 a 20 minutos
+admin: Para el arreglo 4
+words: arranque lento inicio apps administrador de tareas windows tarda en arrancar inicio rápido
+src: Ayuda y aprendizaje de Windows|https://support.microsoft.com/es-es/windows
+
+Windows arranca despacio cuando muchos programas se abren a la vez al iniciar sesión. La mayoría son actualizadores, apps de chat y lanzadores que no necesitas al encender. Desactivarlos no desinstala nada.
+
+== Antes de empezar
+- Anota cuánto tarda el escritorio en estar listo. Usa un reloj o el temporizador del móvil.
+- No desactives nada que no reconozcas. Búscalo antes.
+
+=> Desactiva las apps de inicio que no necesitas | 5 min
+1. Pulsa [[Ctrl]] + [[Mayús]] + [[Esc]] y selecciona **Aplicaciones de inicio**.
+2. Ordena por **Impacto de inicio**. Los que aparecen como **Alto** son los más lentos.
+3. Selecciona una app que no necesites al inicio y pulsa **Deshabilitar**.
+4. Repite con las demás apps que no necesitas.
+! Mantén activados el antivirus y los controladores del teclado o del panel táctil.
+? La lista muestra **Deshabilitada** junto a cada app que desactivaste.
+
+=> Mide el tiempo de arranque | 3 min
+1. Reinicia el PC y cuenta el tiempo desde el logo hasta que el escritorio está listo y el ratón responde.
+2. Compáralo con el tiempo de antes de tus cambios.
+? El PC arranca más rápido, o la diferencia es pequeña y las apps lentas ya no están en la lista.
+
+=> Quita las recomendaciones al iniciar | 3 min
+1. Abre **Configuración > Personalización > Inicio**.
+2. Desactiva **Mostrar recomendaciones de consejos, accesos directos, nuevas aplicaciones y más**.
+3. Abre **Configuración > Aplicaciones > Inicio** y revisa la lista otra vez por si aparecen apps nuevas.
+? El menú Inicio se abre más rápido y no aparece ninguna app nueva al iniciar sesión.
+
+=> Revisa actualizaciones y controladores pendientes | 10 min
+1. Abre **Configuración > Windows Update** y pulsa **Buscar actualizaciones**.
+2. Reinicia el PC cuando termine la instalación.
+3. Si la lentitud empezó tras actualizar un controlador, abre **Administrador de dispositivos**, haz clic derecho en el dispositivo, elige **Propiedades > Controlador** y luego **Revertir controlador** si está disponible.
+! No desactives Windows Update para ahorrar tiempo. Instala las actualizaciones cuando no estés usando el PC.
+? Windows no tiene actualizaciones pendientes y el tiempo de arranque no ha subido.
+
+== Si sigue lento
+Abre **Configuración > Sistema > Almacenamiento** y comprueba si la unidad está casi llena. Una unidad del sistema con menos del 10 % libre arranca despacio. Usa los pasos de limpieza de la guía de espacio y reinicia.
+
+@@ slow-pc/disk-100-percent
+short: Disco al 100 %
+title: El uso del disco se queda al 100 % en Windows
+desc: Arregla un PC que se bloquea porque el disco está al 100 %: encuentra el proceso que lo usa, pausa las tareas en segundo plano y libera espacio en la unidad C.
+time: 10 a 25 minutos
+admin: Para el arreglo 3
+words: disco 100 por ciento uso bloqueo lento disco duro ssd administrador de tareas windows update indexación
+src: Ayuda de Windows 11|https://support.microsoft.com/es-es/windows
+
+Un disco al 100 % significa que la unidad está ocupada y todo espera por ella. Las causas habituales son un programa o una actualización de Windows que lee y escribe muchos archivos, o una unidad casi llena. Primero busca la causa y luego decide qué pausar.
+
+== Antes de empezar
+- Guarda el trabajo abierto. Reiniciar el PC detiene todos los programas.
+- Anota si el PC se ralentiza a una hora concreta, por ejemplo tras arrancar o durante una actualización.
+
+=> Encuentra el proceso que usa el disco | 5 min
+1. Pulsa [[Ctrl]] + [[Mayús]] + [[Esc]] y selecciona **Procesos**.
+2. Haz clic en el encabezado de la columna **Disco** para ordenar por uso del disco.
+3. Anota el nombre del proceso principal y si es un programa, una copia de seguridad o una actualización.
+? Sabes qué proceso mantiene el disco ocupado.
+
+=> Pausa el trabajo en segundo plano | 5 min
+1. Si el proceso principal es **Windows Update**, espera a que termine o reinicia el PC cuando acabe.
+2. Si es una app de copias de seguridad o de sincronización en la nube, pausa esa app desde su icono en la bandeja del sistema.
+3. Si es un programa que instalaste, ciérralo y revisa sus ajustes por si tiene tareas programadas.
+! No finalices procesos del sistema como **Host de servicio** o **Sistema**. Cierra solo programas que reconozcas.
+? La columna **Disco** baja del 50 % tras un rato.
+
+=> Libera espacio en la unidad C | 10 min
+1. Abre **Configuración > Sistema > Almacenamiento** y selecciona **Archivos temporales**.
+2. Marca lo que quieras limpiar, como **Archivos temporales** y **Papelera de reciclaje**, y pulsa **Quitar archivos**.
+3. Revisa la lista de archivos grandes y borra solo los que sepas que no necesitas.
+! Deja al menos un 15 % libre en la unidad C. Una unidad del sistema casi llena es una de las causas más comunes del 100 % de uso.
+? El espacio libre de la unidad C sube y el uso del disco baja tras reiniciar.
+
+=> Reinicia y prueba | 5 min
+1. Reinicia el PC.
+2. Abre el administrador de tareas otra vez y mira la columna **Disco** unos minutos mientras usas el PC con normalidad.
+? El disco se mantiene por debajo del 50 % durante el uso normal.
+
+== Si sigue al 100 %
+Comprueba el disco. Abre **Terminal de Windows (Administrador)** y ejecuta `chkdsk C: /scan`. Si informa de errores, haz copia de tus archivos y ejecuta `chkdsk C: /f` y luego reinicia. En un disco duro antiguo, un disco que falla causa este problema, y cambiar la unidad es la única solución duradera.
+
+@@ slow-pc/high-memory-use
+short: El PC se bloquea con muchos programas abiertos
+title: Windows se bloquea cuando hay muchos programas abiertos
+desc: Encuentra qué programas usan más memoria en Windows 11, ciérralos o limítalos, y decide si el PC necesita más RAM o una forma de trabajar más ligera.
+time: 10 a 20 minutos
+admin: No
+words: memoria ram uso alto bloqueo lento muchas pestañas windows 11 administrador de tareas sin memoria paginación
+src: Ayuda de Windows 11|https://support.microsoft.com/es-es/windows
+
+Cuando el PC se queda sin memoria, mueve datos al disco y todo va lento. Un navegador con muchas pestañas, una videollamada y un documento grande pueden usarla toda. El administrador de tareas muestra qué programa es el que más consume.
+
+== Antes de empezar
+- Guarda el trabajo abierto. Cerrar un programa puede perder cambios sin guardar.
+- Anota qué programas usabas cuando se bloqueó.
+
+=> Mira cuánta memoria se usa | 3 min
+1. Pulsa [[Ctrl]] + [[Mayús]] + [[Esc]] y selecciona **Rendimiento**, luego **Memoria**.
+2. Lee **En uso** y el total. Si el porcentaje se mantiene por encima del 85 % mucho tiempo, el PC necesita menos carga o más RAM.
+? Sabes cuánta memoria se usa cuando el PC va lento.
+
+=> Cierra los programas que no usas | 5 min
+1. Selecciona **Procesos** en el administrador de tareas y ordena por **Memoria**.
+2. Cierra los programas de arriba que no uses. Haz clic derecho en un programa y elige **Finalizar tarea**.
+3. Si un navegador usa casi toda la memoria, cierra las pestañas que ya no necesitas.
+! No finalices nada llamado **Host de servicio**, **Sistema** o **Antimalware**. Cierra solo programas que reconozcas.
+? El porcentaje de memoria baja después de cerrar los programas.
+
+=> Limita las pestañas y extensiones del navegador | 5 min
+1. En Chrome o Edge, pulsa [[Mayús]] + [[Esc]] para abrir el administrador de tareas del propio navegador.
+2. Cierra las pestañas y extensiones que más memoria usan.
+3. Desactiva las extensiones que no uses desde la configuración del navegador.
+? El navegador usa menos memoria con las mismas pestañas abiertas.
+
+=> Desactiva los programas que se abren con Windows | 5 min
+1. Abre **Administrador de tareas > Aplicaciones de inicio** y pulsa **Deshabilitar** en los programas que no necesitas al iniciar sesión.
+2. Reinicia el PC y vuelve a mirar el uso de memoria tras unos minutos.
+? Tras reiniciar, el porcentaje de memoria en el escritorio es más bajo.
+
+=> Decide si añadir memoria | 5 min
+1. Abre **Configuración > Sistema > Acerca de** y lee **RAM instalada**.
+2. Si el PC tiene 8 GB o menos y la memoria pasa del 85 % a menudo con tus programas normales, más RAM ayuda.
+! Muchos portátiles llevan la memoria soldada y no se puede ampliar. Revisa tu modelo antes de comprar.
+? Sabes si el problema son los programas que usas o la cantidad de memoria del PC.
+
+== Si sigue bloqueándose
+Busca malware con **Seguridad de Windows > Protección contra virus y amenazas > Análisis rápido**. Un programa en segundo plano que consume mucha memoria puede ser malware, así que analiza antes de comprar nada.

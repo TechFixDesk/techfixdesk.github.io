@@ -1,0 +1,143 @@
+@@ browser/chrome-is-slow
+short: Chrome va lento
+title: Google Chrome va lento o se queda colgado
+desc: Acelera Chrome: encuentra la pestaña o extensión que más memoria usa, borra la caché, desactiva la aceleración por hardware y restablece la configuración si nada más funciona.
+time: 10 a 20 minutos
+admin: No
+words: chrome lento colgado memoria pestañas extensiones caché aceleración hardware restablecer va lento
+src: Ayuda de Google Chrome|https://support.google.com/chrome/
+
+Chrome se vuelve lento cuando una pestaña, una extensión o datos antiguos usan demasiada memoria. El administrador de tareas de Chrome muestra cuál es, para arreglar primero ese.
+
+== Antes de empezar
+- Guarda el trabajo abierto. Cerrar Chrome puede perder formularios sin guardar.
+- Anota las webs que más usas. Si borras las cookies, tendrás que volver a iniciar sesión.
+
+=> Encuentra la pestaña o extensión pesada | 5 min
+1. Abre Chrome y pulsa [[Mayús]] + [[Esc]] para abrir el administrador de tareas de Chrome.
+2. Haz clic en **Uso de memoria** para ordenar la lista. Lo más grande queda arriba.
+3. Selecciona una pestaña o extensión que use mucha memoria y haz clic en **Finalizar proceso**. No finalices la entrada **Navegador**.
+? La lista muestra menos memoria en uso y el navegador responde más rápido.
+
+=> Desactiva las extensiones que no necesitas | 5 min
+1. Escribe `chrome://extensions` en la barra de direcciones y pulsa Intro.
+2. Desactiva todas las extensiones que no reconozcas o que ya no usas.
+3. Reinicia Chrome y prueba la misma página otra vez.
+! Algunas extensiones, como los gestores de contraseñas o los antivirus, son útiles. Desactívalas una a una para saber cuál causa la lentitud.
+? Las páginas cargan en un tiempo parecido al de cuando Chrome era nuevo.
+
+=> Borra la caché | 5 min
+1. Pulsa [[Ctrl]] + [[Mayús]] + [[Supr]].
+2. Elige un intervalo como **Último 7 días** o **Desde siempre**.
+3. Marca **Imágenes y archivos almacenados en caché** y deja las demás casillas como están, salvo que quieras cerrar sesión en las webs.
+4. Pulsa **Borrar datos** y reinicia Chrome.
+? Chrome abre las webs que antes iban lentas y no muestra errores de caché.
+
+=> Desactiva la aceleración por hardware | 5 min
+La aceleración por hardware usa la tarjeta gráfica. En algunos controladores antiguos hace que las páginas se bloqueen o parpadeen.
+1. Abre **Configuración > Sistema**.
+2. Desactiva **Usar la aceleración de gráficos cuando esté disponible**.
+3. Pulsa **Reiniciar**.
+! Vuelve a activarla si los vídeos se entrecortan después de este cambio.
+? El desplazamiento y los vídeos van más fluidos en las webs donde se atascaban.
+
+=> Restablece la configuración de Chrome | 10 min
+! Esto borra tu buscador personalizado, las páginas de inicio, las pestañas fijadas y todas las extensiones. Los marcadores, las contraseñas guardadas y el historial se conservan.
+1. Abre **Configuración > Restablecer configuración**.
+2. Selecciona **Restaurar la configuración a sus valores predeterminados originales** y luego **Restablecer configuración**.
+3. Inicia sesión otra vez y activa solo las extensiones que necesites.
+? Chrome arranca rápido, con los mismos marcadores y contraseñas.
+
+== Si sigue lento
+Crea un perfil nuevo con **Configuración > Tú y Google > Añadir**. Si el perfil nuevo va rápido, el antiguo tiene una opción dañada o muchas extensiones. Pasa tus marcadores al perfil nuevo y usa solo ese.
+
+@@ browser/pop-ups-and-unwanted-pages
+short: Ventanas emergentes y páginas no deseadas
+title: Se abren ventanas emergentes o páginas solas
+desc: Detén las ventanas emergentes del navegador, los avisos falsos y las páginas que se abren solas: bloquéalas en Chrome y Edge, quita extensiones desconocidas y analiza el PC.
+time: 15 a 30 minutos
+admin: No
+words: ventana emergente pop-up redirección anuncios adware página no deseada inicio nueva pestaña aviso virus falso secuestro navegador
+src: Ayuda de Google Chrome|https://support.google.com/chrome/
+src: Ayuda de Microsoft Edge|https://support.microsoft.com/es-es
+
+Las ventanas emergentes y las páginas que se abren solas suelen venir de una web a la que diste permiso de notificaciones, de una extensión que no instalaste a propósito o de un programa que cambió el navegador. Sigue los arreglos en orden.
+
+== Antes de empezar
+- No llames a ningún número de teléfono ni instales nada que pida una ventana emergente.
+- Cierra la ventana. Si no se cierra, pulsa [[Ctrl]] + [[Mayús]] + [[Esc]] y finaliza el navegador.
+
+=> Bloquea ventanas emergentes y redirecciones | 3 min
+1. En Chrome, abre **Configuración > Privacidad y seguridad > Configuración de sitios**.
+2. Elige **Ventanas emergentes y redirecciones** y selecciona **No permitir que los sitios muestren ventanas emergentes ni usen redirecciones**.
+3. Elige **Notificaciones** y quita cualquier web que no reconozcas.
+4. En Edge, las mismas opciones están en **Configuración > Cookies y permisos del sitio**.
+? Las ventanas emergentes dejan de aparecer en las webs que eran el problema.
+
+=> Quita las extensiones desconocidas | 5 min
+1. Escribe `chrome://extensions` o `edge://extensions` en la barra de direcciones.
+2. Pulsa **Quitar** en cada extensión que no instalaste a propósito o no reconoces.
+3. Reinicia el navegador.
+? La nueva pestaña y la página de inicio son las que tú elegiste.
+
+=> Restablece la página de inicio y el buscador | 3 min
+1. Abre **Configuración > Al iniciar** en Chrome, o **Configuración > Inicio, nuevas pestañas y barra de búsqueda** en Edge.
+2. Elige la página que quieres abrir al iniciar.
+3. Abre **Configuración > Motor de búsqueda** y elige el buscador que usas.
+? Al abrir el navegador aparece tu página elegida, no una web desconocida.
+
+=> Analiza el PC y revisa los programas instalados | 15 min
+1. Abre **Seguridad de Windows > Protección contra virus y amenazas** y pulsa **Análisis rápido**.
+2. Abre **Configuración > Aplicaciones > Aplicaciones instaladas**, ordena por **Fecha de instalación** y desinstala los programas que no recuerdas haber instalado.
+3. Si un aviso falso dice que el PC tiene un virus, ciérralo. Los avisos reales de Windows no piden llamar a un número.
+! Si un programa vuelve a aparecer después de quitarlo, haz un análisis completo desde **Protección contra virus y amenazas** y cambia tus contraseñas desde el móvil.
+? El análisis rápido termina sin amenazas y no queda ningún programa desconocido en la lista.
+
+== Si sigue pasando
+Revisa otra vez la lista de extensiones del navegador tras reiniciarlo. Si las ventanas siguen apareciendo en todos los navegadores, el problema está en Windows: usa el análisis y la lista de programas instalados de arriba, y busca un programa que instalaste cuando empezó el problema.
+
+@@ browser/extensions-break-websites
+short: Las extensiones rompen webs
+title: Una extensión hace que las webs no carguen
+desc: Encuentra la extensión del navegador que rompe una web: prueba en una ventana privada, desactiva las extensiones una a una y actualiza o quita la que causa el problema.
+time: 10 a 20 minutos
+admin: No
+words: extensión complemento web rota página en blanco no carga error inicio de sesión bloqueador anuncios chrome edge firefox ventana privada
+src: Ayuda de Google Chrome|https://support.google.com/chrome/
+src: Ayuda de Microsoft Edge|https://support.microsoft.com/es-es
+
+Muchas extensiones cambian cómo carga una página. Un bloqueador de anuncios, un gestor de contraseñas o un traductor pueden impedir que una web muestre su cuadro de inicio de sesión, sus imágenes o sus menús. Puedes encontrar la extensión culpable sin adivinar.
+
+== Antes de empezar
+- Anota la web que falla y el mensaje que muestra, si lo hay.
+- Comprueba que la web funciona en otro navegador. Si no funciona, el problema es la web, no tus extensiones.
+
+=> Prueba en una ventana privada | 2 min
+1. Pulsa [[Ctrl]] + [[Mayús]] + [[N]] en Chrome, o [[Ctrl]] + [[Mayús]] + [[P]] en Edge.
+2. Abre la misma web.
+? Si funciona, una de tus extensiones es la causa: sigue con el siguiente arreglo. Si sigue fallando, ve al último arreglo.
+
+=> Desactiva las extensiones una a una | 10 min
+1. Abre `chrome://extensions` o `edge://extensions` en una ventana normal.
+2. Desactiva la primera mitad de las extensiones y recarga la web.
+3. Si funciona, vuelve a activar esa mitad y desactiva la mitad de ellas. Si sigue fallando, desactiva la otra mitad.
+4. Repite dividiendo hasta encontrar la única extensión que hace fallar la página.
+! Vuelve a activar una extensión solo cuando termines las pruebas, para saber cuál es la causa.
+? Sabes el nombre de la extensión que causa el problema.
+
+=> Actualiza o quita la extensión | 5 min
+1. Abre la página de la extensión en la lista de extensiones y pulsa **Actualizar** si está disponible.
+2. Si el problema sigue, pulsa **Quitar**.
+3. Prueba una alternativa de la tienda, o desactiva la función que la web necesita solo para esa web.
+? La web carga con normalidad en tu ventana normal.
+
+=> Permite la extensión solo en una web | 3 min
+Algunas extensiones, como los bloqueadores de anuncios, te dejan desactivarlas en una sola web y mantenerlas activas en el resto.
+1. Abre la web en la misma ventana.
+2. Pulsa el icono de la extensión en la barra de herramientas.
+3. Elige la opción para pausar o desactivar la extensión en esta web.
+! No desactives un gestor de contraseñas en la web de tu banco sin saber por qué. Desactívalo solo en la web que falla.
+? La web funciona y el resto de webs siguen protegidas.
+
+== Si sigue fallando
+Borra la caché con [[Ctrl]] + [[Mayús]] + [[Supr]] y reinicia el navegador. Si todos los navegadores fallan en esta web, el problema está en la web: vuelve a intentarlo más tarde o contacta con ella.
