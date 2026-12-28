@@ -2,7 +2,7 @@
   --paper: #fff; --steel: #e3e9ed; --rack: #2b3b47; --ink: #17242d; --soft: #4d5e6a; --rule: #c5d0d7;
   --label: #ffe27a; --label-ink: #3a2f00; --ok: #e2f1e8; --code: #eef2f5;
   --windows: #1d5fc4; --wifi: #12794a; --m365: #c04a08; --security: #b92b3a; --cable: #4d5e6a;
-  --browser: #0e7490; --mobile: #6d3fc4; --slowpc: #a16207;
+  --browser: #0e7490; --mobile: #6d3fc4; --slowpc: #a16207; --hardware: #be185d;
   --head: Bahnschrift, "DIN Alternate", "Roboto Condensed", "Franklin Gothic Medium", "Arial Narrow", sans-serif;
   --text: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
 }
@@ -11,12 +11,12 @@
     --paper: #1b2730; --steel: #24333e; --rack: #0f181e; --ink: #e9eff3; --soft: #a9b8c3; --rule: #3c4e5b;
     --label: #4a3f12; --label-ink: #ffe9a0; --ok: #1d3d30; --code: #131d24;
     --windows: #7fb0ff; --wifi: #62cc98; --m365: #ff9d66; --security: #ff8f9a; --cable: #a9b8c3;
-    --browser: #5fd0e8; --mobile: #b596ff; --slowpc: #f5c451;
+    --browser: #5fd0e8; --mobile: #b596ff; --slowpc: #f5c451; --hardware: #f472b6;
   }
 }
 .c-windows { --cable: var(--windows); } .c-wifi { --cable: var(--wifi); }
 .c-microsoft-365 { --cable: var(--m365); } .c-security { --cable: var(--security); }
-.c-browser { --cable: var(--browser); } .c-mobile { --cable: var(--mobile); } .c-slow-pc { --cable: var(--slowpc); }
+.c-browser { --cable: var(--browser); } .c-mobile { --cable: var(--mobile); } .c-slow-pc { --cable: var(--slowpc); } .c-hardware { --cable: var(--hardware); }
 
 * { box-sizing: border-box; }
 html { scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; }
@@ -136,7 +136,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
   --paper: #1b2730; --steel: #24333e; --rack: #0f181e; --ink: #e9eff3; --soft: #a9b8c3; --rule: #3c4e5b;
   --label: #4a3f12; --label-ink: #ffe9a0; --ok: #1d3d30; --code: #131d24;
   --windows: #7fb0ff; --wifi: #62cc98; --m365: #ff9d66; --security: #ff8f9a; --cable: #a9b8c3;
-  --browser: #5fd0e8; --mobile: #b596ff; --slowpc: #f5c451;
+  --browser: #5fd0e8; --mobile: #b596ff; --slowpc: #f5c451; --hardware: #f472b6;
 }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }

@@ -1,0 +1,132 @@
+@@ hardware/usb-device-not-recognized
+short: USB device not recognised
+title: Windows does not recognise a USB device
+desc: Make Windows 11 detect a USB device again: check the port and cable, scan for hardware changes, reset the USB controller and turn off USB power saving.
+time: 10 to 20 minutes
+admin: For fixes 3 and 4
+words: usb not recognized device descriptor request failed unknown device port hub drivers power saving flash drive printer
+src: Windows help and learning|https://support.microsoft.com/windows
+
+Windows shows "USB device not recognized" when it cannot talk to the device. The cause is usually the cable or port, a driver that did not load, or power saving that cut the port. Test the easy causes first.
+
+== Before you start
+- Unplug the device and plug it in again. Wait five seconds before you check.
+- Test the device on another PC if you can. If it fails there too, the device is faulty.
+
+=> Try another port and cable | 3 min
+1. Unplug the device and plug it into a different USB port. Use a port on the back of a desktop, which is connected directly to the board.
+2. If the device has a cable, try another cable.
+3. Avoid USB hubs and front-panel ports while you test.
+? The device appears in File Explorer or the notification shows the device name.
+
+=> Scan for hardware changes | 3 min
+1. Right-click **Start** and select **Device Manager**.
+2. Select the **Action** menu and select **Scan for hardware changes**.
+3. Look for a device with a yellow warning icon or under **Other devices**.
+? The device appears without a warning icon.
+
+=> Reset the USB controllers | 5 min
+1. In **Device Manager**, expand **Universal Serial Bus controllers**.
+2. Right-click the first **USB Root Hub** and select **Uninstall device**. Repeat for each **USB Root Hub** and **USB Host Controller** in the list.
+3. Restart the PC. Windows installs the controllers again.
+! Do not uninstall anything with a warning that it is the keyboard, mouse or the only network adapter. Those are needed to control the PC.
+? After the restart, the device is recognised when you plug it in.
+
+=> Turn off USB power saving | 5 min
+1. Open **Control Panel**, select **Hardware and Sound** or search for **Power Options**, then **Change plan settings > Change advanced power settings**.
+2. Expand **USB settings > USB selective suspend setting** and set **On battery** and **Plugged in** to **Disabled**.
+3. Select **OK** and restart.
+! Laptops that run on battery can use more power with this setting off. Turn it back on if battery life drops a lot.
+? The device stays connected after the PC has been idle for a while.
+
+== If it still is not recognised
+Look up the exact message in **Device Manager**: right-click the device, select **Properties**, and read **Device status**. Use that code with the device maker's support site. If the device is a printer or a phone, use the other guide in this section for that device.
+
+@@ hardware/external-drive-not-showing
+short: External drive does not show
+title: External hard drive or USB stick does not show in File Explorer
+desc: Find an external drive that does not appear in File Explorer: check Disk Management, give it a drive letter and recover your files without formatting.
+time: 10 to 30 minutes
+admin: Yes, for fixes 2 and 3
+words: external hard drive usb stick flash drive not showing missing drive letter disk management unallocated raw format initialize recover
+src: Windows help and learning|https://support.microsoft.com/windows
+
+A drive that is plugged in but missing from File Explorer is usually still working. Windows often hides a drive that has no letter, or that Windows cannot read. Your files are not lost yet. Do not format or initialise the drive until you have tried these fixes.
+
+== Before you start
+- Do not format, initialise or create a partition on the drive. That erases its files.
+- Note the size of the drive. It helps you recognise it in Disk Management.
+
+=> Check that the drive is detected | 3 min
+1. Plug the drive into a different USB port, directly on the PC.
+2. Right-click **Start** and select **Disk Management**.
+3. Find the drive in the list at the bottom. Its size should match the drive.
+? The drive appears in Disk Management, even without a letter. Continue with fix 2. If it does not appear, try another cable or PC.
+
+=> Give the drive a letter | 5 min
+1. In **Disk Management**, right-click the partition of the drive that has no letter.
+2. Select **Change Drive Letter and Paths**, then **Add**.
+3. Choose a free letter, such as **Z**, and select **OK**.
+? The drive opens in File Explorer under the letter you chose.
+
+=> Check the drive for errors | 10 min
+1. Open **Windows Terminal (Admin)** and run:
+```
+chkdsk E: /scan
+```
+Replace `E:` with the letter of your drive.
+2. If it reports errors and you still need the files, do not run a repair yet. Copy the files first.
+! Running `chkdsk /f` can change the drive. Copy your important files before you use it.
+? The scan finishes without errors, or it lists problems you can copy around.
+
+=> Copy your files before any repair | 15 min
+1. Open the drive in File Explorer. If it opens, copy the folders to your PC or to another drive.
+2. If the drive shows "Unallocated" or "RAW" in Disk Management, do not format it. A data recovery service can read it.
+! Formatting erases the drive's files. Choose **Format** only after you have a copy of everything you need, or after you have given up on the files.
+? Your files are copied to another drive and you can open them.
+
+== If it still does not show
+Test the drive on another PC. If it does not appear there either, the drive or its enclosure is faulty. Ask a repair shop or a data recovery service before you try anything else.
+
+@@ hardware/keyboard-or-mouse-stops-working
+short: Keyboard or mouse stops working
+title: Wireless or Bluetooth keyboard or mouse stops working
+desc: Fix a keyboard or mouse that stops responding, lags or disconnects in Windows 11: check the battery and receiver, pair it again, and turn off pointer and power-saving settings that cut it off.
+time: 10 to 20 minutes
+admin: No
+words: keyboard mouse wireless bluetooth lag disconnects not working receiver battery pair pointer power saving stops responding
+src: Windows help and learning|https://support.microsoft.com/windows
+
+A keyboard or mouse that stops responding is usually a flat battery, a weak signal from the receiver, or a Bluetooth pairing that broke. A wired keyboard or mouse that fails is more likely a port or the device. Start with the battery, then the connection.
+
+== Before you start
+- Keep a wired keyboard or mouse ready, or use the on-screen keyboard: press [[Win]] + [[Ctrl]] + [[O]].
+- Note whether the device is wired, uses a small USB receiver, or uses Bluetooth.
+
+=> Check the battery and the switch | 3 min
+1. Turn the device off and on again.
+2. Replace the batteries or charge the device. Use a cable to charge if it has a rechargeable battery.
+3. Check that the mouse or keyboard is set to the on position.
+? The light on the device comes on and it responds.
+
+=> Move the USB receiver | 3 min
+1. Unplug the receiver and plug it into a USB port on the back of the PC or into a short extension cable.
+2. Keep the receiver away from USB 3 ports and metal objects, which can disturb the signal.
+? The device responds without delay.
+
+=> Pair a Bluetooth device again | 5 min
+1. Open **Settings > Bluetooth & devices > Devices**.
+2. Select the device, then **Remove device**.
+3. Put the device in pairing mode, select **Add device > Bluetooth**, and choose it.
+! If the device uses a receiver, skip this fix and use fix 2.
+? The device shows as **Connected** and works after a restart.
+
+=> Turn off pointer and power-saving settings | 5 min
+1. Open **Settings > Bluetooth & devices > Mouse** and select **Additional mouse settings**.
+2. In **Pointer Options**, turn off **Enhance pointer precision** if the pointer jumps.
+3. Open **Device Manager**, expand **Mice and other pointing devices** or **Keyboards**, double-click the device and open the **Power Management** tab.
+4. Clear **Allow the computer to turn off this device to save power** and select **OK**.
+? The pointer moves at a steady speed and the device does not disconnect when you leave the PC idle.
+
+== If it still does not work
+Try the device on another PC. If it works there, the problem is the PC: restart it and update the Bluetooth or USB driver from **Device Manager**. If it fails on both PCs, replace the device or its battery.

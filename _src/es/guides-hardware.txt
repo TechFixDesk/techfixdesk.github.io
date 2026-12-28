@@ -1,0 +1,132 @@
+@@ hardware/usb-device-not-recognized
+short: Dispositivo USB no reconocido
+title: Windows no reconoce un dispositivo USB
+desc: Haz que Windows 11 vuelva a detectar un dispositivo USB: revisa el puerto y el cable, busca cambios de hardware, reinicia los controladores USB y desactiva el ahorro de energía.
+time: 10 a 20 minutos
+admin: Para los arreglos 3 y 4
+words: usb no reconocido dispositivo descriptor error solicitud fallida puerto hub controladores ahorro de energía memoria usb impresora
+src: Ayuda y aprendizaje de Windows|https://support.microsoft.com/es-es/windows
+
+Windows muestra «Dispositivo USB no reconocido» cuando no puede comunicarse con el dispositivo. La causa suele ser el cable o el puerto, un controlador que no se ha cargado o un ahorro de energía que ha cortado el puerto. Prueba primero las causas sencillas.
+
+== Antes de empezar
+- Desconecta el dispositivo y vuelve a conectarlo. Espera cinco segundos antes de comprobarlo.
+- Si puedes, prueba el dispositivo en otro PC. Si también falla allí, el dispositivo está averiado.
+
+=> Prueba otro puerto y otro cable | 3 min
+1. Desconecta el dispositivo y conéctalo a otro puerto USB. En un equipo de sobremesa, usa un puerto de la parte trasera, que va directo a la placa.
+2. Si el dispositivo tiene cable, prueba con otro cable.
+3. Evita los concentradores USB y los puertos del panel frontal mientras haces las pruebas.
+? El dispositivo aparece en el Explorador de archivos o la notificación muestra su nombre.
+
+=> Busca cambios de hardware | 3 min
+1. Haz clic derecho en **Inicio** y selecciona **Administrador de dispositivos**.
+2. Abre el menú **Acción** y selecciona **Buscar cambios de hardware**.
+3. Busca un dispositivo con un icono de aviso amarillo o dentro de **Otros dispositivos**.
+? El dispositivo aparece sin icono de aviso.
+
+=> Reinicia los controladores USB | 5 min
+1. En el **Administrador de dispositivos**, despliega **Controladores de bus serie universal**.
+2. Haz clic derecho en el primer **Concentrador raíz USB** y selecciona **Desinstalar dispositivo**. Repite con cada **Concentrador raíz USB** y **Controlador host USB** de la lista.
+3. Reinicia el PC. Windows vuelve a instalar los controladores.
+! No desinstales nada que sea el teclado, el ratón o el único adaptador de red. Los necesitas para controlar el PC.
+? Tras reiniciar, el dispositivo se reconoce al conectarlo.
+
+=> Desactiva el ahorro de energía USB | 5 min
+1. Abre **Panel de control**, busca **Opciones de energía** y elige **Cambiar la configuración del plan > Cambiar la configuración avanzada de energía**.
+2. Despliega **Configuración de USB > Configuración de suspensión selectiva de USB** y pon **Con batería** y **Conectado** en **Deshabilitada**.
+3. Pulsa **Aceptar** y reinicia.
+! En portátiles que funcionan con batería, esta opción apagada puede gastar más energía. Vuelve a activarla si la batería dura mucho menos.
+? El dispositivo sigue conectado cuando el PC lleva un rato inactivo.
+
+== Si sigue sin reconocerse
+En el **Administrador de dispositivos**, haz clic derecho en el dispositivo, selecciona **Propiedades** y lee **Estado del dispositivo**. Busca ese código en la web de soporte del fabricante. Si el dispositivo es una impresora o un móvil, usa la otra guía de esta sección para ese dispositivo.
+
+@@ hardware/external-drive-not-showing
+short: El disco externo no aparece
+title: El disco duro externo o la memoria USB no aparecen en el Explorador de archivos
+desc: Encuentra un disco externo que no aparece en el Explorador de archivos: revisa el Administrador de discos, asigna una letra de unidad y recupera tus archivos sin formatear.
+time: 10 a 30 minutos
+admin: Sí, para los arreglos 2 y 3
+words: disco duro externo memoria usb no aparece falta letra de unidad administrador de discos sin asignar raw formatear inicializar recuperar
+src: Ayuda y aprendizaje de Windows|https://support.microsoft.com/es-es/windows
+
+Un disco conectado pero que no aparece en el Explorador de archivos suele seguir funcionando. Windows oculta a menudo un disco sin letra, o que no puede leer. Tus archivos no se han perdido todavía. No formatees ni inicialices el disco hasta probar estos arreglos.
+
+== Antes de empezar
+- No formatees, no inicialices ni crees particiones en el disco. Eso borra sus archivos.
+- Anota el tamaño del disco. Te ayuda a reconocerlo en el Administrador de discos.
+
+=> Comprueba que el disco se detecta | 3 min
+1. Conecta el disco a otro puerto USB, directamente en el PC.
+2. Haz clic derecho en **Inicio** y selecciona **Administración de discos**.
+3. Busca el disco en la lista de abajo. Su tamaño debe coincidir con el del disco.
+? El disco aparece en el Administrador de discos, aunque sin letra. Continúa con el arreglo 2. Si no aparece, prueba otro cable u otro PC.
+
+=> Asigna una letra al disco | 5 min
+1. En **Administración de discos**, haz clic derecho en la partición del disco que no tiene letra.
+2. Selecciona **Cambiar letra de unidad y rutas**, luego **Agregar**.
+3. Elige una letra libre, como **Z**, y pulsa **Aceptar**.
+? El disco se abre en el Explorador de archivos con la letra que elegiste.
+
+=> Comprueba el disco en busca de errores | 10 min
+1. Abre **Terminal de Windows (Administrador)** y ejecuta:
+```
+chkdsk E: /scan
+```
+Cambia `E:` por la letra de tu disco.
+2. Si informa de errores y todavía necesitas los archivos, no ejecutes una reparación. Copia antes los archivos.
+! Ejecutar `chkdsk /f` puede modificar el disco. Copia tus archivos importantes antes de usarlo.
+? El análisis termina sin errores, o muestra problemas que puedes evitar al copiar.
+
+=> Copia tus archivos antes de cualquier reparación | 15 min
+1. Abre el disco en el Explorador de archivos. Si se abre, copia las carpetas a tu PC o a otro disco.
+2. Si el disco aparece como **Sin asignar** o **RAW** en el Administrador de discos, no lo formatees. Un servicio de recuperación de datos puede leerlo.
+! Formatear borra los archivos del disco. Elige **Formatear** solo cuando tengas copia de todo lo que necesitas, o cuando hayas decidido renunciar a esos archivos.
+? Tus archivos están copiados en otro disco y puedes abrirlos.
+
+== Si sigue sin aparecer
+Prueba el disco en otro PC. Si tampoco aparece allí, el disco o su carcasa están averiados. Consulta a un servicio técnico o a un servicio de recuperación de datos antes de probar nada más.
+
+@@ hardware/keyboard-or-mouse-stops-working
+short: El teclado o el ratón dejan de funcionar
+title: El teclado o el ratón inalámbrico o Bluetooth dejan de funcionar
+desc: Arregla un teclado o un ratón que deja de responder, va con retraso o se desconecta en Windows 11: revisa la batería y el receptor, vuelve a emparejarlo y desactiva los ajustes que lo cortan.
+time: 10 a 20 minutos
+admin: No
+words: teclado ratón inalámbrico bluetooth retraso se desconecta no funciona receptor batería emparejar puntero ahorro de energía no responde
+src: Ayuda y aprendizaje de Windows|https://support.microsoft.com/es-es/windows
+
+Un teclado o ratón que deja de responder suele tener la batería baja, una señal débil del receptor o un emparejamiento Bluetooth roto. Si un teclado o ratón con cable falla, lo más probable es el puerto o el propio dispositivo. Empieza por la batería y luego por la conexión.
+
+== Antes de empezar
+- Ten a mano un teclado o ratón con cable, o usa el teclado en pantalla: pulsa [[Win]] + [[Ctrl]] + [[O]].
+- Anota si el dispositivo es con cable, usa un receptor USB pequeño o va por Bluetooth.
+
+=> Revisa la batería y el interruptor | 3 min
+1. Apaga y enciende el dispositivo.
+2. Cambia las pilas o carga el dispositivo. Usa un cable si tiene batería recargable.
+3. Comprueba que el ratón o el teclado está en la posición de encendido.
+? La luz del dispositivo se enciende y responde.
+
+=> Mueve el receptor USB | 3 min
+1. Desconecta el receptor y conéctalo a un puerto USB de la parte trasera del PC o a un cable alargador corto.
+2. Aleja el receptor de los puertos USB 3 y de objetos metálicos, que pueden alterar la señal.
+? El dispositivo responde sin retraso.
+
+=> Vuelve a emparejar un dispositivo Bluetooth | 5 min
+1. Abre **Configuración > Bluetooth y dispositivos > Dispositivos**.
+2. Selecciona el dispositivo y luego **Quitar dispositivo**.
+3. Pon el dispositivo en modo de emparejamiento, selecciona **Agregar dispositivo > Bluetooth** y elígelo.
+! Si el dispositivo usa un receptor, sáltate este arreglo y ve al 2.
+? El dispositivo aparece como **Conectado** y funciona después de reiniciar.
+
+=> Desactiva los ajustes de puntero y ahorro de energía | 5 min
+1. Abre **Configuración > Bluetooth y dispositivos > Ratón** y selecciona **Configuración adicional del mouse**.
+2. En **Opciones de puntero**, desactiva **Mejorar la precisión del puntero** si el puntero salta.
+3. Abre el **Administrador de dispositivos**, despliega **Mouse y otros dispositivos señaladores** o **Teclados**, haz doble clic en el dispositivo y abre la pestaña **Administración de energía**.
+4. Desmarca **Permitir que el equipo apague este dispositivo para ahorrar energía** y pulsa **Aceptar**.
+? El puntero se mueve a una velocidad constante y el dispositivo no se desconecta cuando el PC está inactivo.
+
+== Si sigue sin funcionar
+Prueba el dispositivo en otro PC. Si funciona allí, el problema es el PC: reinicia y actualiza el controlador Bluetooth o USB desde el **Administrador de dispositivos**. Si falla en los dos PCs, cambia el dispositivo o su batería.

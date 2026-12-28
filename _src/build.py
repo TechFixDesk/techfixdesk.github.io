@@ -14,7 +14,7 @@ BASE = "https://techfixdesk.github.io"
 NAME = "Tech Fix Desk"
 UPDATED = "2026-12-27"
 ISSUES = "https://github.com/TechFixDesk/techfixdesk.github.io/issues"
-ASSET_V = "9"
+ASSET_V = "10"
 LANGS = ("en", "es")
 
 T = {
@@ -71,6 +71,7 @@ CATS = {
         "browser": ("Browser", "Fix Chrome and Edge problems: slow pages, pop-ups and extensions that break sites."),
         "mobile": ("Phone", "Fix Android and iPhone problems: full storage, fast battery drain and WhatsApp messages that do not send."),
         "slow-pc": ("Slow PC", "Speed up Windows 11: slow startup, disk at 100 % and freezes when memory runs out."),
+        "hardware": ("Hardware", "Fix USB devices, external drives and wireless keyboards or mice that stop working in Windows 11."),
     },
     "es": {
         "windows": ("Windows", "Arreglos para Windows 11: impresoras, actualizaciones, sonido, Bluetooth, espacio en disco y pantallas azules."),
@@ -80,6 +81,7 @@ CATS = {
         "browser": ("Navegador", "Arreglos para Chrome y Edge: páginas lentas, ventanas emergentes y extensiones que rompen webs."),
         "mobile": ("Móvil", "Arreglos para Android y iPhone: almacenamiento lleno, batería que se gasta y WhatsApp que no envía."),
         "slow-pc": ("PC lento", "Acelera Windows 11: arranque lento, disco al 100 % y bloqueos cuando se acaba la memoria."),
+        "hardware": ("Hardware", "Arreglos para dispositivos USB, discos externos y teclados o ratones inalámbricos que dejan de funcionar en Windows 11."),
     },
 }
 

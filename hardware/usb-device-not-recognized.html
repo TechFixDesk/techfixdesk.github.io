@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows does not recognise a USB device | Tech Fix Desk</title>
+<meta name="description" content="Make Windows 11 detect a USB device again: check the port and cable, scan for hardware changes, reset the USB controller and turn off USB power saving.">
+<link rel="canonical" href="https://techfixdesk.github.io/hardware/usb-device-not-recognized.html">
+<link rel="alternate" hreflang="en" href="https://techfixdesk.github.io/hardware/usb-device-not-recognized.html"><link rel="alternate" hreflang="es" href="https://techfixdesk.github.io/es/hardware/usb-device-not-recognized.html"><link rel="alternate" hreflang="x-default" href="https://techfixdesk.github.io/hardware/usb-device-not-recognized.html">
+<meta property="og:title" content="Windows does not recognise a USB device">
+<meta property="og:description" content="Make Windows 11 detect a USB device again: check the port and cable, scan for hardware changes, reset the USB controller and turn off USB power saving.">
+<meta property="og:url" content="https://techfixdesk.github.io/hardware/usb-device-not-recognized.html">
+<meta property="og:site_name" content="Tech Fix Desk">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=10">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2QZTS3XVGK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-2QZTS3XVGK");</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9251125759368621" crossorigin="anonymous"></script>
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/lenis.min.js" defer></script>
+<script src="/assets/site.js?v=10" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Windows does not recognise a USB device", "description": "Make Windows 11 detect a USB device again: check the port and cable, scan for hardware changes, reset the USB controller and turn off USB power saving.", "inLanguage": "en", "dateModified": "2026-12-27", "mainEntityOfPage": "https://techfixdesk.github.io/hardware/usb-device-not-recognized.html", "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
+</head>
+<body class="c-hardware">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">Tech Fix Desk</a>
+<nav aria-label="Topics"><a class="c-windows" href="/windows/">Windows</a><a class="c-wifi" href="/wifi/">Wi-Fi</a><a class="c-microsoft-365" href="/microsoft-365/">Microsoft 365</a><a class="c-security" href="/security/">Security</a><a class="c-browser" href="/browser/">Browser</a><a class="c-mobile" href="/mobile/">Phone</a><a class="c-slow-pc" href="/slow-pc/">Slow PC</a><a class="c-hardware" href="/hardware/" aria-current=page>Hardware</a></nav>
+<div class="tools">
+<button type="button" class="theme" id="theme" aria-label="Theme">Auto</button>
+<a class="lang" href="/es/hardware/usb-device-not-recognized.html" hreflang="es" lang="es">Español</a>
+</div>
+</div></header>
+<main id="main">
+<div class="wrap guide">
+<article>
+<header><p class="crumb"><a href="/">All problems</a> / <a href="/hardware/">Hardware</a></p>
+<h1>Windows does not recognise a USB device</h1>
+<dl class="facts"><div><dt>Time</dt><dd>10 to 20 minutes</dd></div><div><dt>Administrator needed</dt><dd>For fixes 3 and 4</dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-27">27 December 2026</time></dd></div></dl></header>
+<div class="prose"><p>Windows shows "USB device not recognized" when it cannot talk to the device. The cause is usually the cable or port, a driver that did not load, or power saving that cut the port. Test the easy causes first.</p>
+<h2>Before you start</h2>
+<ul>
+<li>Unplug the device and plug it in again. Wait five seconds before you check.</li>
+<li>Test the device on another PC if you can. If it fails there too, the device is faulty.</li>
+</ul></div>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">Fixes, in order</h2><ol><li><a href="#fix-1">Try another port and cable</a> <span>3 min</span></li><li><a href="#fix-2">Scan for hardware changes</a> <span>3 min</span></li><li><a href="#fix-3">Reset the USB controllers</a> <span>5 min</span></li><li><a href="#fix-4">Turn off USB power saving</a> <span>5 min</span></li></ol><p>Stop as soon as one works.</p></nav>
+<div class="fixes"><section class="fix" id="fix-1"><h2><span class="plug" aria-hidden="true">1</span><span class="sr">Fix 1: </span>Try another port and cable</h2><p class="time">About 3 min</p><ol>
+<li>Unplug the device and plug it into a different USB port. Use a port on the back of a desktop, which is connected directly to the board.</li>
+<li>If the device has a cable, try another cable.</li>
+<li>Avoid USB hubs and front-panel ports while you test.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>The device appears in File Explorer or the notification shows the device name.</p></div></section><section class="fix" id="fix-2"><h2><span class="plug" aria-hidden="true">2</span><span class="sr">Fix 2: </span>Scan for hardware changes</h2><p class="time">About 3 min</p><ol>
+<li>Right-click <strong>Start</strong> and select <strong>Device Manager</strong>.</li>
+<li>Select the <strong>Action</strong> menu and select <strong>Scan for hardware changes</strong>.</li>
+<li>Look for a device with a yellow warning icon or under <strong>Other devices</strong>.</li>
+</ol>
+<div class="result"><strong>What you should see</strong><p>The device appears without a warning icon.</p></div></section><section class="fix" id="fix-3"><h2><span class="plug" aria-hidden="true">3</span><span class="sr">Fix 3: </span>Reset the USB controllers</h2><p class="time">About 5 min</p><ol>
+<li>In <strong>Device Manager</strong>, expand <strong>Universal Serial Bus controllers</strong>.</li>
+<li>Right-click the first <strong>USB Root Hub</strong> and select <strong>Uninstall device</strong>. Repeat for each <strong>USB Root Hub</strong> and <strong>USB Host Controller</strong> in the list.</li>
+<li>Restart the PC. Windows installs the controllers again.</li>
+</ol>
+<div class="warn"><strong>Careful</strong><p>Do not uninstall anything with a warning that it is the keyboard, mouse or the only network adapter. Those are needed to control the PC.</p></div>
+<div class="result"><strong>What you should see</strong><p>After the restart, the device is recognised when you plug it in.</p></div></section><section class="fix" id="fix-4"><h2><span class="plug" aria-hidden="true">4</span><span class="sr">Fix 4: </span>Turn off USB power saving</h2><p class="time">About 5 min</p><ol>
+<li>Open <strong>Control Panel</strong>, select <strong>Hardware and Sound</strong> or search for <strong>Power Options</strong>, then <strong>Change plan settings &gt; Change advanced power settings</strong>.</li>
+<li>Expand <strong>USB settings &gt; USB selective suspend setting</strong> and set <strong>On battery</strong> and <strong>Plugged in</strong> to <strong>Disabled</strong>.</li>
+<li>Select <strong>OK</strong> and restart.</li>
+</ol>
+<div class="warn"><strong>Careful</strong><p>Laptops that run on battery can use more power with this setting off. Turn it back on if battery life drops a lot.</p></div>
+<div class="result"><strong>What you should see</strong><p>The device stays connected after the PC has been idle for a while.</p></div></section></div>
+<div class="prose end"><h2>If it still is not recognised</h2>
+<p>Look up the exact message in <strong>Device Manager</strong>: right-click the device, select <strong>Properties</strong>, and read <strong>Device status</strong>. Use that code with the device maker's support site. If the device is a printer or a phone, use the other guide in this section for that device.</p></div>
+<aside class="proof"><h2>How this guide was checked</h2><p>The steps come from Microsoft's published instructions and common support practice. They have not yet been run from start to finish on a test PC.</p><ul><li><a href="https://support.microsoft.com/windows">Windows help and learning</a></li></ul>
+<p>Did a step not match your screen? <a href="https://github.com/TechFixDesk/techfixdesk.github.io/issues">Tell us</a>.</p></aside>
+<section class="related"><h2>More Hardware problems</h2><ul class="run"><li data-words="External drive does not show External hard drive or USB stick does not show in File Explorer external hard drive usb stick flash drive not showing missing drive letter disk management unallocated raw format initialize recover hardware"><a href="/hardware/external-drive-not-showing.html">External drive does not show</a></li><li data-words="Keyboard or mouse stops working Wireless or Bluetooth keyboard or mouse stops working keyboard mouse wireless bluetooth lag disconnects not working receiver battery pair pointer power saving stops responding hardware"><a href="/hardware/keyboard-or-mouse-stops-working.html">Keyboard or mouse stops working</a></li></ul></section>
+</article></div>
+</main>
+<footer><div class="wrap">
+<p>Tech Fix Desk is an independent site. It is not connected with Microsoft.</p>
+<nav aria-label="About"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy and cookies</a><a href="/terms.html">Terms</a></nav>
+</div></footer>
+<div class="consent" id="consent" hidden role="dialog" aria-label="Cookies"><p>We use cookies to count visits and to show ads. You can accept them or keep only what the site needs. <a href="/privacy.html">Privacy and cookies</a></p><div><button type="button" id="ck-no">Only necessary</button> <button type="button" id="ck-yes">Accept</button></div></div>
+<script id="i18n" type="application/json">{"copy": "Copy", "copied": "Copied", "ctrl": "Press Ctrl+C", "n": "{n} guides match", "one": "1 guide matches", "none": "No guide matches. Try one word, such as “printer” or “sound”.", "theme_auto": "Theme: auto", "theme_light": "Theme: light", "theme_dark": "Theme: dark", "stop": ["a", "an", "the", "is", "in", "on", "to", "of", "and", "my", "pc", "i", "it", "not", "with", "does", "wont", "cant", "problem"]}</script>
+</body>
+</html>
