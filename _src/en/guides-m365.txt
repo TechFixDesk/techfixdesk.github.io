@@ -120,6 +120,7 @@ C:\Program Files\Microsoft OneDrive\onedrive.exe /reset
 
 => Unlink and link the PC | 10 min
 1. In OneDrive **Settings > Account**, select **Unlink this PC**. Files that are only in the cloud disappear from the folder but stay online.
+~ onedrive-signin.png | OneDrive sign-in window with the title and a short line asking you to sign in
 2. Sign in again when OneDrive asks.
 3. Choose the same folder as before and confirm that you want to use it. This avoids a second copy of everything.
 ? A small test file you save on the PC appears at onedrive.com.

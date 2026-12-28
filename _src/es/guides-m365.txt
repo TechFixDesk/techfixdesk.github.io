@@ -120,6 +120,7 @@ C:\Program Files\Microsoft OneDrive\onedrive.exe /reset
 
 => Desvincula el PC y vuelve a vincularlo | 10 min
 1. En **Configuración > Cuenta** de OneDrive, elige **Desvincular este PC**. Los archivos que solo están en la nube desaparecen de la carpeta, pero siguen en línea.
+~ onedrive-signin.png | Ventana de inicio de sesión de OneDrive con el título y una línea que pide iniciar sesión (captura en inglés)
 2. Inicia sesión de nuevo cuando lo pida.
 3. Elige la misma carpeta de antes y confirma que quieres usarla. Así evitas una segunda copia de todo.
 ? Un archivo de prueba guardado en el PC aparece en onedrive.com.
