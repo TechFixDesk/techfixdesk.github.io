@@ -14,7 +14,7 @@ BASE = "https://techfixdesk.github.io"
 NAME = "Tech Fix Desk"
 UPDATED = "2026-12-27"
 ISSUES = "https://github.com/TechFixDesk/techfixdesk.github.io/issues"
-ASSET_V = "7"
+ASSET_V = "8"
 LANGS = ("en", "es")
 
 T = {
@@ -75,6 +75,14 @@ CATS = {
         "microsoft-365": ("Microsoft 365", "Arreglos para Outlook, OneDrive, Teams, Word y Excel."),
         "security": ("Seguridad", "Qué hacer con contraseñas filtradas, correos falsos y malware."),
     },
+}
+
+
+COOKIE = {
+    "en": dict(text="We use cookies to count visits and to show ads. You can accept them or keep only what the site needs.",
+               yes="Accept", no="Only necessary", more="Privacy and cookies"),
+    "es": dict(text="Usamos cookies para contar visitas y mostrar anuncios. Puedes aceptarlas o dejar solo las necesarias.",
+               yes="Aceptar", no="Solo necesarias", more="Privacidad y cookies"),
 }
 
 
@@ -221,6 +229,7 @@ def shell(lang, title, desc, path, content, cat="", extra="", index=True, site_n
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/style.css?v={ASSET_V}">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("consent","default",{{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"}});</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2QZTS3XVGK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","G-2QZTS3XVGK");</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9251125759368621" crossorigin="anonymous"></script>
@@ -245,6 +254,7 @@ def shell(lang, title, desc, path, content, cat="", extra="", index=True, site_n
 <p>{t["footer"]}</p>
 <nav aria-label="{t["about"]}"><a href="{lp('/about.html', lang)}">{t["about"]}</a><a href="{lp('/contact.html', lang)}">{t["contact"]}</a><a href="{lp('/privacy.html', lang)}">{t["privacy"]}</a><a href="{lp('/terms.html', lang)}">{t["terms"]}</a></nav>
 </div></footer>
+<div class="consent" id="consent" hidden role="dialog" aria-label="Cookies"><p>{COOKIE[lang]["text"]} <a href="{lp('/privacy.html', lang)}">{COOKIE[lang]["more"]}</a></p><div><button type="button" id="ck-no">{COOKIE[lang]["no"]}</button> <button type="button" id="ck-yes">{COOKIE[lang]["yes"]}</button></div></div>
 <script id="i18n" type="application/json">{json.dumps(t["js"], ensure_ascii=False)}</script>
 </body>
 </html>

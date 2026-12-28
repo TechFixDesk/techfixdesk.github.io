@@ -100,4 +100,16 @@
       } catch (e) { bg.remove(); }
     }).catch(() => bg.remove());
   }
+  // Cookie consent: Analytics and ads stay off until the visitor accepts (Google Consent Mode v2).
+  const consentBox = document.getElementById('consent');
+  const grant = () => window.gtag && gtag('consent', 'update', { analytics_storage: 'granted', ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
+  let choice = null;
+  try { choice = localStorage.getItem('cookies'); } catch (e) {}
+  if (choice === 'yes') grant();
+  if (consentBox && !choice) {
+    consentBox.hidden = false;
+    const save = v => { try { localStorage.setItem('cookies', v); } catch (e) {} consentBox.hidden = true; };
+    document.getElementById('ck-yes').addEventListener('click', () => { save('yes'); grant(); });
+    document.getElementById('ck-no').addEventListener('click', () => save('no'));
+  }
 })();
