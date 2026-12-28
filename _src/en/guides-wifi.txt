@@ -146,7 +146,7 @@ ipconfig /renew
 3. If that fails, open **Settings > Network & internet > Advanced network settings > Network reset** and select **Reset now**.
 ? `ipconfig` shows an address that does not start with `169.254`. That range means the router never gave the PC an address.
 
-~ network-status.png | Network & internet page in Windows 11 Settings (captura en inglés; la VM usa cable, por eso aparece Ethernet)
+~ network-status.png | Network & internet page in Windows 11 Settings, showing a wired (Ethernet) connection
 
 == If there is still no internet
 Connect the PC to your phone's hotspot. If it works there, the PC is fine and the fault is between it and your router: check whether the router blocks the PC or has reached a limit of devices. If the hotspot fails too, look for security software with its own firewall and turn that off for one minute to test.
