@@ -16,7 +16,8 @@ Windows starts slowly when many programs launch at the same time when you log in
 
 => Turn off startup apps you do not need | 5 min
 1. Press [[Ctrl]] + [[Shift]] + [[Esc]] and select **Startup apps**.
-2. Sort by **Startup impact**. Items marked **High** are the slowest.
+~ task-manager-startup.png | Task Manager Startup apps tab with the list of apps and their Startup impact column
+2. Sort by **Startup impact**. Items marked **High** are the slowest. A new start can show **Not measured** for a few minutes.
 3. Select an app you do not need at startup and select **Disable**.
 4. Repeat for the other apps you do not need.
 ! Keep antivirus, your keyboard or touchpad driver, and your security tools enabled.
@@ -60,6 +61,7 @@ A disk at 100 % means the drive is busy and everything waits for it. The usual c
 
 => Find the process that uses the disk | 5 min
 1. Press [[Ctrl]] + [[Shift]] + [[Esc]] and select **Processes**.
+~ task-manager-processes.png | Task Manager Processes tab with the CPU, Memory and Disk percentages at the top of each column
 2. Select the **Disk** column header to sort by disk use.
 3. Note the name of the top process and whether it is a program, a backup or an update.
 ? You know which process keeps the disk busy.
@@ -103,6 +105,7 @@ When the PC runs out of memory, it moves data to the disk and everything feels s
 
 => See how much memory is used | 3 min
 1. Press [[Ctrl]] + [[Shift]] + [[Esc]] and select **Performance**, then **Memory**.
+~ task-manager-performance.png | Task Manager Performance tab with Memory at 3.2 of 4.0 GB (80 %) in the left list
 2. Read **In use** and the total. If the percentage stays above 85 % for a long time, the PC needs less work or more RAM.
 ? You know how much memory is in use when the PC feels slow.
 

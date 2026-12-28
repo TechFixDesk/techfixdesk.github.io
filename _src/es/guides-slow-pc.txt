@@ -15,7 +15,8 @@ Windows arranca despacio cuando muchos programas se abren a la vez al iniciar se
 
 => Desactiva las apps de inicio que no necesitas | 5 min
 1. Pulsa [[Ctrl]] + [[Mayús]] + [[Esc]] y selecciona **Aplicaciones de inicio**.
-2. Ordena por **Impacto de inicio**. Los que aparecen como **Alto** son los más lentos.
+~ task-manager-startup.png | Pestaña Aplicaciones de inicio del Administrador de tareas con la lista de apps y su columna Impacto de inicio (captura en inglés)
+2. Ordena por **Impacto de inicio**. Los que aparecen como **Alto** son los más lentos. Tras un inicio reciente puede aparecer **No medido** durante unos minutos.
 3. Selecciona una app que no necesites al inicio y pulsa **Deshabilitar**.
 4. Repite con las demás apps que no necesitas.
 ! Mantén activados el antivirus y los controladores del teclado o del panel táctil.
@@ -59,6 +60,7 @@ Un disco al 100 % significa que la unidad está ocupada y todo espera por ella. 
 
 => Encuentra el proceso que usa el disco | 5 min
 1. Pulsa [[Ctrl]] + [[Mayús]] + [[Esc]] y selecciona **Procesos**.
+~ task-manager-processes.png | Pestaña Procesos del Administrador de tareas con los porcentajes de CPU, memoria y disco en la parte superior de cada columna (captura en inglés)
 2. Haz clic en el encabezado de la columna **Disco** para ordenar por uso del disco.
 3. Anota el nombre del proceso principal y si es un programa, una copia de seguridad o una actualización.
 ? Sabes qué proceso mantiene el disco ocupado.
@@ -102,6 +104,7 @@ Cuando el PC se queda sin memoria, mueve datos al disco y todo va lento. Un nave
 
 => Mira cuánta memoria se usa | 3 min
 1. Pulsa [[Ctrl]] + [[Mayús]] + [[Esc]] y selecciona **Rendimiento**, luego **Memoria**.
+~ task-manager-performance.png | Pestaña Rendimiento del Administrador de tareas con Memoria a 3,2 de 4,0 GB (80 %) en la lista de la izquierda (captura en inglés)
 2. Lee **En uso** y el total. Si el porcentaje se mantiene por encima del 85 % mucho tiempo, el PC necesita menos carga o más RAM.
 ? Sabes cuánta memoria se usa cuando el PC va lento.
 
