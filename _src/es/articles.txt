@@ -94,3 +94,242 @@ Las empresas de confianza no piden tarjetas regalo ni te pedirán que llames a u
 
 == Denúnciala
 Avisa a tu banco y denuncia la llamada. En España, puedes llamar gratis a la línea 017 de [INCIBE](https://www.incibe.es) para recibir ayuda. En otros países hay servicios similares de consumo o de ciberdelincuencia.
+
+@@ windows-10-after-end-of-support
+title: ¿Sigues con Windows 10? Estas son tus opciones reales
+desc: El soporte de Windows 10 terminó en octubre de 2025. Las actualizaciones de seguridad ampliadas llegan hasta el 12 de octubre de 2027. Cómo inscribirte y cómo planificar el cambio.
+date: 2026-12-28
+src: Microsoft: actualizaciones de seguridad ampliadas para consumidores|https://www.microsoft.com/en-us/windows/extended-security-updates
+src: Microsoft: requisitos de Windows 11|https://www.microsoft.com/windows/windows-11-specifications
+
+Tu PC de siempre arranca, los programas se abren y nada parece roto. Por eso es fácil olvidar que **el soporte de Windows 10 terminó el 14 de octubre de 2025**. El ordenador sigue funcionando, pero sin pasos adicionales ya no recibe las correcciones que cierran los nuevos agujeros de seguridad.
+
+La buena noticia es que no tienes que comprar un equipo hoy. Microsoft ofrece a los usuarios particulares las **actualizaciones de seguridad ampliadas (ESU)**, y el programa llega ahora hasta el **12 de octubre de 2027**.
+
+== Qué te da ESU y qué no
+ESU entrega por Windows Update las actualizaciones de seguridad calificadas como críticas o importantes. **No** incluye funciones nuevas, otro tipo de correcciones ni soporte técnico. Piensa en ello como una red de seguridad mientras decides qué hacer, no como una forma de quedarte en Windows 10 para siempre.
+
+== Quién puede inscribirse
+- Windows 10 versión 22H2, en las ediciones Home, Professional, Pro Education o Workstations.
+- Con las últimas actualizaciones instaladas, incluido el paquete de preparación de licencias KB5126256.
+- Una cuenta de Microsoft con permisos de administrador. Las cuentas infantiles no sirven.
+- Un PC doméstico. Los equipos unidos a un dominio de empresa o gestionados por una organización usan otro programa.
+
+== Cuánto cuesta
+Hay tres formas de inscribirse:
+- **Sin coste adicional** si sincronizas la configuración del PC con Copia de seguridad de Windows.
+- Canjeando **1.000 puntos de Microsoft Rewards**.
+- Con un pago único de **30 USD** o su equivalente local, más impuestos.
+
+Una licencia cubre hasta 10 equipos de la misma cuenta. Las opciones pueden variar según la región, así que fíjate en lo que aparece en tu PC.
+
+== Cómo inscribirte
+1. Abre **Configuración > Actualización y seguridad > Windows Update** e instala todo lo pendiente. Reinicia.
+2. Vuelve a la misma pantalla y pulsa **Inscribirse ahora**.
+3. Inicia sesión con tu cuenta de Microsoft si te lo pide y elige una de las tres opciones.
+? Deberías ver que Windows Update indica que el equipo está inscrito en las actualizaciones de seguridad ampliadas.
+
+== ¿Puede tu PC pasar a Windows 11?
+La actualización es gratuita para los equipos que cumplen los requisitos. Los principales son un procesador de 64 bits compatible, 4 GB de memoria, 64 GB de almacenamiento y TPM 2.0, un pequeño chip de seguridad que muchos ordenadores ya tienen pero desactivado. La aplicación **Comprobación de estado de PC** de Microsoft te dice en un minuto si tu equipo vale y, si no, por qué.
+
+Si el único problema es el TPM, busca en la configuración del firmware una opción llamada TPM, PTT o fTPM. El nombre cambia según el fabricante.
+
+! Haz copia de tus archivos personales antes de cualquier actualización o de tocar el firmware.
+
+== Un plan sensato para 2027
+Si tu PC cumple, actualiza un fin de semana tranquilo y con una copia reciente. Si no cumple, inscríbete en ESU ya y ve ahorrando para sustituirlo antes del otoño de 2027. No lo dejes para el último mes: mucha gente hará lo mismo entonces.
+
+@@ passkeys-explained
+title: Claves de acceso (passkeys): entrar sin contraseña
+desc: Una clave de acceso te permite iniciar sesión con la cara, la huella o un PIN. Por qué resiste el phishing, dónde se guarda y cómo empezar sin quedarte fuera.
+date: 2026-12-28
+src: Microsoft Support: administrar las claves de acceso guardadas|https://support.microsoft.com/accounts-billing/security/manage-your-saved-passkeys
+src: FIDO Alliance: passkeys|https://fidoalliance.org/passkeys/
+
+Las contraseñas tienen una debilidad de base: son secretos que tienes que escribir en la página de otro. Si la página es falsa, el secreto se ha ido. Una **clave de acceso** (o *passkey*) funciona de otra manera, y por eso Google, Microsoft y Apple ya la ofrecen.
+
+== Qué pasa en realidad
+Al crear una clave de acceso, tu dispositivo genera dos claves que van juntas. La **clave pública** se envía a la web. La **clave privada** se queda en tu dispositivo o en tu gestor de contraseñas. Para entrar, la web envía un reto que solo tu clave privada puede resolver. Tú lo apruebas con la huella, la cara o el PIN.
+
+Tu huella nunca sale del dispositivo. Solo desbloquea la clave.
+
+== Por qué el phishing fracasa
+Una clave de acceso está ligada a la dirección real de la web. Una copia de la página de tu banco en una dirección algo distinta no puede pedírtela, por muy convincente que parezca. Además, no hay nada que escribir, nada que reutilizar y nada que una filtración pueda exponer y repetir.
+
+== Dónde viven tus claves
+- **En el dispositivo.** Windows puede guardar una clave de acceso en el PC, protegida por Windows Hello. Sirve en ese equipo.
+- **En un gestor sincronizado.** Servicios como el Administrador de contraseñas de Google, el Llavero de iCloud o Microsoft Password Manager la copian a tus otros dispositivos.
+- **En una llave de seguridad.** Una pequeña llave USB o NFC que llevas contigo. Es la opción para las cuentas más importantes.
+
+También puedes usar el móvil para entrar en otro ordenador: la web muestra un código QR, lo escaneas con el teléfono y apruebas.
+
+== Cómo empezar sin riesgos
+1. Elige una cuenta importante, como tu correo principal.
+2. Abre su configuración de seguridad y busca **Clave de acceso** o **Llave de seguridad**.
+3. Crea la clave y apruébala con la huella, la cara o el PIN.
+4. Cierra sesión y vuelve a entrar con la clave para comprobar que funciona.
+5. Revisa tu correo y teléfono de recuperación y tus códigos de respaldo, y mantenlos al día.
+? Deberías entrar en la cuenta sin que te pida la contraseña.
+
+! No quites tus otros métodos de acceso hasta tener una segunda vía. Un dispositivo perdido o restablecido puede llevarse sus claves.
+
+== Dónde verlas en Windows 11
+Abre **Configuración > Cuentas > Claves de acceso** para ver y borrar las claves guardadas en el PC. Las de un gestor sincronizado se administran en ese gestor. En un equipo del trabajo o de estudios, el administrador puede haber desactivado la función.
+
+== ¿Dejar ya las contraseñas?
+Todavía no. Muchas webs no ofrecen claves de acceso. Úsalas donde puedas y, en el resto, contraseñas largas y únicas guardadas en un gestor.
+
+@@ back-up-your-files-3-2-1
+title: La copia 3-2-1: cómo no perder tus fotos y documentos
+desc: Los discos fallan, los móviles se roban y el ransomware existe. Una regla sencilla protege tus archivos y se configura en una tarde.
+date: 2026-12-28
+src: CISA: copias de seguridad|https://www.cisa.gov/back-business-data
+src: Microsoft Support|https://support.microsoft.com/es-es/windows
+
+Pregunta a cualquiera que haya perdido un móvil lleno de fotos de familia: los archivos que más importan suelen ser los que no tenían copia. El hardware falla sin avisar, los portátiles se roban y el ransomware bloquea archivos y pide dinero. Una copia de seguridad convierte todo eso de desastre en un mal día.
+
+== La regla
+**3-2-1** es fácil de recordar:
+- **3** copias de tus archivos: el original y dos respaldos.
+- **2** tipos de soporte distintos, por ejemplo el ordenador y un disco externo.
+- **1** copia en otro lugar, como la nube o un disco guardado en otra dirección.
+
+El tercer punto es el que casi todos se saltan. Un disco de copias en la misma mesa que el portátil no sobrevive a un incendio ni a un robo.
+
+== Sincronizar no es lo mismo que copiar
+OneDrive, Google Drive e iCloud mantienen tus archivos iguales en todos los dispositivos. Es útil, pero si borras o estropeas un archivo, el cambio también viaja. Los servicios en la nube guardan lo borrado y las versiones antiguas durante un tiempo limitado, así que comprueba cuánto dura el tuyo y conserva una copia que no se sincronice.
+
+== Configúralo en una tarde
+1. Decide qué importa: fotos, documentos, archivos de trabajo y todo lo que no podrías volver a descargar.
+2. Conecta un disco externo. En Windows, busca **Historial de archivos** en el menú Inicio, ábrelo y actívalo.
+3. Activa la copia en la nube para tus carpetas más importantes. El espacio gratuito es pequeño, a menudo unos 5 GB, así que elige bien.
+4. En el móvil, comprueba que la copia de fotos está activada y que ha terminado.
+5. Desconecta el disco externo al acabar. Un disco siempre conectado puede quedar cifrado por el mismo ransomware que ataque tu PC.
+
+== El paso que casi todos olvidan
+Una copia que nunca se ha restaurado es solo una esperanza. Cada pocos meses, abre algunos archivos desde el disco y desde la nube.
+? Deberías ver que los archivos se abren bien y son recientes.
+
+== Si ataca un ransomware
+! Desconecta el ordenador de la red y no conectes el disco de copias. Pide ayuda antes de hacer nada más. Pagar no garantiza que recuperes tus archivos.
+
+== Conviértelo en costumbre
+Elige una fecha que recuerdes, como el primer domingo del mes. Conecta el disco, deja que termine y desconéctalo. Diez minutos al mes es muy poco por diez años de fotos.
+
+@@ strong-passwords-two-step
+title: Contraseñas que aguantan: qué dice hoy el consejo
+desc: Olvida los cambios obligatorios y los símbolos raros. La longitud, no repetir, un gestor de contraseñas y la verificación en dos pasos importan mucho más.
+date: 2026-12-28
+src: NIST SP 800-63B, guía de autenticación|https://pages.nist.gov/800-63-4/sp800-63b/authenticators
+src: Have I Been Pwned|https://haveibeenpwned.com/
+
+Durante años nos dijeron que añadiéramos una mayúscula, un número y un símbolo, y que cambiáramos todo cada pocos meses. El resultado era previsible: `Verano2026!` y después `Otono2026!`. La guía del instituto de estándares de EE. UU., **NIST**, pide ahora a las webs que abandonen ambas costumbres.
+
+== Qué ha cambiado
+- **Sin cambios obligatorios.** Una contraseña se cambia cuando hay indicios de que se ha filtrado, no porque lo diga el calendario.
+- **Sin reglas de composición.** Exigir símbolos empuja a patrones previsibles.
+- **La longitud es lo que más pesa.** NIST pide al menos 15 caracteres cuando la contraseña es la única protección.
+- **Bloquear las malas.** Los servicios deben rechazar contraseñas comunes o ya filtradas.
+
+== El problema que más importa: repetir
+Cuando una web sufre una filtración, los atacantes prueban ese mismo correo y contraseña en el correo, las tiendas y las redes sociales. Es automático y rápido. Una contraseña distinta en cada cuenta rompe la cadena.
+
+== Deja que un gestor recuerde
+Solo necesitas memorizar una frase larga, por ejemplo cuatro o cinco palabras sin relación que solo a ti se te ocurriría juntar. El gestor crea y guarda el resto. El del navegador o el móvil es un buen comienzo y mucho mejor que repetir.
+
+! Nunca escribas tu frase principal en un correo o un chat, ni la compartas con nadie que te llame.
+
+== Añade un segundo paso
+La verificación en dos pasos pide algo más además de la contraseña. De más a menos fuerte:
+- Una clave de acceso o una llave de seguridad.
+- Una app de autenticación que muestra un código o un aviso.
+- Un código por SMS. Más débil, pero muchísimo mejor que nada.
+
+Actívala primero en el correo. Quien controla tu correo puede restablecer casi todo lo demás.
+
+== Comprueba lo filtrado
+1. Entra en Have I Been Pwned y escribe tu correo.
+2. Por cada servicio que aparezca, cambia esa contraseña y la de cualquier cuenta que usara la misma.
+3. Activa la verificación en dos pasos en esas cuentas.
+? Deberías tener cada cuenta importante con su propia contraseña y un segundo paso.
+
+! Si un mensaje dice que tu cuenta se ha filtrado, no uses su enlace. Escribe la dirección tú.
+
+== Guarda los códigos de recuperación
+Al activar la verificación en dos pasos, la mayoría de servicios muestran códigos de recuperación. Imprímelos o guárdalos en un lugar seguro, lejos del móvil. Son tu forma de volver a entrar si pierdes el teléfono.
+
+@@ secure-your-home-wifi
+title: Protege el Wi-Fi de casa en 20 minutos
+desc: El router es la puerta de tu red doméstica. Siete ajustes que ponen mucho más difícil entrar.
+date: 2026-12-28
+src: CISA: seguridad de la red doméstica|https://www.cisa.gov/tips/st15-002
+src: CISA: proteger routers de hogar y pequeña empresa|https://www.cisa.gov/news-events/alerts/2015/12/15/securing-home-and-small-business-routers
+
+El móvil y el ordenador reciben actualizaciones y atención. El router pasa años detrás del sofá con los ajustes de fábrica, mientras todos los aparatos de la casa hablan a través de él. Veinte minutos de cuidado dan para mucho.
+
+== Entra en el router
+1. En un PC con Windows conectado a tu red, abre Símbolo del sistema y escribe `ipconfig`.
+2. Busca **Puerta de enlace predeterminada**. Suele ser algo como 192.168.1.1.
+3. Escribe ese número en el navegador e inicia sesión. El primer acceso suele estar en una etiqueta del router.
+
+! Antes de cambiar nada, haz una foto de los ajustes actuales. Algunas operadoras necesitan valores concretos para darte conexión.
+
+== Siete ajustes que revisar
+- **Contraseña de administrador.** Cambia la de fábrica por una larga y única. Es distinta de la del Wi-Fi.
+- **Firmware.** Instala la última versión y activa las actualizaciones automáticas si las hay.
+- **Cifrado.** Elige **WPA3**. Si algún aparato viejo no conecta, usa WPA2 con AES. Evita WEP y el WPA original.
+- **Contraseña del Wi-Fi.** Que sea larga. Varias palabras al azar son fáciles de escribir en la tele.
+- **WPS.** Desactívalo. El atajo del botón o del PIN facilita la entrada a otros.
+- **Administración remota.** Desactívala salvo que la uses de verdad.
+- **Red de invitados.** Pon ahí a las visitas y aparatos como cámaras, enchufes y televisores. Si hackean uno, tus ordenadores no están al lado.
+
+== Mira quién está conectado
+El router muestra la lista de dispositivos conectados. Pon nombres claros a los tuyos. Si ves uno que no identificas, cambia la contraseña del Wi-Fi y vuelve a conectar tus aparatos.
+? Deberías reconocer todos los dispositivos de la lista.
+
+== Cuándo cambiar de router
+Si el fabricante ya no publica actualizaciones, sus fallos quedan abiertos. Consulta el modelo en su web. Un router sin soporte merece sustituirse aunque siga funcionando.
+
+== Al terminar
+Guarda las contraseñas nuevas en tu gestor. Si pierdes la de administrador, restablecer de fábrica recupera el router, pero tendrás que volver a configurar la conexión.
+
+@@ secure-boot-certificates-2026
+title: Los certificados de Arranque seguro caducan: ¿hay que preocuparse?
+desc: Los certificados que protegen el arranque de Windows son de 2011 y empezaron a caducar en 2026. La mayoría de PCs se actualiza solo. Cómo comprobar el tuyo y qué no hacer.
+date: 2026-12-28
+src: Microsoft Support: dispositivos Windows con actualizaciones gestionadas por Microsoft|https://support.microsoft.com/help/5062711
+src: Microsoft Support: cuándo caducan los certificados de Arranque seguro|https://support.microsoft.com/help/5079373
+
+Cada vez que tu PC arranca, antes de que aparezca Windows, hay una comprobación silenciosa. El **Arranque seguro** (*Secure Boot*) verifica que el software que carga primero esté firmado por alguien en quien el equipo confía. Es lo que frena parte del malware más dañino, el que arranca antes que tu antivirus.
+
+Esa confianza se basa en certificados, y los certificados caducan. Los que Microsoft emitió en **2011** empezaron a caducar en **junio de 2026**.
+
+== Qué pasa si tu PC no se actualiza
+El ordenador no deja de funcionar. Arranca y los programas siguen igual. El problema es más lento: un equipo con los certificados viejos puede quedarse sin recibir futuras protecciones del arranque. Con el tiempo se queda atrás.
+
+== La mayoría no tiene que hacer nada
+Microsoft envía los certificados nuevos a casi todos los PCs domésticos por **Windows Update**. Lo sensato es lo aburrido: mantén Windows Update activo y reinicia cuando lo pida.
+
+== Comprueba tu PC
+1. Abre **Seguridad de Windows > Seguridad del dispositivo** y mira **Arranque seguro**. La aplicación puede mostrar el estado de los certificados.
+2. Para ver si Arranque seguro está activado, pulsa **Windows + R**, escribe `msinfo32` y busca **Estado de arranque seguro**.
+? Deberías ver el estado Activado y ningún aviso sobre certificados en Seguridad de Windows.
+
+Un check verde por sí solo no demuestra que los certificados nuevos estén instalados, así que lee el texto que lo acompaña. No cierres un aviso sin leerlo.
+
+== Si la actualización no llega
+Algunos equipos necesitan una actualización de firmware del fabricante antes de poder aplicar los certificados nuevos.
+
+1. Ejecuta Windows Update y reinicia.
+2. Entra en la página de soporte del fabricante, indica tu modelo e instala la última actualización de BIOS o firmware siguiendo sus instrucciones.
+3. Vuelve a ejecutar Windows Update.
+
+! Antes de actualizar el firmware, localiza y apunta tu clave de recuperación de BitLocker. Un cambio de firmware puede hacer que Windows la pida. En casa suele estar en tu cuenta de Microsoft.
+
+== Qué no hacer
+- No desactives el Arranque seguro para quitar un aviso. Pierdes la protección.
+- No descargues herramientas de certificados de webs desconocidas.
+- No creas llamadas ni ventanas que ofrezcan renovar tu certificado a cambio de dinero. Es una estafa.
+
+== PCs antiguos
+Un ordenador muy viejo quizá nunca reciba el firmware que necesita. Seguirá funcionando, pero es una razón más para planear su relevo, sobre todo si además usa un Windows sin soporte.

@@ -94,3 +94,242 @@ Legitimate companies do not ask for gift cards and do not ask you to call a numb
 
 == Report it
 Tell your bank and report the call. In the United States, report the scam to the [Federal Trade Commission](https://reportfraud.ftc.gov/). Other countries have similar consumer and cybercrime services.
+
+@@ windows-10-after-end-of-support
+title: Still on Windows 10? What your options really are
+desc: Windows 10 support ended in October 2025. Extended Security Updates now run to 12 October 2027. How to enrol, what it covers, and how to plan the move.
+date: 2026-12-28
+src: Microsoft: Windows 10 Consumer Extended Security Updates|https://www.microsoft.com/en-us/windows/extended-security-updates
+src: Microsoft: Windows 11 system requirements|https://www.microsoft.com/windows/windows-11-specifications
+
+Your old PC still starts, your programs still open, and nothing looks broken. That is exactly why it is easy to forget that **Windows 10 reached end of support on 14 October 2025**. The computer keeps working, but without extra steps it no longer receives the fixes that close new security holes.
+
+The good news is that you are not forced to buy a new computer today. Microsoft offers **Extended Security Updates (ESU)** for home users, and the programme now runs until **12 October 2027**.
+
+== What ESU gives you, and what it does not
+ESU delivers security updates rated critical or important through Windows Update. It does **not** bring new features, other kinds of fixes or technical support. Think of it as a safety net while you decide what to do next, not as a way to keep Windows 10 for ever.
+
+== Who can enrol
+- Windows 10 version 22H2, in the Home, Professional, Pro Education or Workstations edition.
+- The latest Windows updates installed, including the licensing preparation package KB5126256.
+- A Microsoft account with administrator rights. A child account does not work.
+- A home PC. Devices joined to a company domain or managed by an organisation use a separate business programme.
+
+== What it costs
+There are three ways to enrol:
+- **No extra cost** if you sync your PC settings with Windows Backup.
+- Redeem **1,000 Microsoft Rewards points**.
+- A one-time payment of **US$30** or the local equivalent, plus tax.
+
+One licence covers up to 10 devices on the same account. Options can differ by region, so check the screen you see on your own PC.
+
+== How to enrol
+1. Open **Settings > Update & Security > Windows Update** and install everything that is waiting. Restart.
+2. Come back to the same screen and select **Enroll now**.
+3. Sign in with your Microsoft account if asked, and pick one of the three options.
+? Expected result: Windows Update shows that the device is enrolled in Extended Security Updates.
+
+== Can your PC move to Windows 11?
+The upgrade is free for PCs that meet the requirements. The main ones are a supported 64-bit processor, 4 GB of memory, 64 GB of storage and TPM 2.0, a small security chip that many computers already have but keep switched off. Microsoft's **PC Health Check** app tells you in a minute whether your PC qualifies, and why not if it does not.
+
+If the only problem is TPM, look in the computer's firmware settings for an option called TPM, PTT or fTPM. The names change between manufacturers.
+
+! Back up your personal files before any upgrade or before changing firmware settings.
+
+== A sensible plan for 2027
+If your PC qualifies, upgrade when you have a quiet weekend and a fresh backup. If it does not, enrol in ESU now and set money aside for a replacement before autumn 2027. Do not wait until the last month: that is when many other people will be doing the same thing.
+
+@@ passkeys-explained
+title: Passkeys explained: sign in without a password
+desc: A passkey lets you sign in with your face, fingerprint or PIN. Why it resists phishing, where it is stored, and how to start without locking yourself out.
+date: 2026-12-28
+src: Microsoft Support: manage your saved passkeys|https://support.microsoft.com/accounts-billing/security/manage-your-saved-passkeys
+src: FIDO Alliance: passkeys|https://fidoalliance.org/passkeys/
+
+Passwords have a basic weakness: they are secrets that you must type into someone else's page. If the page is fake, the secret is gone. A **passkey** works differently, and that is why large services such as Google, Microsoft and Apple now offer it.
+
+== What actually happens
+When you create a passkey, your device makes two matching keys. The **public key** goes to the website. The **private key** stays on your device or in your password manager. To sign in, the site sends a puzzle that only your private key can answer. You approve it with your fingerprint, your face or your PIN.
+
+Your fingerprint never leaves the device. It only unlocks the key.
+
+== Why phishing fails
+A passkey is tied to the real address of the website. A copy of your bank's page on a slightly different address cannot ask for it, however convincing it looks. There is also nothing to type, nothing to reuse and nothing that a data leak can expose and replay.
+
+== Where your passkeys live
+- **In the device.** Windows can save a passkey on the PC, protected by Windows Hello. It works on that computer.
+- **In a synced manager.** Services such as Google Password Manager, iCloud Keychain or Microsoft Password Manager copy the passkey to your other devices.
+- **On a security key.** A small USB or NFC key that you carry. It is the choice for accounts that matter most.
+
+You can also use your phone to sign in on another computer: the site shows a QR code, you scan it with the phone and approve.
+
+== How to start safely
+1. Choose one important account, such as your main email.
+2. Open its security settings and look for **Passkey** or **Security key**.
+3. Create the passkey and approve it with your fingerprint, face or PIN.
+4. Sign out and sign in again with the passkey to make sure it works.
+5. Check your recovery email, phone number and backup codes, and keep them up to date.
+? Expected result: the account signs you in without asking for the password.
+
+! Do not remove your other sign-in methods until you have a second way in. A lost or reset device can take its passkeys with it.
+
+== Where to see them in Windows 11
+Open **Settings > Accounts > Passkeys** to view and delete passkeys saved on the PC. Passkeys kept in a synced manager are handled inside that manager. On a work or school computer your administrator may have switched the feature off.
+
+== Should you stop using passwords?
+Not yet. Many sites still do not offer passkeys. Use passkeys where you can, and keep long, unique passwords in a password manager for the rest.
+
+@@ back-up-your-files-3-2-1
+title: The 3-2-1 backup: how not to lose your photos and documents
+desc: Disks fail, phones get stolen and ransomware exists. A simple rule protects your files, and it takes one afternoon to set up.
+date: 2026-12-28
+src: CISA: back up data|https://www.cisa.gov/back-business-data
+src: Microsoft Support|https://support.microsoft.com/windows
+
+Ask anyone who has lost a phone full of family photos: the files you care about are usually the ones with no second copy. Hardware fails without warning, laptops get stolen, and ransomware locks files and asks for money. A backup turns all of these from a disaster into an annoying day.
+
+== The rule
+**3-2-1** is easy to remember:
+- **3** copies of your files: the original and two backups.
+- **2** different kinds of storage, for example the computer and an external drive.
+- **1** copy somewhere else, such as cloud storage or a drive kept at another address.
+
+The third point is the one people skip. A backup drive on the same desk as the laptop will not survive a fire or a burglary.
+
+== Syncing is not the same as backup
+OneDrive, Google Drive and iCloud keep your files the same on every device. That is useful, but if you delete or damage a file, the change travels too. Cloud services keep deleted files and older versions for a limited time, so check how long yours does, and keep one copy that does not sync.
+
+== Set it up in one afternoon
+1. Decide what matters: photos, documents, work files and anything you could not download again.
+2. Connect an external drive. In Windows, search for **File History** in the Start menu, open it and turn it on.
+3. Turn on cloud backup for your most important folders. The free space is small, often around 5 GB, so choose well.
+4. On your phone, check that photo backup is switched on and that it has finished.
+5. Unplug the external drive when the backup ends. A drive that is always connected can be encrypted by the same ransomware that hits your PC.
+
+== The step almost everybody forgets
+A backup that has never been restored is only a hope. Once every few months, open a few files from the backup drive and from the cloud.
+? Expected result: the files open correctly and are recent.
+
+== If ransomware strikes
+! Disconnect the computer from the network and do not plug in your backup drive. Ask for help before doing anything else. Paying does not guarantee that you get your files back.
+
+== Make it a habit
+Pick a date you will remember, such as the first Sunday of the month. Plug in the drive, let it finish, unplug it. Ten minutes a month is a very small price for ten years of photos.
+
+@@ strong-passwords-two-step
+title: Passwords that hold up: what the advice says now
+desc: Forget forced changes and strange symbols. Length, uniqueness, a password manager and two-step verification matter far more.
+date: 2026-12-28
+src: NIST SP 800-63B, authentication guidance|https://pages.nist.gov/800-63-4/sp800-63b/authenticators
+src: Have I Been Pwned|https://haveibeenpwned.com/
+
+For years we were told to add a capital letter, a number and a symbol, and to change everything every few months. The result was predictable: `Summer2026!` followed by `Autumn2026!`. The guidance published by the US standards institute **NIST** now tells websites to drop both habits.
+
+== What changed
+- **No forced changes.** A password should be changed when there is a sign that it has leaked, not because a calendar says so.
+- **No composition rules.** Demanding symbols pushes people towards predictable patterns.
+- **Length matters most.** NIST asks for at least 15 characters when the password is the only protection.
+- **Block known bad passwords.** Services should reject passwords that are common or already leaked.
+
+== The problem that matters most: reuse
+When one website is breached, attackers try the same email and password on email, shopping and social networks. It is automatic and fast. One unique password per account stops the chain.
+
+== Let a password manager remember
+You only need to remember one long passphrase, for example four or five unrelated words that only you would put together. The manager creates and stores the rest. The one built into your browser or phone is a fine start, and much better than reusing passwords.
+
+! Never write your main passphrase in an email or a chat, and never share it with someone who calls you.
+
+== Add a second step
+Two-step verification asks for something else besides the password. From strongest to weakest:
+- A passkey or a security key.
+- An authenticator app that shows a code or a prompt.
+- A code by SMS. Weaker, but still far better than nothing.
+
+Turn it on for your email first. Whoever controls your email can reset almost everything else.
+
+== Check what has leaked
+1. Go to Have I Been Pwned and enter your email address.
+2. For every service listed, change that password, and any other account that used the same one.
+3. Turn on two-step verification on those accounts.
+? Expected result: each important account has its own password and a second step.
+
+! If a message tells you that your account was breached, do not use its link. Type the address yourself.
+
+== Save your recovery codes
+When you turn on two-step verification, most services show recovery codes. Print them or keep them somewhere safe, away from your phone. They are your way back if the phone is lost.
+
+@@ secure-your-home-wifi
+title: Lock down your home Wi-Fi in 20 minutes
+desc: Your router is the front door of your home network. Seven settings that make it much harder to break into.
+date: 2026-12-28
+src: CISA: home network security|https://www.cisa.gov/tips/st15-002
+src: CISA: securing home and small business routers|https://www.cisa.gov/news-events/alerts/2015/12/15/securing-home-and-small-business-routers
+
+Your phone and computer get updates and attention. The router sits behind a sofa for years, running the same settings it left the factory with, while every device in the house talks through it. Twenty minutes of care go a long way.
+
+== Get into the router
+1. On a Windows PC connected to your network, open Command Prompt and type `ipconfig`.
+2. Find **Default Gateway**. It is usually something like 192.168.1.1.
+3. Type that number into your browser and sign in. The first login is often printed on a label on the router.
+
+! Before you change anything, take a photo of the current settings. Some internet providers need specific values to connect you.
+
+== Seven settings to check
+- **Admin password.** Replace the factory one with a long, unique password. It is different from your Wi-Fi password.
+- **Firmware.** Install the latest version, and turn on automatic updates if offered.
+- **Encryption.** Choose **WPA3**. If old devices cannot connect, use WPA2 with AES. Avoid WEP and the original WPA.
+- **Wi-Fi password.** Use a long one. Several random words are easy to type on a TV.
+- **WPS.** Switch it off. The push-button or PIN shortcut makes it easier for others to get in.
+- **Remote management.** Switch it off unless you really use it.
+- **Guest network.** Put visitors, and gadgets such as cameras, plugs and TVs, on it. If one gadget is hacked, your computers are not next to it.
+
+== Check who is connected
+The router shows a list of connected devices. Give yours clear names. If you see one that you cannot identify, change the Wi-Fi password and reconnect your own devices.
+? Expected result: every device in the list is one you recognise.
+
+== When to replace the router
+If the manufacturer no longer publishes updates, its flaws stay open. Check the model on the maker's website. A router that is past support is worth replacing even if it still works.
+
+== After you finish
+Save your new passwords in your password manager. If you lose the admin password, a factory reset brings the router back, but you will need to configure your connection again.
+
+@@ secure-boot-certificates-2026
+title: Secure Boot certificates are expiring: should you worry?
+desc: The certificates that protect Windows start-up date from 2011 and began expiring in 2026. Most PCs update on their own. How to check yours, and what not to do.
+date: 2026-12-28
+src: Microsoft Support: Windows devices with Microsoft-managed updates|https://support.microsoft.com/help/5062711
+src: Microsoft Support: when Secure Boot certificates expire|https://support.microsoft.com/help/5079373
+
+Every time your PC starts, before Windows appears, a quiet check takes place. **Secure Boot** verifies that the software loading first is signed by someone the computer trusts. It is what stops some of the nastiest malware, the kind that starts before your antivirus does.
+
+That trust is based on certificates, and certificates have expiry dates. The ones Microsoft issued in **2011** began expiring in **June 2026**.
+
+== What happens if your PC is not updated
+The computer does not stop working. It still starts and your programs still run. The problem is slower: a PC with the old certificates may be unable to receive future protections for the start-up process. Over time it falls behind.
+
+== Most people have nothing to do
+Microsoft sends the new certificates to most home PCs through **Windows Update**. The sensible action is the boring one: keep Windows Update on and restart when it asks.
+
+== Check your PC
+1. Open **Windows Security > Device security** and look at **Secure Boot**. The app can show the state of the certificates.
+2. To check that Secure Boot is on, press **Windows + R**, type `msinfo32` and find **Secure Boot State**.
+? Expected result: Secure Boot State is On, and Windows Security shows no warning about certificates.
+
+A green tick alone does not prove that the new certificates are installed, so read the text next to it. Do not dismiss a warning without reading it.
+
+== If the update does not arrive
+Some computers need a firmware update from the manufacturer before the new certificates can be applied.
+
+1. Run Windows Update and restart.
+2. Go to your PC maker's support page, enter your model and install the latest BIOS or firmware update, following their instructions.
+3. Run Windows Update again.
+
+! Before a firmware update, find your BitLocker recovery key and write it down. Firmware changes can make Windows ask for it. Home users can usually find it in their Microsoft account.
+
+== What not to do
+- Do not switch off Secure Boot to make a warning go away. It removes the protection.
+- Do not download certificate tools from unknown sites.
+- Do not believe calls or pop-ups that offer to renew your certificate for a fee. That is a scam.
+
+== Older PCs
+A very old computer may never get the firmware it needs. It will keep working, but take it as one more reason to plan its replacement, especially if it also runs an unsupported version of Windows.
