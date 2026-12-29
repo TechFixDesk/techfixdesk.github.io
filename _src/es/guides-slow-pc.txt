@@ -133,4 +133,4 @@ Cuando el PC se queda sin memoria, mueve datos al disco y todo va lento. Un nave
 ? Sabes si el problema son los programas que usas o la cantidad de memoria del PC.
 
 == Si sigue bloqueándose
-Busca malware con **Seguridad de Windows > Protección contra virus y amenazas > Análisis rápido**. Un programa en segundo plano que consume mucha memoria puede ser malware, así que analiza antes de comprar nada.
+Busca malware con **Seguridad de Windows > Protección antivirus y contra amenazas > Examen rápido**. Un programa en segundo plano que consume mucha memoria puede ser malware, así que analiza antes de comprar nada.

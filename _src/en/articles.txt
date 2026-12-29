@@ -24,7 +24,9 @@ Microsoft released **KB5135566** on 8 December 2026. It is the monthly security 
 == What to do now
 1. Open **Settings > Windows Update** and select **Check for updates**. Restart when Windows asks.
 2. Open **Settings > System > About** and compare the OS build with this list: 26100.10248 for 24H2, 26200.10248 for 25H2, 26300.10248 for 26H2.
-? Expected result: your OS build is the same as the list, or a higher number in the same series.
+? Your OS build is the same as the list, or a higher number in the same series.
+~ winver-build.png | About Windows box showing version 26H2, OS build 26300.9457
+Quick way to see it: press **Windows + R**, type `winver` and press Enter. We did this on a test PC on 28 December. It showed 26300.9457, lower than the list, so the December update was missing. Windows Update then offered KB5143899, build 26300.10253.
 3. If the install fails with 0x800f081f, wait for the automatic repair. If nothing happens, open **Settings > System > Recovery** and select **Reinstall now** under **Fix problems using Windows Update**. Your apps, files and settings stay.
 
 ! Save your open work and close your files before you restart.
@@ -83,6 +85,7 @@ Legitimate companies do not ask for gift cards and do not ask you to call a numb
 1. Do not call the number and do not follow their instructions.
 2. Close the warning window or the browser tab.
 3. Scan your PC with **Windows Security**. Open **Virus & threat protection**, then **Scan options**, then select **Quick scan**.
+~ defender.png | Windows Security page in Settings, with Virus & threat protection at the top of the list
 
 == If you gave access or paid
 ! Act at once. Disconnect the PC from the internet by turning off Wi-Fi or unplugging the cable. Then:
@@ -90,7 +93,7 @@ Legitimate companies do not ask for gift cards and do not ask you to call a numb
 2. From a phone or another computer, change your email password first. Then change the passwords for your bank and other important accounts. Turn on two-step verification where it is offered.
 3. Call your bank or card company using the number on your card. Ask them to block the payment or the card.
 4. Reconnect the PC and run a **Full scan** in Windows Security. Then remove any app you do not recognise in **Settings > Apps > Installed apps**.
-? Expected result: Windows Security finds no threats, and your bank shows no payments you do not recognise.
+? Windows Security finds no threats, and your bank shows no payments you do not recognise.
 
 == Report it
 Tell your bank and report the call. In the United States, report the scam to the [Federal Trade Commission](https://reportfraud.ftc.gov/). Other countries have similar consumer and cybercrime services.
@@ -127,7 +130,7 @@ One licence covers up to 10 devices on the same account. Options can differ by r
 1. Open **Settings > Update & Security > Windows Update** and install everything that is waiting. Restart.
 2. Come back to the same screen and select **Enroll now**.
 3. Sign in with your Microsoft account if asked, and pick one of the three options.
-? Expected result: Windows Update shows that the device is enrolled in Extended Security Updates.
+? Windows Update shows that the device is enrolled in Extended Security Updates.
 
 == Can your PC move to Windows 11?
 The upgrade is free for PCs that meet the requirements. The main ones are a supported 64-bit processor, 4 GB of memory, 64 GB of storage and TPM 2.0, a small security chip that many computers already have but keep switched off. Microsoft's **PC Health Check** app tells you in a minute whether your PC qualifies, and why not if it does not.
@@ -169,12 +172,14 @@ You can also use your phone to sign in on another computer: the site shows a QR 
 3. Create the passkey and approve it with your fingerprint, face or PIN.
 4. Sign out and sign in again with the passkey to make sure it works.
 5. Check your recovery email, phone number and backup codes, and keep them up to date.
-? Expected result: the account signs you in without asking for the password.
+? The account signs you in without asking for the password.
 
 ! Do not remove your other sign-in methods until you have a second way in. A lost or reset device can take its passkeys with it.
 
 == Where to see them in Windows 11
 Open **Settings > Accounts > Passkeys** to view and delete passkeys saved on the PC. Passkeys kept in a synced manager are handled inside that manager. On a work or school computer your administrator may have switched the feature off.
+~ passkeys-settings.png | Passkeys page in Windows 11 Settings asking to set up a Windows Hello PIN
+If you see the yellow notice in this picture, the PC has no Windows Hello PIN yet. Select **Set up** and create one first. Our test PC showed it, and Windows does not let you use passkeys on the device until you do.
 
 == Should you stop using passwords?
 Not yet. Many sites still do not offer passkeys. Use passkeys where you can, and keep long, unique passwords in a password manager for the rest.
@@ -202,13 +207,15 @@ OneDrive, Google Drive and iCloud keep your files the same on every device. That
 == Set it up in one afternoon
 1. Decide what matters: photos, documents, work files and anything you could not download again.
 2. Connect an external drive. In Windows, search for **File History** in the Start menu, open it and turn it on.
+~ file-history.png | File History window with no drive connected and the Turn on button greyed out
+If **Turn on** is grey, as in this picture, Windows has not found a usable drive. Connect the external drive and refresh the page.
 3. Turn on cloud backup for your most important folders. The free space is small, often around 5 GB, so choose well.
 4. On your phone, check that photo backup is switched on and that it has finished.
 5. Unplug the external drive when the backup ends. A drive that is always connected can be encrypted by the same ransomware that hits your PC.
 
 == The step almost everybody forgets
 A backup that has never been restored is only a hope. Once every few months, open a few files from the backup drive and from the cloud.
-? Expected result: the files open correctly and are recent.
+? The files open correctly and are recent.
 
 == If ransomware strikes
 ! Disconnect the computer from the network and do not plug in your backup drive. Ask for help before doing anything else. Paying does not guarantee that you get your files back.
@@ -251,7 +258,7 @@ Turn it on for your email first. Whoever controls your email can reset almost ev
 1. Go to Have I Been Pwned and enter your email address.
 2. For every service listed, change that password, and any other account that used the same one.
 3. Turn on two-step verification on those accounts.
-? Expected result: each important account has its own password and a second step.
+? Each important account has its own password and a second step.
 
 ! If a message tells you that your account was breached, do not use its link. Type the address yourself.
 
@@ -270,6 +277,8 @@ Your phone and computer get updates and attention. The router sits behind a sofa
 == Get into the router
 1. On a Windows PC connected to your network, open Command Prompt and type `ipconfig`.
 2. Find **Default Gateway**. It is usually something like 192.168.1.1.
+~ ipconfig-gateway.png | Command Prompt showing the result of ipconfig, with Default Gateway on the last lines
+You may see two values, as in this picture. Use the one made of four numbers with dots. Here it is 10.0.2.2, because this is a virtual test PC. Yours will be different.
 3. Type that number into your browser and sign in. The first login is often printed on a label on the router.
 
 ! Before you change anything, take a photo of the current settings. Some internet providers need specific values to connect you.
@@ -285,7 +294,7 @@ Your phone and computer get updates and attention. The router sits behind a sofa
 
 == Check who is connected
 The router shows a list of connected devices. Give yours clear names. If you see one that you cannot identify, change the Wi-Fi password and reconnect your own devices.
-? Expected result: every device in the list is one you recognise.
+? Every device in the list is one you recognise.
 
 == When to replace the router
 If the manufacturer no longer publishes updates, its flaws stay open. Check the model on the maker's website. A router that is past support is worth replacing even if it still works.
@@ -313,7 +322,9 @@ Microsoft sends the new certificates to most home PCs through **Windows Update**
 == Check your PC
 1. Open **Windows Security > Device security** and look at **Secure Boot**. The app can show the state of the certificates.
 2. To check that Secure Boot is on, press **Windows + R**, type `msinfo32` and find **Secure Boot State**.
-? Expected result: Secure Boot State is On, and Windows Security shows no warning about certificates.
+~ secure-boot-msinfo.png | System Information showing BIOS Mode UEFI and Secure Boot State Off
+This picture comes from a virtual test PC with Secure Boot off. On that PC, **Device security** had no Secure Boot section at all. If you cannot find it on yours, check `msinfo32`.
+? Secure Boot State is On, and Windows Security shows no warning about certificates.
 
 A green tick alone does not prove that the new certificates are installed, so read the text next to it. Do not dismiss a warning without reading it.
 

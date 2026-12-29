@@ -50,6 +50,8 @@
 <li>Abre <strong>Seguridad de Windows &gt; Seguridad del dispositivo</strong> y mira <strong>Arranque seguro</strong>. La aplicación puede mostrar el estado de los certificados.</li>
 <li>Para ver si Arranque seguro está activado, pulsa <strong>Windows + R</strong>, escribe <code>msinfo32</code> y busca <strong>Estado de arranque seguro</strong>.</li>
 </ol>
+<figure><a href="/assets/shots/secure-boot-msinfo.png"><img src="/assets/shots/secure-boot-msinfo.png" width="670" height="455" loading="lazy" alt="Información del sistema, en inglés, con modo de BIOS UEFI y Secure Boot State en Off"></a></figure>
+<p>Esta imagen es de un PC de prueba virtual con Arranque seguro desactivado (en inglés, Secure Boot State: Off). En ese PC, <strong>Seguridad del dispositivo</strong> no mostraba ningún apartado de Arranque seguro. Si no lo encuentras en el tuyo, míralo en <code>msinfo32</code>.</p>
 <div class="result"><strong>Deberías ver</strong><p>Deberías ver el estado Activado y ningún aviso sobre certificados en Seguridad de Windows.</p></div>
 <p>Un check verde por sí solo no demuestra que los certificados nuevos estén instalados, así que lee el texto que lo acompaña. No cierres un aviso sin leerlo.</p>
 <h2>Si la actualización no llega</h2>

@@ -87,10 +87,10 @@ Las ventanas emergentes y las páginas que se abren solas suelen venir de una we
 ? Al abrir el navegador aparece tu página elegida, no una web desconocida.
 
 => Analiza el PC y revisa los programas instalados | 15 min
-1. Abre **Seguridad de Windows > Protección contra virus y amenazas** y pulsa **Análisis rápido**.
+1. Abre **Seguridad de Windows > Protección antivirus y contra amenazas** y pulsa **Examen rápido**.
 2. Abre **Configuración > Aplicaciones > Aplicaciones instaladas**, ordena por **Fecha de instalación** y desinstala los programas que no recuerdas haber instalado.
 3. Si un aviso falso dice que el PC tiene un virus, ciérralo. Los avisos reales de Windows no piden llamar a un número.
-! Si un programa vuelve a aparecer después de quitarlo, haz un análisis completo desde **Protección contra virus y amenazas** y cambia tus contraseñas desde el móvil.
+! Si un programa vuelve a aparecer después de quitarlo, haz un análisis completo desde **Protección antivirus y contra amenazas** y cambia tus contraseñas desde el móvil.
 ? El análisis rápido termina sin amenazas y no queda ningún programa desconocido en la lista.
 
 == Si sigue pasando

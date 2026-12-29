@@ -50,7 +50,9 @@
 <li>Open <strong>Windows Security &gt; Device security</strong> and look at <strong>Secure Boot</strong>. The app can show the state of the certificates.</li>
 <li>To check that Secure Boot is on, press <strong>Windows + R</strong>, type <code>msinfo32</code> and find <strong>Secure Boot State</strong>.</li>
 </ol>
-<div class="result"><strong>What you should see</strong><p>Expected result: Secure Boot State is On, and Windows Security shows no warning about certificates.</p></div>
+<figure><a href="/assets/shots/secure-boot-msinfo.png"><img src="/assets/shots/secure-boot-msinfo.png" width="670" height="455" loading="lazy" alt="System Information showing BIOS Mode UEFI and Secure Boot State Off"></a></figure>
+<p>This picture comes from a virtual test PC with Secure Boot off. On that PC, <strong>Device security</strong> had no Secure Boot section at all. If you cannot find it on yours, check <code>msinfo32</code>.</p>
+<div class="result"><strong>What you should see</strong><p>Secure Boot State is On, and Windows Security shows no warning about certificates.</p></div>
 <p>A green tick alone does not prove that the new certificates are installed, so read the text next to it. Do not dismiss a warning without reading it.</p>
 <h2>If the update does not arrive</h2>
 <p>Some computers need a firmware update from the manufacturer before the new certificates can be applied.</p>

@@ -25,6 +25,8 @@ Microsoft publicó **KB5135566** el 8 de diciembre de 2026. Es la actualización
 1. Abre **Configuración > Windows Update** y pulsa **Buscar actualizaciones**. Reinicia cuando Windows lo pida.
 2. Abre **Configuración > Sistema > Acerca de** y compara la compilación del sistema con esta lista: 26100.10248 para 24H2, 26200.10248 para 25H2 y 26300.10248 para 26H2.
 ? Deberías ver la misma compilación de la lista, o una superior dentro de la misma serie.
+~ winver-build.png | Ventana Acerca de Windows con la versión 26H2 y la compilación 26300.9457
+Forma rápida de verla: pulsa **Windows + R**, escribe `winver` y pulsa Intro. Lo hicimos en un PC de prueba el 28 de diciembre. Mostró 26300.9457, inferior a la lista, así que faltaba la actualización de diciembre. Windows Update ofreció entonces KB5143899, compilación 26300.10253.
 3. Si la instalación falla con 0x800f081f, espera a la reparación automática. Si no pasa nada, ve a **Configuración > Sistema > Recuperación** y pulsa **Reinstalar ahora** en **Solucionar problemas con Windows Update**. Tus aplicaciones, archivos y ajustes se conservan.
 
 ! Guarda tu trabajo y cierra los archivos antes de reiniciar.
@@ -82,14 +84,15 @@ Las empresas de confianza no piden tarjetas regalo ni te pedirán que llames a u
 == Si no has dado acceso
 1. No llames al número y no sigas sus instrucciones.
 2. Cierra la ventana de aviso o la pestaña del navegador.
-3. Revisa tu PC con **Seguridad de Windows**. Abre **Protección contra virus y amenazas**, luego **Opciones de análisis** y elige **Análisis rápido**.
+3. Revisa tu PC con **Seguridad de Windows**. Abre **Protección antivirus y contra amenazas**, luego **Opciones de examen** y elige **Examen rápido**.
+~ quick-scan-es.png | Seguridad de Windows en Protección antivirus y contra amenazas, con el botón Examen rápido
 
 == Si has dado acceso o has pagado
 ! Actúa ya. Desconecta el PC de internet apagando el Wi-Fi o quitando el cable. Después:
 1. Cierra la herramienta de acceso remoto. Si sigue funcionando, abre el Administrador de tareas y finaliza su proceso.
 2. Desde el móvil u otro ordenador, cambia primero la contraseña del correo. Luego cambia las de tu banco y otras cuentas importantes. Activa la verificación en dos pasos donde se ofrezca.
 3. Llama a tu banco o a la entidad de tu tarjeta usando el número que figura en la tarjeta. Pide que bloqueen el pago o la tarjeta.
-4. Vuelve a conectar el PC y haz un **Análisis completo** con Seguridad de Windows. Después, desinstala en **Configuración > Aplicaciones > Aplicaciones instaladas** cualquier programa que no reconozcas.
+4. Vuelve a conectar el PC y haz un **Examen completo** con Seguridad de Windows. Después, desinstala en **Configuración > Aplicaciones > Aplicaciones instaladas** cualquier programa que no reconozcas.
 ? Deberías ver que Seguridad de Windows no encuentra amenazas y que tu banco no muestra pagos que no reconozcas.
 
 == Denúnciala
@@ -175,6 +178,8 @@ También puedes usar el móvil para entrar en otro ordenador: la web muestra un 
 
 == Dónde verlas en Windows 11
 Abre **Configuración > Cuentas > Claves de acceso** para ver y borrar las claves guardadas en el PC. Las de un gestor sincronizado se administran en ese gestor. En un equipo del trabajo o de estudios, el administrador puede haber desactivado la función.
+~ passkeys-settings.png | Página de claves de acceso de Windows 11, en inglés, que pide configurar un PIN de Windows Hello
+Si ves el aviso amarillo de esta imagen (Windows en inglés), el PC aún no tiene un PIN de Windows Hello. Pulsa el botón del aviso y créalo primero. Nuestro PC de prueba lo mostró, y Windows no deja usar claves de acceso en el equipo hasta que lo haces.
 
 == ¿Dejar ya las contraseñas?
 Todavía no. Muchas webs no ofrecen claves de acceso. Úsalas donde puedas y, en el resto, contraseñas largas y únicas guardadas en un gestor.
@@ -202,6 +207,8 @@ OneDrive, Google Drive e iCloud mantienen tus archivos iguales en todos los disp
 == Configúralo en una tarde
 1. Decide qué importa: fotos, documentos, archivos de trabajo y todo lo que no podrías volver a descargar.
 2. Conecta un disco externo. En Windows, busca **Historial de archivos** en el menú Inicio, ábrelo y actívalo.
+~ file-history.png | Ventana de Historial de archivos, en inglés, sin disco conectado y con el botón de activar en gris
+Si el botón para activarlo está en gris, como en esta imagen (Windows en inglés), Windows no ha encontrado un disco válido. Conecta el disco externo y actualiza la página.
 3. Activa la copia en la nube para tus carpetas más importantes. El espacio gratuito es pequeño, a menudo unos 5 GB, así que elige bien.
 4. En el móvil, comprueba que la copia de fotos está activada y que ha terminado.
 5. Desconecta el disco externo al acabar. Un disco siempre conectado puede quedar cifrado por el mismo ransomware que ataque tu PC.
@@ -270,6 +277,8 @@ El móvil y el ordenador reciben actualizaciones y atención. El router pasa añ
 == Entra en el router
 1. En un PC con Windows conectado a tu red, abre Símbolo del sistema y escribe `ipconfig`.
 2. Busca **Puerta de enlace predeterminada**. Suele ser algo como 192.168.1.1.
+~ ipconfig-gateway.png | Símbolo del sistema, en inglés, con el resultado de ipconfig y la puerta de enlace en las últimas líneas
+Puede que veas dos valores, como en esta imagen (Windows en inglés, donde se llama Default Gateway). Usa el de cuatro números con puntos. Aquí es 10.0.2.2 porque es un PC de prueba virtual. El tuyo será otro.
 3. Escribe ese número en el navegador e inicia sesión. El primer acceso suele estar en una etiqueta del router.
 
 ! Antes de cambiar nada, haz una foto de los ajustes actuales. Algunas operadoras necesitan valores concretos para darte conexión.
@@ -313,6 +322,8 @@ Microsoft envía los certificados nuevos a casi todos los PCs domésticos por **
 == Comprueba tu PC
 1. Abre **Seguridad de Windows > Seguridad del dispositivo** y mira **Arranque seguro**. La aplicación puede mostrar el estado de los certificados.
 2. Para ver si Arranque seguro está activado, pulsa **Windows + R**, escribe `msinfo32` y busca **Estado de arranque seguro**.
+~ secure-boot-msinfo.png | Información del sistema, en inglés, con modo de BIOS UEFI y Secure Boot State en Off
+Esta imagen es de un PC de prueba virtual con Arranque seguro desactivado (en inglés, Secure Boot State: Off). En ese PC, **Seguridad del dispositivo** no mostraba ningún apartado de Arranque seguro. Si no lo encuentras en el tuyo, míralo en `msinfo32`.
 ? Deberías ver el estado Activado y ningún aviso sobre certificados en Seguridad de Windows.
 
 Un check verde por sí solo no demuestra que los certificados nuevos estén instalados, así que lee el texto que lo acompaña. No cierres un aviso sin leerlo.

@@ -194,7 +194,7 @@ Windows necesita espacio libre para sus archivos temporales. Un disco casi lleno
 
 => Busca malware | 15 min
 1. Abre **Seguridad de Windows** desde Inicio.
-2. Selecciona **Protección contra virus y amenazas** y luego **Opciones de examen**.
+2. Selecciona **Protección antivirus y contra amenazas** y luego **Opciones de examen**.
 3. Elige **Examen completo** y pulsa **Examinar ahora**. Puedes seguir usando el PC, aunque irá más lento.
 ? El examen termina sin amenazas actuales.
 
