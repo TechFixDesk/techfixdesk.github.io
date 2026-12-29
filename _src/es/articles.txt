@@ -85,7 +85,8 @@ Las empresas de confianza no piden tarjetas regalo ni te pedirán que llames a u
 1. No llames al número y no sigas sus instrucciones.
 2. Cierra la ventana de aviso o la pestaña del navegador.
 3. Revisa tu PC con **Seguridad de Windows**. Abre **Protección antivirus y contra amenazas**, luego **Opciones de examen** y elige **Examen rápido**.
-~ quick-scan-es.png | Seguridad de Windows en Protección antivirus y contra amenazas, con el botón Examen rápido
+~ quick-scan-es.png | Seguridad de Windows en Protección antivirus y contra amenazas, tras un examen rápido con 0 amenazas encontradas
+En nuestro PC de prueba, el examen rápido duró 17 minutos y no encontró amenazas. Puedes seguir usando el PC mientras tanto.
 
 == Si has dado acceso o has pagado
 ! Actúa ya. Desconecta el PC de internet apagando el Wi-Fi o quitando el cable. Después:

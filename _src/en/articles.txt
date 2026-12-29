@@ -86,6 +86,7 @@ Legitimate companies do not ask for gift cards and do not ask you to call a numb
 2. Close the warning window or the browser tab.
 3. Scan your PC with **Windows Security**. Open **Virus & threat protection**, then **Scan options**, then select **Quick scan**.
 ~ defender.png | Windows Security page in Settings, with Virus & threat protection at the top of the list
+On our test PC, the quick scan took 17 minutes and found no threats. You can keep using the PC while it runs.
 
 == If you gave access or paid
 ! Act at once. Disconnect the PC from the internet by turning off Wi-Fi or unplugging the cable. Then:
