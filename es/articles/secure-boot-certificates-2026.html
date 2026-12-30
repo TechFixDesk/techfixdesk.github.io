@@ -21,7 +21,7 @@
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
 <script src="/assets/site.js?v=13" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Los certificados de Arranque seguro caducan: ¿hay que preocuparse?", "description": "Los certificados que protegen el arranque de Windows son de 2011 y empezaron a caducar en 2026. La mayoría de PCs se actualiza solo. Cómo comprobar el tuyo y qué no hacer.", "inLanguage": "es", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "mainEntityOfPage": "https://techfixdesk.github.io/es/articles/secure-boot-certificates-2026.html", "author": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io/es/about.html"}, "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Los certificados de Arranque seguro caducan: ¿hay que preocuparse?", "description": "Los certificados que protegen el arranque de Windows son de 2011 y empezaron a caducar en 2026. La mayoría de PCs se actualiza solo. Cómo comprobar el tuyo y qué no hacer.", "inLanguage": "es", "datePublished": "2026-12-28", "dateModified": "2026-12-29", "mainEntityOfPage": "https://techfixdesk.github.io/es/articles/secure-boot-certificates-2026.html", "author": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io/es/about.html"}, "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Arreglos prácticos para problemas de informática", "item": "https://techfixdesk.github.io/es/"}, {"@type": "ListItem", "position": 2, "name": "Artículos", "item": "https://techfixdesk.github.io/es/articles/"}, {"@type": "ListItem", "position": 3, "name": "Los certificados de Arranque seguro caducan: ¿hay que preocuparse?", "item": "https://techfixdesk.github.io/es/articles/secure-boot-certificates-2026.html"}]}</script>
 </head>
 <body class="c-articles">
@@ -39,15 +39,27 @@
 <article>
 <header><p class="crumb"><a href="/es/">Arreglos prácticos para problemas de informática</a> / <a href="/es/articles/">Artículos</a></p>
 <h1>Los certificados de Arranque seguro caducan: ¿hay que preocuparse?</h1>
-<dl class="facts"><div><dt>Publicado</dt><dd><time datetime="2026-12-28">28 de diciembre de 2026</time></dd></div><div><dt>Lectura</dt><dd>2 min</dd></div></dl><div class="actions"><button type="button" data-print>Imprimir</button><button type="button" data-share>Copiar enlace</button></div></header>
-<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">En este artículo</h2><ul><li><a href="#s-1">Qué pasa si tu PC no se actualiza</a></li><li><a href="#s-2">La mayoría no tiene que hacer nada</a></li><li><a href="#s-3">Comprueba tu PC</a></li><li><a href="#s-4">Si la actualización no llega</a></li><li><a href="#s-5">Qué no hacer</a></li><li><a href="#s-6">PCs antiguos</a></li></ul></nav>
+<dl class="facts"><div><dt>Publicado</dt><dd><time datetime="2026-12-28">28 de diciembre de 2026</time></dd></div><div><dt>Actualizado</dt><dd><time datetime="2026-12-29">29 de diciembre de 2026</time></dd></div><div><dt>Lectura</dt><dd>5 min</dd></div></dl><div class="actions"><button type="button" data-print>Imprimir</button><button type="button" data-share>Copiar enlace</button></div></header>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">En este artículo</h2><ul><li><a href="#s-1">En pocas palabras</a></li><li><a href="#s-2">¿Qué es un certificado, en palabras sencillas?</a></li><li><a href="#s-3">Qué pasa si tu PC no se actualiza</a></li><li><a href="#s-4">Qué sigue funcionando y qué no</a></li><li><a href="#s-5">La mayoría no tiene que hacer nada</a></li><li><a href="#s-6">Comprueba tu PC</a></li><li><a href="#s-7">Si Arranque seguro está desactivado</a></li><li><a href="#s-8">Si la actualización no llega</a></li><li><a href="#s-9">Si el PC pide una clave o no arranca</a></li><li><a href="#s-10">Qué no hacer</a></li><li><a href="#s-11">¿Y Windows 10?</a></li><li><a href="#s-12">PCs antiguos</a></li></ul></nav>
 <div class="prose"><p>Cada vez que tu PC arranca, antes de que aparezca Windows, hay una comprobación silenciosa. El <strong>Arranque seguro</strong> (*Secure Boot*) verifica que el software que carga primero esté firmado por alguien en quien el equipo confía. Es lo que frena parte del malware más dañino, el que arranca antes que tu antivirus.</p>
 <p>Esa confianza se basa en certificados, y los certificados caducan. Los que Microsoft emitió en <strong>2011</strong> empezaron a caducar en <strong>junio de 2026</strong>.</p>
-<h2 id="s-1">Qué pasa si tu PC no se actualiza</h2>
+<h2 id="s-1">En pocas palabras</h2>
+<ul>
+<li>Tu PC no va a dejar de funcionar por esto.</li>
+<li>Deja Windows Update activo, reinicia cuando lo pida y, en la mayoría de los casos, ya está.</li>
+<li>¿Sigues en Windows 10? Tienes que estar inscrito en las actualizaciones de seguridad ampliadas para recibir los certificados nuevos.</li>
+</ul>
+<h2 id="s-2">¿Qué es un certificado, en palabras sencillas?</h2>
+<p>Imagina un guardia en una puerta con una lista de firmas de confianza. Cuando arranca Windows, cada programa enseña su firma y el guardia la compara con la lista. La de casi todos los PC se escribió en 2011. Sus nombres siguen siendo buenos, pero tienen fecha de fin, y el software nuevo se firma con nombres nuevos, de <strong>2023</strong>.</p>
+<p>Si tu guardia nunca recibe la lista nueva, los programas antiguos siguen pasando. Las protecciones nuevas, firmadas con los nombres nuevos, no.</p>
+<h2 id="s-3">Qué pasa si tu PC no se actualiza</h2>
 <p>El ordenador no deja de funcionar. Arranca y los programas siguen igual. El problema es más lento: un equipo con los certificados viejos puede quedarse sin recibir futuras protecciones del arranque. Con el tiempo se queda atrás.</p>
-<h2 id="s-2">La mayoría no tiene que hacer nada</h2>
+<h2 id="s-4">Qué sigue funcionando y qué no</h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Función</th><th scope="col">Con los certificados viejos</th></tr></thead><tbody><tr><th scope="row">Arrancar el PC, programas, internet</th><td>Funciona igual</td></tr><tr><th scope="row">Actualizaciones mensuales normales</th><td>Se siguen instalando</td></tr><tr><th scope="row">Protecciones nuevas para el arranque</th><td>Ya no se pueden instalar</td></tr><tr><th scope="row">Correcciones de fallos nuevos del arranque, incluidas algunas que protegen BitLocker</th><td>No disponibles</td></tr></tbody></table></div>
+<p>Por eso Microsoft habla de un PC cada vez menos protegido. No hay un día en el que se rompa todo. Hay una pérdida lenta que no se ve.</p>
+<h2 id="s-5">La mayoría no tiene que hacer nada</h2>
 <p>Microsoft envía los certificados nuevos a casi todos los PCs domésticos por <strong>Windows Update</strong>. Lo sensato es lo aburrido: mantén Windows Update activo y reinicia cuando lo pida.</p>
-<h2 id="s-3">Comprueba tu PC</h2>
+<h2 id="s-6">Comprueba tu PC</h2>
 <ol>
 <li>Abre <strong>Seguridad de Windows &gt; Seguridad del dispositivo</strong> y mira <strong>Arranque seguro</strong>. La aplicación puede mostrar el estado de los certificados.</li>
 <li>Para ver si Arranque seguro está activado, pulsa <strong>Windows + R</strong>, escribe <code>msinfo32</code> y busca <strong>Estado de arranque seguro</strong>.</li>
@@ -56,7 +68,10 @@
 <p>Esta imagen es de un PC de prueba virtual con Arranque seguro desactivado (en inglés, Secure Boot State: Off). En ese PC, <strong>Seguridad del dispositivo</strong> no mostraba ningún apartado de Arranque seguro. Si no lo encuentras en el tuyo, míralo en <code>msinfo32</code>.</p>
 <div class="result"><strong>Deberías ver</strong><p>Deberías ver el estado Activado y ningún aviso sobre certificados en Seguridad de Windows.</p></div>
 <p>Un check verde por sí solo no demuestra que los certificados nuevos estén instalados, así que lee el texto que lo acompaña. No cierres un aviso sin leerlo.</p>
-<h2 id="s-4">Si la actualización no llega</h2>
+<h2 id="s-7">Si Arranque seguro está desactivado</h2>
+<p>No corras a activarlo. Microsoft recomienda preguntar antes al fabricante del PC cuándo incluirá su firmware los certificados nuevos. En algunos equipos, sobre todo los más viejos o los que tienen un segundo sistema como Linux, un cambio repentino puede impedir el arranque.</p>
+<p>Si tu PC vino con Windows 11, lo normal es que Arranque seguro ya esté activado. Si no lo está, probablemente alguien tuvo un motivo. Averígualo antes de cambiarlo.</p>
+<h2 id="s-8">Si la actualización no llega</h2>
 <p>Algunos equipos necesitan una actualización de firmware del fabricante antes de poder aplicar los certificados nuevos.</p>
 <ol>
 <li>Ejecuta Windows Update y reinicia.</li>
@@ -64,13 +79,19 @@
 <li>Vuelve a ejecutar Windows Update.</li>
 </ol>
 <div class="warn"><strong>Cuidado</strong><p>Antes de actualizar el firmware, localiza y apunta tu clave de recuperación de BitLocker. Un cambio de firmware puede hacer que Windows la pida. En casa suele estar en tu cuenta de Microsoft.</p></div>
-<h2 id="s-5">Qué no hacer</h2>
+<h2 id="s-9">Si el PC pide una clave o no arranca</h2>
+<p>Es poco frecuente, pero Microsoft menciona los dos casos, así que conviene conocerlos.</p>
+<p><strong>Una pantalla azul pide la clave de BitLocker.</strong> Tu PC ha notado un cambio en el arranque y quiere asegurarse de que eres tú. No es un virus. Abre en el móvil <code>account.microsoft.com/devices/recoverykey</code>, busca la clave de 48 cifras y escríbela. Windows arranca entonces con normalidad.</p>
+<p><strong>El PC no arranca después del cambio.</strong> Las instrucciones de Microsoft son entrar en la configuración del firmware, desactivar Arranque seguro por el momento e iniciar Windows. Después, instala la actualización de firmware del fabricante y vuelve a activar Arranque seguro. Si esos menús no te dan confianza, pide ayuda en una tienda o a alguien que los conozca.</p>
+<h2 id="s-10">Qué no hacer</h2>
 <ul>
 <li>No desactives el Arranque seguro para quitar un aviso. Pierdes la protección.</li>
 <li>No descargues herramientas de certificados de webs desconocidas.</li>
 <li>No creas llamadas ni ventanas que ofrezcan renovar tu certificado a cambio de dinero. Es una estafa.</li>
 </ul>
-<h2 id="s-6">PCs antiguos</h2>
+<h2 id="s-11">¿Y Windows 10?</h2>
+<p>Windows 10 también puede recibir los certificados nuevos, pero solo mientras reciba actualizaciones de seguridad. El soporte terminó en octubre de 2025, así que necesitas el programa de actualizaciones de seguridad ampliadas. Nuestro artículo sobre <a href="/es/articles/windows-10-after-end-of-support.html">Windows 10 después del fin del soporte</a> explica quién puede inscribirse y cuánto cuesta.</p>
+<h2 id="s-12">PCs antiguos</h2>
 <p>Un ordenador muy viejo quizá nunca reciba el firmware que necesita. Seguirá funcionando, pero es una razón más para planear su relevo, sobre todo si además usa un Windows sin soporte.</p></div>
 <aside class="proof"><h2>Fuentes</h2><ul><li><a href="https://support.microsoft.com/help/5062711">Microsoft Support: dispositivos Windows con actualizaciones gestionadas por Microsoft</a></li><li><a href="https://support.microsoft.com/help/5079373">Microsoft Support: cuándo caducan los certificados de Arranque seguro</a></li></ul></aside>
 <section class="related"><h2>Más artículos</h2><ul class="cards"><li><time datetime="2026-12-29">29 de diciembre de 2026</time><a href="/es/articles/eu-replaceable-batteries-2027.html">Baterías reemplazables en la UE desde 2027: qué cambia</a><span>Desde el 18 de febrero de 2027, casi todo aparato nuevo vendido en la UE tendrá una batería que puedas cambiar tú. Los móviles siguen otra norma. Te lo explicamos.</span></li><li><time datetime="2026-12-29">29 de diciembre de 2026</time><a href="/es/articles/ai-voice-cloning-family-scams.html">Estafas con voz clonada por IA: ¿es de verdad tu familia?</a><span>Con un audio corto pueden copiar la voz de un familiar y llamarte para pedir dinero. Cómo funciona la estafa, qué decir por teléfono y cómo acordar una palabra clave.</span></li></ul></section>

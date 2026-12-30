@@ -39,10 +39,16 @@
 <article>
 <header><p class="crumb"><a href="/es/">Arreglos prácticos para problemas de informática</a> / <a href="/es/articles/">Artículos</a></p>
 <h1>Actualización de Windows 11 de diciembre de 2026: qué cambia y qué vigilar</h1>
-<dl class="facts"><div><dt>Publicado</dt><dd><time datetime="2026-12-08">8 de diciembre de 2026</time></dd></div><div><dt>Actualizado</dt><dd><time datetime="2026-12-29">29 de diciembre de 2026</time></dd></div><div><dt>Lectura</dt><dd>3 min</dd></div></dl><div class="actions"><button type="button" data-print>Imprimir</button><button type="button" data-share>Copiar enlace</button></div></header>
-<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">En este artículo</h2><ul><li><a href="#s-1">Qué cambia</a></li><li><a href="#s-2">Problemas conocidos</a></li><li><a href="#s-3">Qué hacer ahora</a></li><li><a href="#s-4">Qué esperar</a></li></ul></nav>
+<dl class="facts"><div><dt>Publicado</dt><dd><time datetime="2026-12-08">8 de diciembre de 2026</time></dd></div><div><dt>Actualizado</dt><dd><time datetime="2026-12-29">29 de diciembre de 2026</time></dd></div><div><dt>Lectura</dt><dd>5 min</dd></div></dl><div class="actions"><button type="button" data-print>Imprimir</button><button type="button" data-share>Copiar enlace</button></div></header>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">En este artículo</h2><ul><li><a href="#s-1">En pocas palabras</a></li><li><a href="#s-2">Qué cambia</a></li><li><a href="#s-3">Problemas conocidos</a></li><li><a href="#s-4">¿Instalarla hoy o esperar?</a></li><li><a href="#s-5">Qué hacer ahora</a></li><li><a href="#s-6">¿Cuánto tarda?</a></li><li><a href="#s-7">Cómo leer el historial de actualizaciones</a></li><li><a href="#s-8">Si la actualización te da problemas</a></li><li><a href="#s-9">Qué esperar</a></li></ul></nav>
 <div class="prose"><p>Microsoft publicó <strong>KB5135566</strong> el 8 de diciembre de 2026. Es la actualización mensual de seguridad para Windows 11 versiones 24H2, 25H2 y 26H2. La versión 26H1 recibe las mismas correcciones de diciembre con KB5135564.</p>
-<h2 id="s-1">Qué cambia</h2>
+<h2 id="s-1">En pocas palabras</h2>
+<ul>
+<li>Instálala. Es una actualización de seguridad y Microsoft solo reconoce unos pocos problemas.</li>
+<li>Después, comprueba que de verdad está instalada. En nuestro PC de prueba, el primer intento no terminó.</li>
+<li>Si tu PC tiene un problema de la lista de abajo, busca la solución antes de quitar la actualización.</li>
+</ul>
+<h2 id="s-2">Qué cambia</h2>
 <ul>
 <li><strong>Correcciones de seguridad.</strong> Las correcciones están detalladas en la <a href="https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec">Guía de actualizaciones de seguridad</a> de Microsoft. Son lo más importante de la actualización, así que instálala pronto.</li>
 <li><strong>Secure Boot.</strong> Los certificados antiguos de Secure Boot empezaron a caducar en 2026. Esta actualización ayuda a Windows Update a detectar los PCs preparados para los certificados nuevos. Un PC sin los certificados nuevos arranca igual y recibe las actualizaciones normales.</li>
@@ -51,14 +57,18 @@
 <li><strong>PowerShell.</strong> Seguridad más estricta en las sesiones remotas restringidas. Los scripts que ejecutan dos comandos seguidos en la misma sesión remota pueden fallar con el mensaje «Creation of nested pipelines is not supported». Recoge la salida del primer comando antes de lanzar el siguiente, o usa otra sesión.</li>
 <li><strong>Números de compilación.</strong> La revisión de compilación ahora tiene cinco cifras. Las herramientas o directivas que esperan un máximo de 9999 pueden no funcionar como antes.</li>
 </ul>
-<h2 id="s-2">Problemas conocidos</h2>
+<h2 id="s-3">Problemas conocidos</h2>
 <ul>
 <li><strong>Llamadas por Bluetooth.</strong> Phone Link no podía hacer llamadas en algunos PCs. Lo corrigen las actualizaciones publicadas desde el 11 de diciembre de 2026, como KB5143899. Si instalaste una de ellas, no necesitas ninguna solución alternativa.</li>
 <li><strong>Autodesk Desktop Connector.</strong> Algunos archivos sincronizados pueden quedar ilegibles en Revit y otras aplicaciones. Microsoft ofrece una solución para organizaciones a través de Microsoft Support para empresas.</li>
 <li><strong>Error de instalación 0x800f081f.</strong> Algunos PCs fallan cerca del 99 %. Windows suele repararse solo y volver a intentarlo. Si no lo hace, sigue los pasos de abajo.</li>
 <li><strong>Velocidad de CPU en el Administrador de tareas.</strong> Algunos equipos 24H2 Enterprise y Education muestran una velocidad de CPU incorrecta. Microsoft dice que solo afecta a lo que se muestra, no al rendimiento.</li>
 </ul>
-<h2 id="s-3">Qué hacer ahora</h2>
+<h2 id="s-4">¿Instalarla hoy o esperar?</h2>
+<p>En casi todos los PC de casa, lo mejor es instalarla ya. Los problemas conocidos afectan a unos pocos casos, y los agujeros de seguridad, a todo el mundo. Cuando sale una actualización, los atacantes pueden estudiar qué repara.</p>
+<p>Esperar unos días tiene sentido en dos casos. El primero es un PC de trabajo con Autodesk Desktop Connector: pregunta al departamento de informática. El segundo es un día en el que no te puedes permitir un reinicio largo, por ejemplo antes de un examen o un viaje.</p>
+<p>Si necesitas esos días, no desactives las actualizaciones. Abre <strong>Configuración &gt; Windows Update</strong> y usa <strong>Pausar actualizaciones</strong>. Windows te deja elegir una fecha y después vuelve a empezar solo.</p>
+<h2 id="s-5">Qué hacer ahora</h2>
 <ol>
 <li>Abre <strong>Configuración &gt; Windows Update</strong> y pulsa <strong>Buscar actualizaciones</strong>. Reinicia cuando Windows lo pida.</li>
 <li>Abre <strong>Configuración &gt; Sistema &gt; Acerca de</strong> y compara la compilación del sistema con esta lista: 26100.10248 para 24H2, 26200.10248 para 25H2 y 26300.10248 para 26H2.</li>
@@ -70,7 +80,25 @@
 <li>Si la instalación falla con 0x800f081f, espera a la reparación automática. Si no pasa nada, ve a <strong>Configuración &gt; Sistema &gt; Recuperación</strong> y pulsa <strong>Reinstalar ahora</strong> en <strong>Solucionar problemas con Windows Update</strong>. Tus aplicaciones, archivos y ajustes se conservan.</li>
 </ol>
 <div class="warn"><strong>Cuidado</strong><p>Guarda tu trabajo y cierra los archivos antes de reiniciar.</p></div>
-<h2 id="s-4">Qué esperar</h2>
+<h2 id="s-6">¿Cuánto tarda?</h2>
+<p>Depende sobre todo del disco. En nuestro PC de prueba, una máquina virtual con disco duro mecánico y 4 GB de memoria, la instalación seguía trabajando después de 2 horas y 40 minutos. Un PC con SSD suele necesitar mucho menos.</p>
+<p>Empieza cuando no necesites el ordenador, conecta el portátil al cargador y no lo apagues mientras Windows diga que está trabajando en las actualizaciones. Si no cambia nada en varias horas, sigue nuestra guía sobre <a href="/es/windows/windows-update-stuck.html">Windows Update atascado</a>.</p>
+<h2 id="s-7">Cómo leer el historial de actualizaciones</h2>
+<p>Windows guarda una lista de todo lo que instala. Es la forma más rápida de saber si ya la tienes.</p>
+<ol>
+<li>Abre <strong>Configuración &gt; Windows Update &gt; Historial de actualizaciones</strong>.</li>
+<li>En <strong>Actualizaciones de calidad</strong>, busca KB5135566 o una posterior, como KB5143899. Cada actualización mensual incluye las anteriores, así que basta con la última.</li>
+<li>Si pone que la instalación falló, apunta el código de error. Es lo que necesitas para buscar ayuda.</li>
+</ol>
+<h2 id="s-8">Si la actualización te da problemas</h2>
+<p>Primero reinicia el PC una vez más. Muchos fallos pequeños acaban ahí. Si no, puedes quitarla:</p>
+<ol>
+<li>Abre <strong>Configuración &gt; Windows Update &gt; Historial de actualizaciones &gt; Desinstalar actualizaciones</strong>.</li>
+<li>Busca la actualización por su número KB, pulsa <strong>Desinstalar</strong> y reinicia.</li>
+<li>Pausa las actualizaciones una semana, para que Windows no la instale otra vez enseguida. Después vuelve a intentarlo.</li>
+</ol>
+<div class="warn"><strong>Cuidado</strong><p>Quitar una actualización de seguridad abre los agujeros que cerraba. Hazlo solo por un problema real y durante el menor tiempo posible.</p></div>
+<h2 id="s-9">Qué esperar</h2>
 <p>Microsoft indica que no habrá una actualización opcional en la segunda mitad de diciembre, por las fiestas. Las actualizaciones mensuales normales vuelven en enero de 2027.</p>
 <p>Las actualizaciones mensuales cierran agujeros de seguridad. Un PC que se queda semanas atrás sigue expuesto a ataques conocidos. Busca actualizaciones al menos una vez por semana y no desactives Windows Update.</p></div>
 <aside class="proof"><h2>Fuentes</h2><ul><li><a href="https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update">Microsoft Support: notas de la versión KB5135566</a></li><li><a href="https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec">Guía de actualizaciones de seguridad de Microsoft, diciembre de 2026</a></li></ul></aside>

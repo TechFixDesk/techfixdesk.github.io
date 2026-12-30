@@ -21,7 +21,7 @@
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
 <script src="/assets/site.js?v=13" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Lock down your home Wi-Fi in 20 minutes", "description": "Your router is the front door of your home network. Seven settings that make it much harder to break into.", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "mainEntityOfPage": "https://techfixdesk.github.io/articles/secure-your-home-wifi.html", "author": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io/about.html"}, "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Lock down your home Wi-Fi in 20 minutes", "description": "Your router is the front door of your home network. Seven settings that make it much harder to break into.", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-29", "mainEntityOfPage": "https://techfixdesk.github.io/articles/secure-your-home-wifi.html", "author": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io/about.html"}, "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Practical IT fixes", "item": "https://techfixdesk.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://techfixdesk.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "Lock down your home Wi-Fi in 20 minutes", "item": "https://techfixdesk.github.io/articles/secure-your-home-wifi.html"}]}</script>
 </head>
 <body class="c-articles">
@@ -39,10 +39,19 @@
 <article>
 <header><p class="crumb"><a href="/">Practical IT fixes</a> / <a href="/articles/">Articles</a></p>
 <h1>Lock down your home Wi-Fi in 20 minutes</h1>
-<dl class="facts"><div><dt>Published</dt><dd><time datetime="2026-12-28">28 December 2026</time></dd></div><div><dt>Reading time</dt><dd>2 min</dd></div></dl><div class="actions"><button type="button" data-print>Print</button><button type="button" data-share>Copy link</button></div></header>
-<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">In this article</h2><ul><li><a href="#s-1">Get into the router</a></li><li><a href="#s-2">Seven settings to check</a></li><li><a href="#s-3">Check who is connected</a></li><li><a href="#s-4">When to replace the router</a></li><li><a href="#s-5">After you finish</a></li></ul></nav>
+<dl class="facts"><div><dt>Published</dt><dd><time datetime="2026-12-28">28 December 2026</time></dd></div><div><dt>Updated</dt><dd><time datetime="2026-12-29">29 December 2026</time></dd></div><div><dt>Reading time</dt><dd>5 min</dd></div></dl><div class="actions"><button type="button" data-print>Print</button><button type="button" data-share>Copy link</button></div></header>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">In this article</h2><ul><li><a href="#s-1">The short version</a></li><li><a href="#s-2">What can really happen?</a></li><li><a href="#s-3">Get into the router</a></li><li><a href="#s-4">Seven settings to check</a></li><li><a href="#s-5">Which encryption should you choose?</a></li><li><a href="#s-6">Three extra steps, if you have ten more minutes</a></li><li><a href="#s-7">Check who is connected</a></li><li><a href="#s-8">What happens after you change the Wi-Fi password</a></li><li><a href="#s-9">If the router belongs to your internet company</a></li><li><a href="#s-10">When to replace the router</a></li><li><a href="#s-11">Repeat it twice a year</a></li><li><a href="#s-12">After you finish</a></li></ul></nav>
 <div class="prose"><p>Your phone and computer get updates and attention. The router sits behind a sofa for years, running the same settings it left the factory with, while every device in the house talks through it. Twenty minutes of care go a long way.</p>
-<h2 id="s-1">Get into the router</h2>
+<h2 id="s-1">The short version</h2>
+<ul>
+<li>Change the router's own password. It is the most important step.</li>
+<li>Update it, use WPA3 or WPA2, and switch off WPS.</li>
+<li>Put visitors and smart gadgets on the guest network.</li>
+</ul>
+<h2 id="s-2">What can really happen?</h2>
+<p>Nobody is likely to park outside your house to read your email. The usual attacks are automatic. Programs search the internet all day for routers with a factory password or an old hole. A router that they take over can send you to fake websites, attack other people or let someone reach the devices in your home.</p>
+<p>That is good news, in a way. You do not have to beat an expert. You only have to stop being the easy one.</p>
+<h2 id="s-3">Get into the router</h2>
 <ol>
 <li>On a Windows PC connected to your network, open Command Prompt and type <code>ipconfig</code>.</li>
 <li>Find <strong>Default Gateway</strong>. It is usually something like 192.168.1.1.</li>
@@ -53,7 +62,7 @@
 <li>Type that number into your browser and sign in. The first login is often printed on a label on the router.</li>
 </ol>
 <div class="warn"><strong>Careful</strong><p>Before you change anything, take a photo of the current settings. Some internet providers need specific values to connect you.</p></div>
-<h2 id="s-2">Seven settings to check</h2>
+<h2 id="s-4">Seven settings to check</h2>
 <ul>
 <li><strong>Admin password.</strong> Replace the factory one with a long, unique password. It is different from your Wi-Fi password.</li>
 <li><strong>Firmware.</strong> Install the latest version, and turn on automatic updates if offered.</li>
@@ -63,14 +72,31 @@
 <li><strong>Remote management.</strong> Switch it off unless you really use it.</li>
 <li><strong>Guest network.</strong> Put visitors, and gadgets such as cameras, plugs and TVs, on it. If one gadget is hacked, your computers are not next to it.</li>
 </ul>
-<h2 id="s-3">Check who is connected</h2>
+<h2 id="s-5">Which encryption should you choose?</h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Option in the menu</th><th scope="col">Use it?</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">WPA3-Personal</th><td>Yes, if all your devices connect</td><td>The strongest for homes</td></tr><tr><th scope="row">WPA2/WPA3 mixed</th><td>Yes, a good compromise</td><td>New devices use WPA3, old ones WPA2</td></tr><tr><th scope="row">WPA2-Personal (AES)</th><td>Yes, if there is no WPA3</td><td>Still good with a long password</td></tr><tr><th scope="row">WPA or TKIP</th><td>No</td><td>Old and weak</td></tr><tr><th scope="row">WEP or open</th><td>Never</td><td>Anyone nearby can get in</td></tr></tbody></table></div>
+<p>And why switch off WPS? The US agency CISA explains that its eight-digit PIN has a design flaw. The router reveals when the first half is right, so a program needs far fewer attempts to guess it.</p>
+<h2 id="s-6">Three extra steps, if you have ten more minutes</h2>
+<ul>
+<li><strong>Change the network name.</strong> The factory name often shows the make or model, which helps an attacker. Do not use your surname or flat number.</li>
+<li><strong>Switch off UPnP</strong> if you do not need it. It lets devices open doors in your router by themselves, and malware can use it too. Some games and consoles need it, so test them afterwards.</li>
+<li><strong>Switch off the Wi-Fi when you travel</strong>, unless you have cameras or an alarm that depend on it.</li>
+</ul>
+<h2 id="s-7">Check who is connected</h2>
 <p>The router shows a list of connected devices. Give yours clear names. If you see one that you cannot identify, change the Wi-Fi password and reconnect your own devices.</p>
 <div class="result"><strong>What you should see</strong><p>Every device in the list is one you recognise.</p></div>
-<h2 id="s-4">When to replace the router</h2>
+<h2 id="s-8">What happens after you change the Wi-Fi password</h2>
+<p>Every device loses the connection until you type the new one. Plan for it: do it when nobody is in a video call, and make a list of the forgotten ones, such as the printer, the TV, the doorbell and the smart plugs.</p>
+<p>If you would rather avoid that work, there is a trick. Change only the router's admin password today, and leave the Wi-Fi password for a weekend. But if a neighbour or an old flatmate knows it, change it now.</p>
+<p>If a device refuses to come back, see our guides to <a href="/wifi/wifi-keeps-disconnecting-windows-11.html">Wi-Fi that keeps disconnecting</a> and <a href="/wifi/connected-no-internet.html">connected, but no internet</a>.</p>
+<h2 id="s-9">If the router belongs to your internet company</h2>
+<p>You can still change the Wi-Fi name, both passwords and the guest network in most cases, often from the company's app. Some options, such as the firmware, may be hidden, because the company looks after them. Ask support two questions: "Do you update my router automatically?" and "Is remote access switched on?"</p>
+<h2 id="s-10">When to replace the router</h2>
 <p>If the manufacturer no longer publishes updates, its flaws stay open. Check the model on the maker's website. A router that is past support is worth replacing even if it still works.</p>
-<h2 id="s-5">After you finish</h2>
+<h2 id="s-11">Repeat it twice a year</h2>
+<p>Put a reminder in your calendar, for example when the clocks change. It takes five minutes: look for a firmware update, look at the list of devices, and check that WPS and remote management are still off. Some updates bring the factory settings back.</p>
+<h2 id="s-12">After you finish</h2>
 <p>Save your new passwords in your password manager. If you lose the admin password, a factory reset brings the router back, but you will need to configure your connection again.</p></div>
-<aside class="proof"><h2>Sources</h2><ul><li><a href="https://www.cisa.gov/tips/st15-002">CISA: home network security</a></li><li><a href="https://www.cisa.gov/news-events/alerts/2015/12/15/securing-home-and-small-business-routers">CISA: securing home and small business routers</a></li></ul></aside>
+<aside class="proof"><h2>Sources</h2><ul><li><a href="https://www.cisa.gov/news-events/alerts/2015/12/15/securing-home-and-small-business-routers">CISA: securing home and small business routers</a></li><li><a href="https://www.cisa.gov/news-events/news/home-network-security">CISA: home network security</a></li></ul></aside>
 <section class="related"><h2>More articles</h2><ul class="cards"><li><time datetime="2026-12-29">29 December 2026</time><a href="/articles/eu-replaceable-batteries-2027.html">EU battery rules from February 2027: what changes for you</a><span>From 18 February 2027, most new gadgets sold in the EU need a battery you can replace yourself. Phones follow a different rule. What it means for buyers.</span></li><li><time datetime="2026-12-29">29 December 2026</time><a href="/articles/ai-voice-cloning-family-scams.html">AI voice cloning scams: how to check it is really your family</a><span>Scammers can copy a relative&#x27;s voice from a short clip and call you asking for money. How the scam works, what to say on the phone, and how to set a family code word.</span></li></ul></section>
 </article></div>
 </main>

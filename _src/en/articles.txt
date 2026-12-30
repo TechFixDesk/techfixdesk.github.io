@@ -8,6 +8,11 @@ src: Microsoft Security Update Guide, December 2026|https://msrc.microsoft.com/u
 
 Microsoft released **KB5135566** on 8 December 2026. It is the monthly security update for Windows 11 versions 24H2, 25H2 and 26H2. Version 26H1 gets the same December fixes under KB5135564.
 
+== The short version
+- Install it. It is a security update, and Microsoft lists only a few known problems.
+- Afterwards, check that it really is installed. On our test PC, the first attempt did not finish.
+- If your PC shows a problem from the list below, look for the fix before you remove the update.
+
 == What the update changes
 - **Security fixes.** The fixes are listed in Microsoft's [Security Update Guide](https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec). Security fixes matter most, so install this update soon.
 - **Secure Boot.** Older Secure Boot certificates began expiring in 2026. This update helps Windows Update find the PCs that are ready for the newer certificates. A PC without the new certificates still starts and receives normal updates.
@@ -22,6 +27,13 @@ Microsoft released **KB5135566** on 8 December 2026. It is the monthly security 
 - **Install error 0x800f081f.** Some PCs fail near 99 %. Windows usually repairs itself and tries again. If it does not, follow the steps below.
 - **CPU speed in Task Manager.** Some 24H2 Enterprise and Education devices show the wrong CPU speed. Microsoft says this affects only the display, not performance.
 
+== Should you install it today or wait?
+For most home PCs, installing now is the better choice. The known problems touch a few situations, while the security holes affect everybody. Once an update is out, attackers can study what it repairs.
+
+Waiting a few days makes sense in two cases. The first is a work PC with Autodesk Desktop Connector: ask your IT department. The second is a day when you cannot afford a long restart, for example before an exam or a trip.
+
+If you need those days, do not switch updates off. Open **Settings > Windows Update** and use **Pause updates**. Windows lets you pick a date and starts again by itself afterwards.
+
 == What to do now
 1. Open **Settings > Windows Update** and select **Check for updates**. Restart when Windows asks.
 2. Open **Settings > System > About** and compare the OS build with this list: 26100.10248 for 24H2, 26200.10248 for 25H2, 26300.10248 for 26H2.
@@ -32,6 +44,27 @@ Quick way to see it: press **Windows + R**, type `winver` and press Enter. We di
 
 ! Save your open work and close your files before you restart.
 
+== How long does it take?
+It depends mostly on your disk. On our test PC, a virtual machine with a mechanical hard drive and 4 GB of memory, the installation was still working after 2 hours and 40 minutes. A PC with an SSD normally needs far less.
+
+Start it when you do not need the computer, connect a laptop to its charger, and do not switch off while Windows says that it is working on updates. If nothing at all has changed for several hours, follow our guide to a [Windows Update that gets stuck](/windows/windows-update-stuck.html).
+
+== How to read the update history
+Windows keeps a list of everything it installs. It is the quickest way to answer the question "did I get it?"
+
+1. Open **Settings > Windows Update > Update history**.
+2. Look under **Quality Updates** for KB5135566, or for a later one such as KB5143899. Each monthly update contains the earlier ones, so you only need the latest.
+3. If the entry says that the installation failed, note the error code. It is what you need to search for help.
+
+== If the update causes a problem
+First restart the PC once more. Many small problems after an update end there. If not, you can remove it:
+
+1. Open **Settings > Windows Update > Update history > Uninstall updates**.
+2. Find the update by its KB number, select **Uninstall** and restart.
+3. Pause updates for a week, so that Windows does not install it again at once. Then try again.
+
+! Removing a security update opens the holes that it closed. Do it only for a real problem, and only for as short a time as you can.
+
 == What to expect next
 Microsoft says there will be no non-security preview update in the second half of December, because of the holidays. Normal monthly updates return in January 2027.
 
@@ -41,21 +74,68 @@ Monthly updates close security holes. A PC that stays weeks behind stays open to
 title: Classic Outlook will keep working until at least 2035
 desc: Microsoft has extended support for classic Outlook for Windows and dropped its planned automatic switch to the new Outlook. What it means for you.
 date: 2026-12-16
+updated: 2026-12-29
 src: PCWorld: Microsoft backs down, classic Outlook will remain in use until 2035|https://www.pcworld.com/article/3316348/microsoft-backs-down-classic-outlook-will-remain-in-use-until-2035.html
 src: Thurrott: Microsoft Extends Support for Classic Outlook for Windows Until 2035|https://thurrott.com/windows/345037/microsoft-extends-support-for-classic-outlook-for-windows-until-2035
 src: Office Watch: Classic Outlook support extended to 2035, but not for everyone|https://office-watch.com/2026/classic-outlook-support-2035/
+src: Microsoft Support: new Outlook and classic Outlook compared|https://support.microsoft.com/en-us/outlook/getstarted/feature-comparison-between-new-outlook-and-classic-outlook
 
 Microsoft has extended support for **classic Outlook for Windows** to at least 2035. Earlier plans ended support in 2029. Microsoft told administrators on 16 December 2026, and several technology sites reported it the same week.
 
+== The short version
+- If you have Outlook through a business subscription, you can keep classic Outlook for years.
+- If you have a home subscription, nothing changes today, but Microsoft has not promised you 2035.
+- If you bought Outlook 2024 once, its end date is still October 2029. Outlook 2021 is already out of support.
+
 == What changed
 - **Support until at least 2035.** Microsoft ties this date to on-premises Exchange Server, which it supports until at least the end of 2035. "At least" is a minimum. It is not a shutdown date.
-- **No forced switch.** Microsoft had planned an automatic move to the new Outlook for March 2027. That move is dropped. Each organisation now chooses when to switch.
+- **No forced switch.** Microsoft had planned an automatic move to the new Outlook for March 2027. That move is dropped, and large organisations choose when to switch. In the Business Standard and Premium plans, a gradual switch has been running since January 2025, but you can go back to classic Outlook.
 - **Two versions side by side.** From January 2027, a button lets administrators open the new Outlook next to classic Outlook, without closing the other one.
 
 == Does it apply to home users?
 The reports describe classic Outlook that comes with Microsoft 365 Apps for business. Microsoft has not clearly said the same for Microsoft 365 Personal and Family. Until it does, treat 2035 as a business commitment.
 
 Standalone versions follow their own dates. According to reports, Outlook 2024 is listed for support end on 9 October 2029. Microsoft's public pages may lag behind this news, so some pages may still show 2029.
+
+== Your version and its date
+This is the situation as Office Watch describes it, based on Microsoft's notice MC1594989 of 16 December 2026.
+
+| Your Outlook | Support for classic Outlook |
+| Microsoft 365 Apps for enterprise | At least until 2035 |
+| Microsoft 365 Business Standard and Premium | At least until 2035 |
+| Microsoft 365 Personal and Family | Microsoft has not said |
+| Outlook 2024, bought once | Until 9 October 2029 |
+| Outlook 2021 | Ended on 13 October 2026 |
+| Outlook 2016 and 2019 | Ended on 14 October 2025 |
+
+If you are on one of the last two rows, the 2035 news does not help you. Outlook still opens, but it no longer gets security fixes, and email is a favourite way in for attackers. Plan a move.
+
+== Why people hold on to classic Outlook
+The new Outlook is lighter and looks more modern. For simple email and a calendar, many people will be happy with it. But Microsoft's own comparison page still shows gaps:
+
+- **COM add-ins and VBA macros** do not work. Many companies have built daily tasks on them.
+- **PST files**, the archives where Outlook stores old mail, are only partly supported.
+- **Working offline** is only partly supported too. This matters on trains, on planes and with a poor connection.
+
+There is also a technical reason for the year 2035. Companies that run their own mail server use Exchange Server, and the new Outlook does not fully support it. Microsoft has lined up both dates.
+
+== Try the new one without losing the old one
+You do not have to choose. Both are separate programs, and they can live on the same PC.
+
+1. Open the Start menu and type **Outlook**. If both are installed, you see **Outlook** (the new one) and **Outlook (classic)**.
+2. Right-click each one and select **Pin to taskbar**.
+3. Use the new one for a week with your real email. Write down what you miss.
+4. Go to **Settings > Apps > Default apps** and choose which of the two opens email links.
+
+If the new one does everything you need, move calmly. If not, you have lost nothing.
+
+== Before you change anything, protect your archive
+Mail that lives only in a PST file exists only on your PC. If the disk fails, it is gone. Close Outlook, look for files that end in `.pst` (often in **Documents > Outlook Files**) and copy them to an external drive. Our article on the [3-2-1 backup](/articles/back-up-your-files-3-2-1.html) shows a simple routine.
+
+If classic Outlook gives you trouble today, changing program is not the first step. Try our guide to [Outlook stuck on connecting](/microsoft-365/outlook-stuck-connecting.html).
+
+== What could still change
+"At least 2035" is a minimum, and Microsoft still wants everybody on the new Outlook one day. It has promised organisations at least 12 months' notice before the final step, in which nobody can go back. No date has been set. Until early January 2027, some Microsoft pages may also show the old year, 2029.
 
 == What to do now
 - If classic Outlook works for you, you do not need to change anything.
@@ -68,10 +148,25 @@ Standalone versions follow their own dates. According to reports, Outlook 2024 i
 title: Fake tech support calls: how to spot them and what to do
 desc: Someone says your PC has a virus and asks for remote access or a payment. Learn the warning signs and the steps to take if you already gave access.
 date: 2026-12-27
-src: Microsoft Support: report a scam|https://support.microsoft.com
-src: Federal Trade Commission: consumer advice|https://consumer.ftc.gov/
+updated: 2026-12-29
+src: Microsoft Support: protect yourself from online scams and attacks|https://support.microsoft.com/en-us/support/protect-yourself-from-online-scams-and-attacks
+src: FTC: how to spot, avoid and report tech support scams|https://consumer.ftc.gov/articles/how-spot-avoid-and-report-tech-support-scams
+src: FTC: what to do if you were scammed|https://consumer.ftc.gov/articles/what-do-if-you-were-scammed
 
 Fake tech support scams are very common. The caller or the pop-up says your PC is infected, and offers to fix it for a fee. The goal is usually to get into your PC, your bank account or your passwords.
+
+== The short version
+- Microsoft does not call you out of the blue, and its real error messages never show a phone number.
+- Hang up or close the window. You do not owe the caller an explanation.
+- If you gave access, disconnect the PC from the internet first, and call your bank second.
+
+== How the trick works, step by step
+Almost every case follows the same script. If you know it, it loses its power.
+
+1. **The scare.** A call, a message or a loud full-screen warning says that something is wrong with your PC. The number on your phone may look genuine, because caller ID can be faked.
+2. **The access.** The "technician" asks you to install a remote tool, or to open Quick Assist and type in a code that they give you. These tools are legal and useful. The problem is who is on the other side.
+3. **The proof.** They open a normal Windows window full of warnings and say that these are viruses. Every healthy PC has entries like that.
+4. **The bill.** They ask for money in a form that is hard to get back: gift cards, a transfer, cryptocurrency or a payment app.
 
 == Warning signs
 - A call, an email or a pop-up asks you to phone a number because "your computer is infected."
@@ -81,6 +176,20 @@ Fake tech support scams are very common. The caller or the pop-up says your PC i
 - A full-screen warning with an alarm sound. Close it with **Alt+F4**, and do not call the number.
 
 Legitimate companies do not ask for gift cards and do not ask you to call a number from a pop-up.
+
+== Three newer versions of the same scam
+The US Federal Trade Commission (FTC) describes variations that catch careful people too.
+
+- **The fake renewal.** An email says that you were charged hundreds of dollars for an antivirus subscription and gives a number to cancel. If you have no such charge in your bank account, delete it.
+- **The refund that was "too much".** They pretend to refund you, claim that they sent too much, and beg you to return the difference. No money ever arrived.
+- **The false official.** The technician "discovers" a crime in your name and passes you to someone from the police or the government, who tells you to move your savings to protect them. No real official ever asks for that.
+
+== What they say, and what is true
+| They say | The truth |
+| "We detected a virus on your PC" | Microsoft does not make unsolicited support calls |
+| "Call this number now" | Real Microsoft warnings never include a phone number |
+| "Pay with a gift card" | No honest company takes gift cards for support |
+| "Do not tell your bank" | Your bank is the one that can stop the payment |
 
 == If you have not given access
 1. Do not call the number and do not follow their instructions.
@@ -97,6 +206,21 @@ On our test PC, the quick scan took 17 minutes and found no threats. You can kee
 4. Reconnect the PC and run a **Full scan** in Windows Security. Then remove any app you do not recognise in **Settings > Apps > Installed apps**.
 ? Windows Security finds no threats, and your bank shows no payments you do not recognise.
 
+== Should you reset the PC?
+If a stranger had control of your PC, a clean scan is good news, but not absolute proof. Microsoft suggests that you consider a reset, above all if strange messages keep appearing. It is the safest choice if you use that PC for banking.
+
+Copy your documents and photos first, but not the programs. The article on [erasing a PC](/articles/sell-or-give-away-windows-pc.html) shows where the reset is. If you will keep the PC, **Clean data** is not necessary.
+
+== How to get real help
+- Look up the phone number or website yourself, on the box, on the invoice or on the company's own site. Do not trust the first advert in a search. The FTC warns that scammers buy those too.
+- Ask someone you know, or go to a local shop.
+- For viruses, start with our guide to [removing malware](/security/remove-malware.html).
+
+== Protect the person who is most at risk
+Many victims are people who live alone and are polite on the phone. Talk about it before it happens. Agree on one sentence: "If someone calls about the computer, hang up and call me." Put your number on a note next to the screen.
+
+If it has already happened, do not blame them. Scammers do this for a living, and shame is what makes people hide it until it is too late to stop a payment.
+
 == Report it
 Tell your bank and report the call. In the United States, report the scam to the [Federal Trade Commission](https://reportfraud.ftc.gov/). Other countries have similar consumer and cybercrime services.
 
@@ -104,12 +228,18 @@ Tell your bank and report the call. In the United States, report the scam to the
 title: Still on Windows 10? What your options really are
 desc: Windows 10 support ended in October 2025. Extended Security Updates now run to 12 October 2027. How to enrol, what it covers, and how to plan the move.
 date: 2026-12-28
+updated: 2026-12-29
 src: Microsoft: Windows 10 Consumer Extended Security Updates|https://www.microsoft.com/en-us/windows/extended-security-updates
 src: Microsoft: Windows 11 system requirements|https://www.microsoft.com/windows/windows-11-specifications
 
 Your old PC still starts, your programs still open, and nothing looks broken. That is exactly why it is easy to forget that **Windows 10 reached end of support on 14 October 2025**. The computer keeps working, but without extra steps it no longer receives the fixes that close new security holes.
 
 The good news is that you are not forced to buy a new computer today. Microsoft offers **Extended Security Updates (ESU)** for home users, and the programme now runs until **12 October 2027**.
+
+== The short version
+- If your PC can run Windows 11, upgrade. It is free, and it is the long-term answer.
+- If it cannot, enrol in ESU today. It can cost nothing and gives you time until October 2027.
+- Doing neither is the only bad option, because the PC looks fine while new holes stay open.
 
 == What ESU gives you, and what it does not
 ESU delivers security updates rated critical or important through Windows Update. It does **not** bring new features, other kinds of fixes or technical support. Think of it as a safety net while you decide what to do next, not as a way to keep Windows 10 for ever.
@@ -134,12 +264,50 @@ One licence covers up to 10 devices on the same account. Options can differ by r
 3. Sign in with your Microsoft account if asked, and pick one of the three options.
 ? Windows Update shows that the device is enrolled in Extended Security Updates.
 
+== Questions people ask before they enrol
+**Am I too late?** No. You can enrol at any time until the programme ends. Microsoft says that your PC then receives all the critical and important updates released since October 2025. But until that day it is less protected, so there is nothing to gain by waiting.
+
+**Does everyone in the house need a licence?** Not for the same PC. Once one user enrols, the other users of that PC are covered. A second PC has to be enrolled separately, and you can use the same licence.
+
+**What about my child's PC?** A child account cannot enrol. Sign in on that PC with your own administrator account and enrol from there.
+
+**Can I still move to Windows 11 later?** Yes. ESU does not block the upgrade.
+
+**I use a local account. Is that a problem?** You will be asked to sign in with a Microsoft account to enrol. The licence is tied to it.
+
+== If the button does not appear
+Work through this list in order. The first two are the easiest to check.
+
+1. Press **Windows + R**, type `winver` and check that it says version **22H2**. Older versions cannot enrol.
+2. Install everything that Windows Update offers, restart, and look again.
+3. Check that your account is an administrator: **Settings > Accounts > Your info**.
+4. Think about whether the PC belongs to a company or school. If they manage it, they decide, and the home programme is not offered.
+
 == Can your PC move to Windows 11?
 The upgrade is free for PCs that meet the requirements. The main ones are a supported 64-bit processor, 4 GB of memory, 64 GB of storage and TPM 2.0, a small security chip that many computers already have but keep switched off. Microsoft's **PC Health Check** app tells you in a minute whether your PC qualifies, and why not if it does not.
 
 If the only problem is TPM, look in the computer's firmware settings for an option called TPM, PTT or fTPM. The names change between manufacturers.
 
 ! Back up your personal files before any upgrade or before changing firmware settings.
+
+== Your four options side by side
+| Option | Cost | Good if |
+| Upgrade to Windows 11 | Free | Your PC meets the requirements |
+| Stay with ESU until October 2027 | From nothing to US$30 | It does not, and you need time |
+| Buy another PC | High in 2027 | Yours is also slow or failing |
+| Install another system, such as Linux | Free | You only use the web, and you like to learn |
+
+Think twice before you pay for parts for a PC that will leave support in 2027. Our article on [SSD or RAM for an old PC](/articles/old-pc-ssd-or-ram-2027.html) helps you to decide. If you buy a used PC, ask the seller to show you Windows 11 running on it.
+
+== While you stay on Windows 10
+ESU covers Windows itself. It does not cover the rest, so a few habits matter more now:
+
+- Keep your browser up to date. It is the program that meets the most dangerous content.
+- Remove programs that you no longer use, above all old ones that get no updates.
+- Use a password manager and [two-step verification](/articles/strong-passwords-two-step.html).
+- Keep a copy of your files outside the PC.
+
+! Websites that promise to install Windows 11 on any PC, or sell ESU cheaply, are not Microsoft. Upgrade and enrol only from Windows Update or from microsoft.com.
 
 == A sensible plan for 2027
 If your PC qualifies, upgrade when you have a quiet weekend and a fresh backup. If it does not, enrol in ESU now and set money aside for a replacement before autumn 2027. Do not wait until the last month: that is when many other people will be doing the same thing.
@@ -148,10 +316,17 @@ If your PC qualifies, upgrade when you have a quiet weekend and a fresh backup. 
 title: Passkeys explained: sign in without a password
 desc: A passkey lets you sign in with your face, fingerprint or PIN. Why it resists phishing, where it is stored, and how to start without locking yourself out.
 date: 2026-12-28
+updated: 2026-12-29
 src: Microsoft Support: manage your saved passkeys|https://support.microsoft.com/accounts-billing/security/manage-your-saved-passkeys
 src: FIDO Alliance: passkeys|https://fidoalliance.org/passkeys/
+src: Microsoft Support: how to help keep your Microsoft account secure|https://support.microsoft.com/en-us/accounts-billing/manage/how-to-help-keep-your-microsoft-account-secure
 
 Passwords have a basic weakness: they are secrets that you must type into someone else's page. If the page is fake, the secret is gone. A **passkey** works differently, and that is why large services such as Google, Microsoft and Apple now offer it.
+
+== The short version
+- A passkey replaces the password. You sign in the same way you unlock your phone.
+- A fake website cannot steal it, because there is nothing to type.
+- Create a second one in another place before you rely on it. That is what protects you if you lose a device.
 
 == What actually happens
 When you create a passkey, your device makes two matching keys. The **public key** goes to the website. The **private key** stays on your device or in your password manager. To sign in, the site sends a puzzle that only your private key can answer. You approve it with your fingerprint, your face or your PIN.
@@ -160,6 +335,15 @@ Your fingerprint never leaves the device. It only unlocks the key.
 
 == Why phishing fails
 A passkey is tied to the real address of the website. A copy of your bank's page on a slightly different address cannot ask for it, however convincing it looks. There is also nothing to type, nothing to reuse and nothing that a data leak can expose and replay.
+
+== Compared with what you use today
+| Question | Password | Password and SMS code | Passkey |
+| Can a fake page steal it? | Yes | Yes, both | No |
+| Can it leak from the website? | Yes | The password can | No, the site only has the public key |
+| Do you have to remember it? | Yes | Yes | No |
+| What if you lose your phone? | No problem | You lose the codes | You need a second passkey or a recovery method |
+
+The last row is the honest price of passkeys. The answer is simple, but you have to do it in advance.
 
 == Where your passkeys live
 - **In the device.** Windows can save a passkey on the PC, protected by Windows Hello. It works on that computer.
@@ -178,10 +362,34 @@ You can also use your phone to sign in on another computer: the site shows a QR 
 
 ! Do not remove your other sign-in methods until you have a second way in. A lost or reset device can take its passkeys with it.
 
+== Do not lock yourself out
+Microsoft recommends keeping passkeys in **two different places**. If you lose one, the other still opens the door. Good pairs are:
+
+- your phone's password manager, and the Windows PC
+- a synced password manager, and a security key in a drawer
+- two security keys, one with you and one at home
+
+When you change phone or PC, check first where each passkey is kept. One in a synced manager appears on the new device as soon as you sign in to the manager. One saved only in the old device does not travel. In that case, create a new passkey on the new device while the old one still works, and only then delete the old one from the account.
+
 == Where to see them in Windows 11
 Open **Settings > Accounts > Passkeys** to view and delete passkeys saved on the PC. Passkeys kept in a synced manager are handled inside that manager. On a work or school computer your administrator may have switched the feature off.
 ~ passkeys-settings.png | Passkeys page in Windows 11 Settings asking to set up a Windows Hello PIN
 If you see the yellow notice in this picture, the PC has no Windows Hello PIN yet. Select **Set up** and create one first. Our test PC showed it, and Windows does not let you use passkeys on the device until you do.
+
+== When it does not work
+- **The QR code does nothing.** Signing in with your phone needs Bluetooth switched on in both devices, and both need internet. Bluetooth only checks that the phone is near. You do not have to pair them.
+- **Windows offers the wrong place to save.** Look for an option such as **Use another device** or **Change**, and pick the phone or the security key.
+- **The site does not find your passkey.** You may have created it in another browser or manager. Try the device where you made it.
+- **You share the PC.** Save passkeys only in your own Windows account, never in one that other people use.
+
+== Questions people ask
+**Is my face or fingerprint sent to the website?** No. The FIDO Alliance, which looks after the standard, says that biometric data stays on the device. The site only learns that the check was successful.
+
+**Is a PIN not weaker than a password?** The PIN works only on that one device. Someone on the other side of the world who knows it can do nothing without your PC in their hands.
+
+**Can I share a passkey with my family?** Some password managers allow it. For a shared account, it is often easier for each person to create their own, if the site accepts several.
+
+**Do I still need two-step verification?** On accounts where you use a passkey, it already does the work of both steps. Keep two-step verification for all the others.
 
 == Should you stop using passwords?
 Not yet. Many sites still do not offer passkeys. Use passkeys where you can, and keep long, unique passwords in a password manager for the rest.
@@ -190,10 +398,17 @@ Not yet. Many sites still do not offer passkeys. Use passkeys where you can, and
 title: The 3-2-1 backup: how not to lose your photos and documents
 desc: Disks fail, phones get stolen and ransomware exists. A simple rule protects your files, and it takes one afternoon to set up.
 date: 2026-12-28
+updated: 2026-12-29
 src: CISA: back up data|https://www.cisa.gov/back-business-data
-src: Microsoft Support|https://support.microsoft.com/windows
+src: Microsoft Support: back up and restore with File History|https://support.microsoft.com/en-us/windows/experience/backup-recovery/backup-and-restore-with-file-history
+src: Microsoft Support: restore your OneDrive files|https://support.microsoft.com/en-us/onedrive/restore-your-onedrive-files
 
 Ask anyone who has lost a phone full of family photos: the files you care about are usually the ones with no second copy. Hardware fails without warning, laptops get stolen, and ransomware locks files and asks for money. A backup turns all of these from a disaster into an annoying day.
+
+== The short version
+- Keep three copies, on two kinds of storage, with one copy away from home.
+- An external drive and a cloud service are enough for most families.
+- Unplug the drive when it finishes, and test the copy now and then.
 
 == The rule
 **3-2-1** is easy to remember:
@@ -203,8 +418,25 @@ Ask anyone who has lost a phone full of family photos: the files you care about 
 
 The third point is the one people skip. A backup drive on the same desk as the laptop will not survive a fire or a burglary.
 
+== What to copy first
+You do not need to save everything. Windows and your programs can be installed again. Your own files cannot.
+
+| Files | How hard to replace | Where to keep the copies |
+| Family photos and videos | Impossible | Drive and cloud |
+| Documents, contracts, tax papers | Very hard | Drive and cloud |
+| Work or school projects | Hard | Drive and cloud, more often |
+| Password manager and recovery codes | Very hard | Printed or exported, in a safe place |
+| Programs, films, games | Easy | No copy needed |
+
+For the size of the drive, look at how much your files take up today and buy at least double. That leaves room for older versions and for next year's photos.
+
 == Syncing is not the same as backup
 OneDrive, Google Drive and iCloud keep your files the same on every device. That is useful, but if you delete or damage a file, the change travels too. Cloud services keep deleted files and older versions for a limited time, so check how long yours does, and keep one copy that does not sync.
+
+== How long does the cloud keep what you delete?
+Less than people think. In a personal OneDrive account, you can restore deleted files for **30 days**. In a work or school account, it is 93 days, unless the administrator changed it. Microsoft 365 subscribers can also take the whole OneDrive back to any point in the last 30 days, which is very useful after ransomware.
+
+So if you delete a folder in June by accident and notice it in August, the cloud may no longer help. The external drive will.
 
 == Set it up in one afternoon
 1. Decide what matters: photos, documents, work files and anything you could not download again.
@@ -215,12 +447,32 @@ If **Turn on** is grey, as in this picture, Windows has not found a usable drive
 4. On your phone, check that photo backup is switched on and that it has finished.
 5. Unplug the external drive when the backup ends. A drive that is always connected can be encrypted by the same ransomware that hits your PC.
 
+== How to get a file back
+Practise this once, on a quiet day. With File History switched on and the drive connected:
+
+1. Open File Explorer and go to the folder where the file was.
+2. Right-click the folder and select **Restore previous versions**. In Windows 11 you may need **Show more options** first.
+3. Pick a date when the file still existed. Open it to check.
+4. Use the arrow next to **Restore** and choose **Restore to**, so that the old copy goes to a different folder.
+
+! The plain **Restore** button replaces the current version, and Microsoft warns that this cannot be undone. Restoring to another folder is safer.
+
+File History saves the folders in your libraries, such as Documents, Pictures, Videos, Music and the desktop. If you keep files elsewhere, for example in `C:\Projects`, add that folder to a library, or it will not be copied.
+
 == The step almost everybody forgets
 A backup that has never been restored is only a hope. Once every few months, open a few files from the backup drive and from the cloud.
 ? The files open correctly and are recent.
 
 == If ransomware strikes
 ! Disconnect the computer from the network and do not plug in your backup drive. Ask for help before doing anything else. Paying does not guarantee that you get your files back.
+
+== Three mistakes that cost people their files
+- **Moving instead of copying.** If you move photos to the external drive to make room, the drive holds the only copy. That is not a backup.
+- **Trusting one old drive.** Drives wear out. If yours is more than about five years old, clicks, or disappears now and then, buy a new one and copy everything today. Our guide to an [external drive that does not show up](/hardware/external-drive-not-showing.html) can help you to rescue it.
+- **Forgetting the phone.** For many people, the phone now holds more memories than the PC. Check the date of the last photo in your cloud account.
+
+== And if you have no money for a drive?
+Start with what you have. A USB stick with your documents and the free space of a cloud service already give you three copies of the most important files. A small backup today is better than a perfect one that you never get round to.
 
 == Make it a habit
 Pick a date you will remember, such as the first Sunday of the month. Plug in the drive, let it finish, unplug it. Ten minutes a month is a very small price for ten years of photos.
@@ -229,10 +481,17 @@ Pick a date you will remember, such as the first Sunday of the month. Plug in th
 title: Passwords that hold up: what the advice says now
 desc: Forget forced changes and strange symbols. Length, uniqueness, a password manager and two-step verification matter far more.
 date: 2026-12-28
+updated: 2026-12-29
 src: NIST SP 800-63B, authentication guidance|https://pages.nist.gov/800-63-4/sp800-63b/authenticators
 src: Have I Been Pwned|https://haveibeenpwned.com/
+src: Microsoft Support: Microsoft to stop sending SMS codes for personal accounts|https://support.microsoft.com/en-us/accounts-billing/manage/microsoft-to-stop-sending-sms-codes-for-personal-accounts
 
 For years we were told to add a capital letter, a number and a symbol, and to change everything every few months. The result was predictable: `Summer2026!` followed by `Autumn2026!`. The guidance published by the US standards institute **NIST** now tells websites to drop both habits.
+
+== The short version
+- Use a different password for every account. This matters more than anything else.
+- Let a password manager create and remember them.
+- Protect your email and your bank with a second step, better by app or passkey than by SMS.
 
 == What changed
 - **No forced changes.** A password should be changed when there is a sign that it has leaked, not because a calendar says so.
@@ -240,13 +499,42 @@ For years we were told to add a capital letter, a number and a symbol, and to ch
 - **Length matters most.** NIST asks for at least 15 characters when the password is the only protection.
 - **Block known bad passwords.** Services should reject passwords that are common or already leaked.
 
+The same guidance also tells websites to stop some things that you have surely seen:
+
+- They must not ask security questions such as "What was your first pet called?" The answer is often on social media.
+- They must not show password hints to people who are not signed in.
+- They must let you use a password manager, and should let you paste a password.
+- They should accept spaces and long passwords, of at least 64 characters.
+
+If a website still asks you security questions, you do not have to tell the truth. Make up an answer and save it in your password manager.
+
 == The problem that matters most: reuse
 When one website is breached, attackers try the same email and password on email, shopping and social networks. It is automatic and fast. One unique password per account stops the chain.
 
+== Where to start: the order that protects most
+Changing a hundred passwords in one go is not realistic. Begin at the top and stop when you are tired. The rest can wait for the next time you sign in.
+
+| Order | Account | Why |
+| 1 | Main email | It can reset almost all the others |
+| 2 | Bank and payment services | Your money is there |
+| 3 | Apple, Google or Microsoft account | It controls your phone, your PC and your photos |
+| 4 | Social networks and messaging | Thieves use them to trick your friends |
+| 5 | Shops with a saved card | They can buy in your name |
+
 == Let a password manager remember
-You only need to remember one long passphrase, for example four or five unrelated words that only you would put together. The manager creates and stores the rest. The one built into your browser or phone is a fine start, and much better than reusing passwords.
+You only need to remember one long passphrase, for example four or five unrelated words picked at random. The manager creates and stores the rest. The one built into your browser or phone is a fine start, and much better than reusing passwords.
 
 ! Never write your main passphrase in an email or a chat, and never share it with someone who calls you.
+
+== Is it safe to put all your eggs in one basket?
+It is a fair question. A password manager is one valuable target instead of a hundred weak ones. For nearly everybody the trade is worth it, because the danger that really happens every day is reuse. Reduce the risk that is left:
+
+- Give the manager a long main passphrase that you use nowhere else.
+- Turn on two-step verification for the manager itself.
+- Lock your phone and PC with a PIN or fingerprint.
+- Write the main passphrase on paper and keep it where you keep your passport. Paper cannot be hacked from far away.
+
+To make a good passphrase, let chance choose. Open a book at five random pages and take one word from each. Words that you pick yourself tend to be a line from a song or the names of your children.
 
 == Add a second step
 Two-step verification asks for something else besides the password. From strongest to weakest:
@@ -256,6 +544,13 @@ Two-step verification asks for something else besides the password. From stronge
 
 Turn it on for your email first. Whoever controls your email can reset almost everything else.
 
+== The SMS code is on its way out
+A code by SMS is better than nothing, but criminals can trick you into reading it out, or convince a phone company to move your number to their SIM card. Microsoft has announced that it is **phasing out SMS codes for personal accounts**, for signing in and for recovering the account, and replacing them with passkeys and a verified email address.
+
+If your Microsoft account depends on your phone number, do not wait for the notice. Sign in, open the security settings, check your recovery email and create a passkey. Our article [Passkeys explained](/articles/passkeys-explained.html) goes through it step by step.
+
+! Nobody honest will ever ask you for a code that you have received. Not your bank, not Microsoft, not a friend who "sent it to you by mistake".
+
 == Check what has leaked
 1. Go to Have I Been Pwned and enter your email address.
 2. For every service listed, change that password, and any other account that used the same one.
@@ -264,6 +559,11 @@ Turn it on for your email first. Whoever controls your email can reset almost ev
 
 ! If a message tells you that your account was breached, do not use its link. Type the address yourself.
 
+== What to do when one leaks
+A leak is not a disaster if that password was used only once. Change it on that site and carry on. If you used it elsewhere, those other accounts are the urgent ones. Our guide [Check if your password has leaked](/security/check-if-password-leaked.html) shows each step.
+
+Then look at the account itself. Check the list of devices that are signed in, and close those you do not know. Check that nobody has added another recovery email or a rule that forwards your messages.
+
 == Save your recovery codes
 When you turn on two-step verification, most services show recovery codes. Print them or keep them somewhere safe, away from your phone. They are your way back if the phone is lost.
 
@@ -271,10 +571,21 @@ When you turn on two-step verification, most services show recovery codes. Print
 title: Lock down your home Wi-Fi in 20 minutes
 desc: Your router is the front door of your home network. Seven settings that make it much harder to break into.
 date: 2026-12-28
-src: CISA: home network security|https://www.cisa.gov/tips/st15-002
+updated: 2026-12-29
 src: CISA: securing home and small business routers|https://www.cisa.gov/news-events/alerts/2015/12/15/securing-home-and-small-business-routers
+src: CISA: home network security|https://www.cisa.gov/news-events/news/home-network-security
 
 Your phone and computer get updates and attention. The router sits behind a sofa for years, running the same settings it left the factory with, while every device in the house talks through it. Twenty minutes of care go a long way.
+
+== The short version
+- Change the router's own password. It is the most important step.
+- Update it, use WPA3 or WPA2, and switch off WPS.
+- Put visitors and smart gadgets on the guest network.
+
+== What can really happen?
+Nobody is likely to park outside your house to read your email. The usual attacks are automatic. Programs search the internet all day for routers with a factory password or an old hole. A router that they take over can send you to fake websites, attack other people or let someone reach the devices in your home.
+
+That is good news, in a way. You do not have to beat an expert. You only have to stop being the easy one.
 
 == Get into the router
 1. On a Windows PC connected to your network, open Command Prompt and type `ipconfig`.
@@ -294,12 +605,40 @@ You may see two values, as in this picture. Use the one made of four numbers wit
 - **Remote management.** Switch it off unless you really use it.
 - **Guest network.** Put visitors, and gadgets such as cameras, plugs and TVs, on it. If one gadget is hacked, your computers are not next to it.
 
+== Which encryption should you choose?
+| Option in the menu | Use it? | Why |
+| WPA3-Personal | Yes, if all your devices connect | The strongest for homes |
+| WPA2/WPA3 mixed | Yes, a good compromise | New devices use WPA3, old ones WPA2 |
+| WPA2-Personal (AES) | Yes, if there is no WPA3 | Still good with a long password |
+| WPA or TKIP | No | Old and weak |
+| WEP or open | Never | Anyone nearby can get in |
+
+And why switch off WPS? The US agency CISA explains that its eight-digit PIN has a design flaw. The router reveals when the first half is right, so a program needs far fewer attempts to guess it.
+
+== Three extra steps, if you have ten more minutes
+- **Change the network name.** The factory name often shows the make or model, which helps an attacker. Do not use your surname or flat number.
+- **Switch off UPnP** if you do not need it. It lets devices open doors in your router by themselves, and malware can use it too. Some games and consoles need it, so test them afterwards.
+- **Switch off the Wi-Fi when you travel**, unless you have cameras or an alarm that depend on it.
+
 == Check who is connected
 The router shows a list of connected devices. Give yours clear names. If you see one that you cannot identify, change the Wi-Fi password and reconnect your own devices.
 ? Every device in the list is one you recognise.
 
+== What happens after you change the Wi-Fi password
+Every device loses the connection until you type the new one. Plan for it: do it when nobody is in a video call, and make a list of the forgotten ones, such as the printer, the TV, the doorbell and the smart plugs.
+
+If you would rather avoid that work, there is a trick. Change only the router's admin password today, and leave the Wi-Fi password for a weekend. But if a neighbour or an old flatmate knows it, change it now.
+
+If a device refuses to come back, see our guides to [Wi-Fi that keeps disconnecting](/wifi/wifi-keeps-disconnecting-windows-11.html) and [connected, but no internet](/wifi/connected-no-internet.html).
+
+== If the router belongs to your internet company
+You can still change the Wi-Fi name, both passwords and the guest network in most cases, often from the company's app. Some options, such as the firmware, may be hidden, because the company looks after them. Ask support two questions: "Do you update my router automatically?" and "Is remote access switched on?"
+
 == When to replace the router
 If the manufacturer no longer publishes updates, its flaws stay open. Check the model on the maker's website. A router that is past support is worth replacing even if it still works.
+
+== Repeat it twice a year
+Put a reminder in your calendar, for example when the clocks change. It takes five minutes: look for a firmware update, look at the list of devices, and check that WPS and remote management are still off. Some updates bring the factory settings back.
 
 == After you finish
 Save your new passwords in your password manager. If you lose the admin password, a factory reset brings the router back, but you will need to configure your connection again.
@@ -308,6 +647,7 @@ Save your new passwords in your password manager. If you lose the admin password
 title: Secure Boot certificates are expiring: should you worry?
 desc: The certificates that protect Windows start-up date from 2011 and began expiring in 2026. Most PCs update on their own. How to check yours, and what not to do.
 date: 2026-12-28
+updated: 2026-12-29
 src: Microsoft Support: Windows devices with Microsoft-managed updates|https://support.microsoft.com/help/5062711
 src: Microsoft Support: when Secure Boot certificates expire|https://support.microsoft.com/help/5079373
 
@@ -315,8 +655,27 @@ Every time your PC starts, before Windows appears, a quiet check takes place. **
 
 That trust is based on certificates, and certificates have expiry dates. The ones Microsoft issued in **2011** began expiring in **June 2026**.
 
+== The short version
+- Your PC will not stop working because of this.
+- Leave Windows Update on, restart when it asks, and in most cases you are done.
+- Still on Windows 10? You need to be enrolled in Extended Security Updates to get the new certificates.
+
+== What is a certificate, in plain words?
+Think of a guard at a door with a list of trusted signatures. When Windows starts, each piece of software shows its signature and the guard compares it with the list. The list in most PCs was written in 2011. The names on it are still good, but they have an end date, and new software will be signed with new names, from **2023**.
+
+If your guard never gets the new list, the old programs still pass. The new protections, signed with the new names, do not.
+
 == What happens if your PC is not updated
 The computer does not stop working. It still starts and your programs still run. The problem is slower: a PC with the old certificates may be unable to receive future protections for the start-up process. Over time it falls behind.
+
+== What still works and what does not
+| What | With the old certificates |
+| Starting the PC, programs, internet | Works as before |
+| Normal monthly updates | Still install |
+| New protections for the start-up process | Can no longer be installed |
+| Fixes for newly found holes in the start-up, including some that protect BitLocker | Not available |
+
+This is why Microsoft speaks of a PC that becomes "progressively less protected". There is no day on which everything breaks. There is a slow loss that you do not see.
 
 == Most people have nothing to do
 Microsoft sends the new certificates to most home PCs through **Windows Update**. The sensible action is the boring one: keep Windows Update on and restart when it asks.
@@ -330,6 +689,11 @@ This picture comes from a virtual test PC with Secure Boot off. On that PC, **De
 
 A green tick alone does not prove that the new certificates are installed, so read the text next to it. Do not dismiss a warning without reading it.
 
+== If Secure Boot is off
+Do not run to switch it on. Microsoft recommends asking the PC maker first when their firmware will include the new certificates. On some PCs, above all older ones or those with a second system such as Linux, a sudden change can stop the PC from starting.
+
+If your PC came with Windows 11, Secure Boot is normally on already. If it is off, someone probably had a reason. Find out before you change it.
+
 == If the update does not arrive
 Some computers need a firmware update from the manufacturer before the new certificates can be applied.
 
@@ -339,10 +703,20 @@ Some computers need a firmware update from the manufacturer before the new certi
 
 ! Before a firmware update, find your BitLocker recovery key and write it down. Firmware changes can make Windows ask for it. Home users can usually find it in their Microsoft account.
 
+== If the PC asks for a key or does not start
+This is rare, but Microsoft mentions both cases, so it is good to know them.
+
+**A blue screen asks for the BitLocker key.** Your PC has noticed a change in the start-up and wants to be sure that it is you. It is not a virus. On your phone, open `account.microsoft.com/devices/recoverykey`, find the 48-digit key and type it in. Windows then starts normally.
+
+**The PC does not start after the change.** Microsoft's instructions are to open the firmware settings, switch Secure Boot off for the moment, and start Windows. Then install the firmware update from the PC maker and switch Secure Boot on again. If you do not feel safe with those menus, ask a shop or a friend who knows them.
+
 == What not to do
 - Do not switch off Secure Boot to make a warning go away. It removes the protection.
 - Do not download certificate tools from unknown sites.
 - Do not believe calls or pop-ups that offer to renew your certificate for a fee. That is a scam.
+
+== What about Windows 10?
+Windows 10 can also receive the new certificates, but only while it receives security updates. Support ended in October 2025, so you need the Extended Security Updates programme. Our article on [Windows 10 after the end of support](/articles/windows-10-after-end-of-support.html) explains who can enrol and what it costs.
 
 == Older PCs
 A very old computer may never get the firmware it needs. It will keep working, but take it as one more reason to plan its replacement, especially if it also runs an unsupported version of Windows.
