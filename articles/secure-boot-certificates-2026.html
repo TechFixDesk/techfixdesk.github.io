@@ -13,15 +13,16 @@
 <meta property="og:site_name" content="Tech Fix Desk">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/css/style.css?v=11">
+<link rel="stylesheet" href="/assets/css/style.css?v=13">
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});</script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2QZTS3XVGK"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-2QZTS3XVGK");</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9251125759368621" crossorigin="anonymous"></script>
 <script src="/assets/vendor/gsap.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
-<script src="/assets/site.js?v=11" defer></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Secure Boot certificates are expiring: should you worry?", "description": "The certificates that protect Windows start-up date from 2011 and began expiring in 2026. Most PCs update on their own. How to check yours, and what not to do.", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "mainEntityOfPage": "https://techfixdesk.github.io/articles/secure-boot-certificates-2026.html", "author": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}, "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
+<script src="/assets/site.js?v=13" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Secure Boot certificates are expiring: should you worry?", "description": "The certificates that protect Windows start-up date from 2011 and began expiring in 2026. Most PCs update on their own. How to check yours, and what not to do.", "inLanguage": "en", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "mainEntityOfPage": "https://techfixdesk.github.io/articles/secure-boot-certificates-2026.html", "author": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io/about.html"}, "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Practical IT fixes", "item": "https://techfixdesk.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://techfixdesk.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "Secure Boot certificates are expiring: should you worry?", "item": "https://techfixdesk.github.io/articles/secure-boot-certificates-2026.html"}]}</script>
 </head>
 <body class="c-articles">
 <a class="skip" href="#main">Skip to content</a>
@@ -38,14 +39,15 @@
 <article>
 <header><p class="crumb"><a href="/">Practical IT fixes</a> / <a href="/articles/">Articles</a></p>
 <h1>Secure Boot certificates are expiring: should you worry?</h1>
-<dl class="facts"><div><dt>Published</dt><dd><time datetime="2026-12-28">28 December 2026</time></dd></div></dl><div class="actions"><button type="button" data-print>Print</button><button type="button" data-share>Copy link</button></div></header>
+<dl class="facts"><div><dt>Published</dt><dd><time datetime="2026-12-28">28 December 2026</time></dd></div><div><dt>Reading time</dt><dd>2 min</dd></div></dl><div class="actions"><button type="button" data-print>Print</button><button type="button" data-share>Copy link</button></div></header>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">In this article</h2><ul><li><a href="#s-1">What happens if your PC is not updated</a></li><li><a href="#s-2">Most people have nothing to do</a></li><li><a href="#s-3">Check your PC</a></li><li><a href="#s-4">If the update does not arrive</a></li><li><a href="#s-5">What not to do</a></li><li><a href="#s-6">Older PCs</a></li></ul></nav>
 <div class="prose"><p>Every time your PC starts, before Windows appears, a quiet check takes place. <strong>Secure Boot</strong> verifies that the software loading first is signed by someone the computer trusts. It is what stops some of the nastiest malware, the kind that starts before your antivirus does.</p>
 <p>That trust is based on certificates, and certificates have expiry dates. The ones Microsoft issued in <strong>2011</strong> began expiring in <strong>June 2026</strong>.</p>
-<h2>What happens if your PC is not updated</h2>
+<h2 id="s-1">What happens if your PC is not updated</h2>
 <p>The computer does not stop working. It still starts and your programs still run. The problem is slower: a PC with the old certificates may be unable to receive future protections for the start-up process. Over time it falls behind.</p>
-<h2>Most people have nothing to do</h2>
+<h2 id="s-2">Most people have nothing to do</h2>
 <p>Microsoft sends the new certificates to most home PCs through <strong>Windows Update</strong>. The sensible action is the boring one: keep Windows Update on and restart when it asks.</p>
-<h2>Check your PC</h2>
+<h2 id="s-3">Check your PC</h2>
 <ol>
 <li>Open <strong>Windows Security &gt; Device security</strong> and look at <strong>Secure Boot</strong>. The app can show the state of the certificates.</li>
 <li>To check that Secure Boot is on, press <strong>Windows + R</strong>, type <code>msinfo32</code> and find <strong>Secure Boot State</strong>.</li>
@@ -54,7 +56,7 @@
 <p>This picture comes from a virtual test PC with Secure Boot off. On that PC, <strong>Device security</strong> had no Secure Boot section at all. If you cannot find it on yours, check <code>msinfo32</code>.</p>
 <div class="result"><strong>What you should see</strong><p>Secure Boot State is On, and Windows Security shows no warning about certificates.</p></div>
 <p>A green tick alone does not prove that the new certificates are installed, so read the text next to it. Do not dismiss a warning without reading it.</p>
-<h2>If the update does not arrive</h2>
+<h2 id="s-4">If the update does not arrive</h2>
 <p>Some computers need a firmware update from the manufacturer before the new certificates can be applied.</p>
 <ol>
 <li>Run Windows Update and restart.</li>
@@ -62,16 +64,16 @@
 <li>Run Windows Update again.</li>
 </ol>
 <div class="warn"><strong>Careful</strong><p>Before a firmware update, find your BitLocker recovery key and write it down. Firmware changes can make Windows ask for it. Home users can usually find it in their Microsoft account.</p></div>
-<h2>What not to do</h2>
+<h2 id="s-5">What not to do</h2>
 <ul>
 <li>Do not switch off Secure Boot to make a warning go away. It removes the protection.</li>
 <li>Do not download certificate tools from unknown sites.</li>
 <li>Do not believe calls or pop-ups that offer to renew your certificate for a fee. That is a scam.</li>
 </ul>
-<h2>Older PCs</h2>
+<h2 id="s-6">Older PCs</h2>
 <p>A very old computer may never get the firmware it needs. It will keep working, but take it as one more reason to plan its replacement, especially if it also runs an unsupported version of Windows.</p></div>
 <aside class="proof"><h2>Sources</h2><ul><li><a href="https://support.microsoft.com/help/5062711">Microsoft Support: Windows devices with Microsoft-managed updates</a></li><li><a href="https://support.microsoft.com/help/5079373">Microsoft Support: when Secure Boot certificates expire</a></li></ul></aside>
-<section class="related"><h2>More articles</h2><ul class="cards"><li><time datetime="2026-12-28">28 December 2026</time><a href="/articles/windows-10-after-end-of-support.html">Still on Windows 10? What your options really are</a><span>Windows 10 support ended in October 2025. Extended Security Updates now run to 12 October 2027. How to enrol, what it covers, and how to plan the move.</span></li><li><time datetime="2026-12-28">28 December 2026</time><a href="/articles/passkeys-explained.html">Passkeys explained: sign in without a password</a><span>A passkey lets you sign in with your face, fingerprint or PIN. Why it resists phishing, where it is stored, and how to start without locking yourself out.</span></li></ul></section>
+<section class="related"><h2>More articles</h2><ul class="cards"><li><time datetime="2026-12-29">29 December 2026</time><a href="/articles/eu-replaceable-batteries-2027.html">EU battery rules from February 2027: what changes for you</a><span>From 18 February 2027, most new gadgets sold in the EU need a battery you can replace yourself. Phones follow a different rule. What it means for buyers.</span></li><li><time datetime="2026-12-29">29 December 2026</time><a href="/articles/ai-voice-cloning-family-scams.html">AI voice cloning scams: how to check it is really your family</a><span>Scammers can copy a relative&#x27;s voice from a short clip and call you asking for money. How the scam works, what to say on the phone, and how to set a family code word.</span></li></ul></section>
 </article></div>
 </main>
 <footer><div class="wrap">

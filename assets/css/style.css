@@ -80,7 +80,7 @@ a:hover { color: var(--cable); }
 .facts dt { color: var(--soft); font-size: .9rem; } .facts dd { margin: 0; font-weight: 600; }
 .toc { grid-column: 2 !important; grid-row: 2 / span 2; align-self: start; position: sticky; top: 1.5rem; }
 .toc h2 { font-size: 1.2rem; margin: .4rem 0 .75rem; }
-.toc ol { margin: 0; padding-left: 1.4rem; } .toc li { margin: .55rem 0; line-height: 1.35; } .toc li::marker { font-weight: 700; color: var(--cable); }
+.toc ol { margin: 0; padding-left: 1.4rem; } .toc ul { list-style: none; margin: 0; padding: 0; } .toc li { margin: .55rem 0; line-height: 1.35; } .toc li::marker { font-weight: 700; color: var(--cable); }
 .toc span { display: block; color: var(--soft); font-size: .9rem; } .toc a { text-decoration: none; } .toc a:hover { text-decoration: underline; }
 .toc p { color: var(--soft); font-size: .95rem; }
 .fixes { margin-top: 2.5rem; }
@@ -167,3 +167,11 @@ footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 .latest .cards { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
 .latest p { margin: 0; }
 @media (max-width: 60rem) { .latest .cards { grid-template-columns: 1fr; } }
+
+/* Comparison tables in articles; the wrapper scrolls only if a long word does not fit */
+.table { overflow-x: auto; margin: 1.1rem 0 1.4rem; }
+table { border-collapse: collapse; width: 100%; font-size: 1rem; line-height: 1.4; }
+th, td { text-align: left; vertical-align: top; padding: .65rem 1rem .65rem 0; border-bottom: 1px solid var(--rule); }
+thead th { font-family: var(--head); font-weight: 600; border-bottom: .1875rem solid var(--cable); }
+tbody th { font-weight: 600; }
+@media (max-width: 40rem) { table { font-size: .9rem; } th, td { padding-right: .7rem; } }

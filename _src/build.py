@@ -3,7 +3,7 @@
 Guides live in _src/en/ and _src/es/ as guides-*.txt:
   @@ category/slug, then "key: value" lines, a blank line, then the body.
   "== " heading, "=> Fix | time", "1. " step, "- " bullet, "! " warning, "? " result,
-  "~ file.png | alt" screenshot from assets/shots, ``` code.
+  "~ file.png | alt" screenshot from assets/shots, "| a | b |" table row (first row is the header), ``` code.
 English is served at /, Spanish at /es/.
 """
 import glob, html, json, os, re, shutil, struct
@@ -13,8 +13,9 @@ OUT = os.path.dirname(SRC)
 BASE = "https://techfixdesk.github.io"
 NAME = "Tech Fix Desk"
 UPDATED = "2026-12-27"
+PAGES_UPDATED = "2026-12-29"
 ISSUES = "https://github.com/TechFixDesk/techfixdesk.github.io/issues"
-ASSET_V = "11"
+ASSET_V = "13"
 LANGS = ("en", "es")
 
 T = {
@@ -40,9 +41,9 @@ T = {
                 print="Print", share="Copy link", shared="Link copied",
                 stop=["a", "an", "the", "is", "in", "on", "to", "of", "and", "my", "pc", "i", "it", "not", "with", "does", "wont", "cant", "problem"]),
         dictlabel="Ask a question", articles="Articles", latest="Latest articles", all_articles="All articles",
-        more_articles="More articles", published="Published", sources_t="Sources", articles_h1="Articles and news",
-        articles_lead="Longer explanations and news about Windows, Microsoft 365 and online safety. For step-by-step fixes, go back to the topics.",
-        articles_desc="News and explanations about Windows 11, Microsoft 365 and online safety, with the sources linked."),
+        more_articles="More articles", published="Published", in_article="In this article", read="Reading time", minutes="{n} min", sources_t="Sources", articles_h1="Articles and news",
+        articles_lead="Longer explanations and news about Windows, hardware, phones and online safety. For step-by-step fixes, go back to the topics.",
+        articles_desc="News and plain-English explanations about Windows 11, hardware, phones and online safety. Every article links its sources and says what we tested."),
     "es": dict(
         date="27 de diciembre de 2026", home="Arreglos prácticos para problemas de informática",
         home_desc="Arreglos paso a paso para problemas de Windows 11, Wi-Fi, Microsoft 365, seguridad, navegadores, móviles y PCs lentos. Busca el problema que ves y sigue los pasos en orden.",
@@ -64,18 +65,18 @@ T = {
                 theme_auto="Tema: automático", theme_light="Tema: claro", theme_dark="Tema: oscuro",
                 print="Imprimir", share="Copiar enlace", shared="Enlace copiado",
                 stop=["el", "la", "los", "las", "de", "del", "un", "una", "mi", "mis", "pc", "no", "con", "que", "se", "es", "en", "y", "a", "va", "me", "problema"]),
-        dictlabel="Haz una pregunta", articles="Artículos", latest="Últimas noticias", all_articles="Todos los artículos",
-        more_articles="Más artículos", published="Publicado", sources_t="Fuentes", articles_h1="Artículos y noticias",
-        articles_lead="Explicaciones más largas y noticias sobre Windows, Microsoft 365 y seguridad en internet. Si buscas pasos concretos, vuelve a los temas.",
-        articles_desc="Noticias y explicaciones sobre Windows 11, Microsoft 365 y seguridad en internet, con las fuentes enlazadas."),
+        dictlabel="Haz una pregunta", articles="Artículos", latest="Últimos artículos", all_articles="Todos los artículos",
+        more_articles="Más artículos", published="Publicado", in_article="En este artículo", read="Lectura", minutes="{n} min", sources_t="Fuentes", articles_h1="Artículos y noticias",
+        articles_lead="Explicaciones más largas y noticias sobre Windows, hardware, móviles y seguridad en internet. Si buscas pasos concretos, vuelve a los temas.",
+        articles_desc="Noticias y explicaciones claras sobre Windows 11, hardware, móviles y seguridad en internet. Cada artículo enlaza sus fuentes y dice qué hemos probado."),
 }
 
 CATS = {
     "en": {
         "windows": ("Windows", "Fix Windows 11 problems: printers, updates, sound, Bluetooth, disk space and crashes."),
-        "wifi": ("Wi-Fi", "Fix Wi-Fi that drops, runs slowly or connects without internet."),
-        "microsoft-365": ("Microsoft 365", "Fix Outlook, OneDrive, Teams, Word and Excel problems."),
-        "security": ("Security", "Deal with leaked passwords, scam emails and malware."),
+        "wifi": ("Wi-Fi", "Fix Wi-Fi that drops, runs slowly or connects without internet, on Windows 11 PCs and home routers."),
+        "microsoft-365": ("Microsoft 365", "Fix Outlook, OneDrive, Teams, Word and Excel problems: sync, cameras, notifications and lost files."),
+        "security": ("Security", "Deal with leaked passwords, scam emails and malware, with steps you can follow in order."),
         "browser": ("Browser", "Fix Chrome and Edge problems: slow pages, pop-ups and extensions that break sites."),
         "mobile": ("Phone", "Fix Android and iPhone problems: full storage, fast battery drain and WhatsApp messages that do not send."),
         "slow-pc": ("Slow PC", "Speed up Windows 11: slow startup, disk at 100 % and freezes when memory runs out."),
@@ -83,9 +84,9 @@ CATS = {
     },
     "es": {
         "windows": ("Windows", "Arreglos para Windows 11: impresoras, actualizaciones, sonido, Bluetooth, espacio en disco y pantallas azules."),
-        "wifi": ("Wi-Fi", "Arreglos para Wi-Fi que se corta, va lenta o conecta sin internet."),
-        "microsoft-365": ("Microsoft 365", "Arreglos para Outlook, OneDrive, Teams, Word y Excel."),
-        "security": ("Seguridad", "Qué hacer con contraseñas filtradas, correos falsos y malware."),
+        "wifi": ("Wi-Fi", "Arreglos para Wi-Fi que se corta, va lenta o conecta sin internet, en PCs con Windows 11 y routers de casa."),
+        "microsoft-365": ("Microsoft 365", "Arreglos para Outlook, OneDrive, Teams, Word y Excel: sincronización, cámara, avisos y archivos perdidos."),
+        "security": ("Seguridad", "Qué hacer con contraseñas filtradas, correos falsos y malware, con pasos que puedes seguir en orden."),
         "browser": ("Navegador", "Arreglos para Chrome y Edge: páginas lentas, ventanas emergentes y extensiones que rompen webs."),
         "mobile": ("Móvil", "Arreglos para Android y iPhone: almacenamiento lleno, batería que se gasta y WhatsApp que no envía."),
         "slow-pc": ("PC lento", "Acelera Windows 11: arranque lento, disco al 100 % y bloqueos cuando se acaba la memoria."),
@@ -172,6 +173,17 @@ def body_html(text, lang):
         elif ln.startswith("~ "):
             close()
             cur.append(shot(ln[2:]))
+        elif ln.startswith("| "):
+            close()
+            rows = []
+            while i < len(lines) and lines[i].startswith("| "):
+                rows.append([inline(c) for c in lines[i].strip("| ").split(" | ")])
+                i += 1
+            assert len({len(r) for r in rows}) == 1, f"uneven table: {ln}"
+            head = "".join(f'<th scope="col">{c}</th>' for c in rows[0])
+            rest = "".join(f'<tr><th scope="row">{r[0]}</th>{"".join(f"<td>{c}</td>" for c in r[1:])}</tr>' for r in rows[1:])
+            cur.append(f'<div class="table" tabindex="0"><table><thead><tr>{head}</tr></thead><tbody>{rest}</tbody></table></div>')
+            continue
         elif ln[:2] in ("! ", "? "):
             close()
             css, label = ("warn", t["careful"]) if ln[0] == "!" else ("result", t["expect"])
@@ -264,27 +276,49 @@ def articles_index(lang, arts):
 {article_cards(lang, items)}</div>""", "articles")
 
 
+def json_ld(data):
+    body = json.dumps({"@context": "https://schema.org", **data}, ensure_ascii=False).replace("<", "\\u003c")
+    return f'\n<script type="application/ld+json">{body}</script>'
+
+
+def crumbs_ld(lang, *trail):
+    return json_ld({"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": n, "name": name, "item": BASE + lp(path, lang)}
+        for n, (name, path) in enumerate(trail, 1)]})
+
+
 def article(lang, a, items):
     t = T[lang]
+    heads = []
+
+    def number(m):
+        heads.append(m[1])
+        return f'<h2 id="s-{len(heads)}">{m[1]}</h2>'
+
+    prose = re.sub(r"<h2>(.*?)</h2>", number, a["pre"])
+    toc = "".join(f'<li><a href="#s-{n}">{h}</a></li>' for n, h in enumerate(heads, 1))
+    minutes = max(1, round(len(re.sub(r"<[^>]+>", " ", prose).split()) / 200))
     path = f"/articles/{a['slug']}.html"
     src = "".join(f'<li><a href="{html.escape(u)}">{html.escape(ti)}</a></li>' for ti, u in a["src"])
     others = [x for x in items if x is not a][:2]
     more = f'<section class="related"><h2>{t["more_articles"]}</h2>{article_cards(lang, others)}</section>' if others else ""
-    ld = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": a["title"],
-                     "description": a["desc"], "inLanguage": lang, "datePublished": a["date"],
-                     "dateModified": a["date"], "mainEntityOfPage": BASE + lp(path, lang),
-                     "author": {"@type": "Organization", "name": NAME, "url": BASE},
-                     "publisher": {"@type": "Organization", "name": NAME, "url": BASE}},
-                    ensure_ascii=False).replace("<", "\\u003c")
+    ld = json_ld({"@type": "Article", "headline": a["title"], "description": a["desc"], "inLanguage": lang,
+                  "datePublished": a["date"], "dateModified": a.get("updated", a["date"]),
+                  "mainEntityOfPage": BASE + lp(path, lang),
+                  "author": {"@type": "Organization", "name": NAME, "url": BASE + lp("/about.html", lang)},
+                  "publisher": {"@type": "Organization", "name": NAME, "url": BASE}})
+    ld += crumbs_ld(lang, (t["home"], "/"), (t["articles"], "/articles/"), (a["title"], path))
+    updated = f'<div><dt>{t["updated"]}</dt><dd><time datetime="{a["updated"]}">{fmt_date(a["updated"], lang)}</time></dd></div>' if "updated" in a else ""
     return shell(lang, a["title"], a["desc"], path, f"""<div class="wrap guide">
 <article>
 <header><p class="crumb"><a href="{lp('/', lang)}">{t['home']}</a> / <a href="{lp('/articles/', lang)}">{t['articles']}</a></p>
 <h1>{html.escape(a['title'])}</h1>
-<dl class="facts"><div><dt>{t['published']}</dt><dd><time datetime="{a['date']}">{fmt_date(a['date'], lang)}</time></dd></div></dl>{actions(lang)}</header>
-<div class="prose">{a['pre']}</div>
+<dl class="facts"><div><dt>{t['published']}</dt><dd><time datetime="{a['date']}">{fmt_date(a['date'], lang)}</time></dd></div>{updated}<div><dt>{t['read']}</dt><dd>{t['minutes'].format(n=minutes)}</dd></div></dl>{actions(lang)}</header>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">{t['in_article']}</h2><ul>{toc}</ul></nav>
+<div class="prose">{prose}</div>
 <aside class="proof"><h2>{t['sources_t']}</h2><ul>{src}</ul></aside>
 {more}
-</article></div>""", "articles", f'\n<script type="application/ld+json">{ld}</script>')
+</article></div>""", "articles", ld)
 
 
 PORT = ('<svg class="port" viewBox="0 0 44 36" aria-hidden="true"><rect class="port-frame" x="1" y="1" width="42" height="34" rx="3"/>'
@@ -403,11 +437,10 @@ def guide(lang, g, guides):
         for n, (ti, tm, body) in enumerate(g["fixes"], 1))
     related = run_list(lang, [x for x in guides if x["cat"] == g["cat"] and x["lang"] == lang and x is not g][:4])
     src = "".join(f'<li><a href="{html.escape(u)}">{html.escape(ti)}</a></li>' for ti, u in g["src"])
-    ld = json.dumps({"@context": "https://schema.org", "@type": "TechArticle", "headline": g["title"],
-                     "description": g["desc"], "inLanguage": lang, "dateModified": UPDATED,
-                     "mainEntityOfPage": BASE + lp(path, lang),
-                     "publisher": {"@type": "Organization", "name": NAME, "url": BASE}},
-                    ensure_ascii=False).replace("<", "\\u003c")
+    ld = json_ld({"@type": "TechArticle", "headline": g["title"], "description": g["desc"], "inLanguage": lang,
+                  "dateModified": UPDATED, "mainEntityOfPage": BASE + lp(path, lang),
+                  "publisher": {"@type": "Organization", "name": NAME, "url": BASE}})
+    ld += crumbs_ld(lang, (t["all"], "/"), (cats[g["cat"]][0], f"/{g['cat']}/"), (g["title"], path))
     return shell(lang, g["title"], g["desc"], path, f"""<div class="wrap guide">
 <article>
 <header><p class="crumb"><a href="{lp('/', lang)}">{t["all"]}</a> / <a href="{lp('/' + g['cat'] + '/', lang)}">{cats[g['cat']][0]}</a></p>
@@ -420,22 +453,29 @@ def guide(lang, g, guides):
 <aside class="proof"><h2>{t["proof"]}</h2><p>{inline(g['checked'])}</p><ul>{src}</ul>
 <p>{t["tell"]} <a href="{ISSUES}">{t["tell_link"]}</a>.</p></aside>
 <section class="related"><h2>{t["more"].format(c=cats[g['cat']][0])}</h2>{related}</section>
-</article></div>""", g["cat"], f'\n<script type="application/ld+json">{ld}</script>')
+</article></div>""", g["cat"], ld)
 
 
 PAGES = {
     "en": {
-        "about": ("About", "What Tech Fix Desk is and how the guides are made.", """
+        "about": ("About", "What Tech Fix Desk is, how its guides and articles are written and checked, how we use sources, and how to report a mistake.", """
 <p>Tech Fix Desk helps people fix everyday computer problems without technical knowledge. Each guide starts from what you see on the screen, puts the quickest and safest fix first, and tells you how to know whether it worked.</p>
 <h2>How the guides are made</h2>
 <ul><li>The steps are based on Microsoft's published instructions, which are linked at the end of each guide.</li>
 <li>Each guide says what has been tried on a test PC and what has not.</li>
 <li>Steps that delete something or are hard to undo carry a warning before you reach them.</li></ul>
+<h2>How the articles are made</h2>
+<ul><li>Articles explain news and decisions: what changed, whether it affects you, and what to do.</li>
+<li>We look for the original source first, such as a law, a manufacturer's page or a public agency, and link it at the end.</li>
+<li>When we rely on a news report, or when sources disagree, the text says so.</li>
+<li>Screenshots are our own. If we tried something, the article says what happened, even when it did not work.</li></ul>
+<h2>Advertising and independence</h2>
+<p>We plan to pay for the site with ads. No company pays us to appear in an article, and we do not earn a commission on products we mention.</p>
 <h2>What we do not do</h2>
 <p>We do not offer remote support, and we never call or email anyone about problems on their computer. If someone does that in our name, it is a scam.</p>
 <h2>Corrections</h2>
 <p>Windows changes often. If a step does not match your screen, <a href="contact.html">tell us</a> and we will correct the guide.</p>"""),
-        "contact": ("Contact", "How to report an error in a guide.", f"""
+        "contact": ("Contact", "How to report an error in a guide or article, suggest a topic, or ask a question about Tech Fix Desk.", f"""
 <p>To report an error, suggest a guide or ask a question, <a href="{ISSUES}">open an issue on our GitHub page</a>. You need a free GitHub account.</p>
 <p>Include the name of the guide, the number of the fix, and what you see on your screen.</p>
 <div class="warn"><strong>Careful</strong><p>Issues are public. Do not include passwords, product keys, email addresses or other personal details.</p></div>"""),
@@ -454,7 +494,7 @@ PAGES = {
 <p>Links to other websites follow the privacy rules of those sites. Messages you leave on our GitHub page are public and are handled by GitHub.</p>
 <h2>Your rights</h2>
 <p>Depending on where you live, you may have the right to see, correct or delete personal data about you. We hold none ourselves. For questions, use the <a href="contact.html">contact page</a>.</p>"""),
-        "terms": ("Terms of use", "Conditions for using Tech Fix Desk.", f"""
+        "terms": ("Terms of use", "Conditions for using Tech Fix Desk: what the guides cover, their limits, and how you may link to and quote them.", f"""
 <p>Last updated: 27 December 2026</p>
 <h2>Use the guides with care</h2>
 <p>The guides are general information. Computers differ, and a step that is right for most may not suit yours. Back up important files before you change system settings. On a computer that belongs to your employer or school, ask its IT department first.</p>
@@ -464,17 +504,24 @@ PAGES = {
 <p>Windows, Microsoft 365, Outlook, OneDrive and Teams are trademarks of Microsoft. Other names belong to their owners. You may link to and quote from our guides. Please do not republish them in full.</p>"""),
     },
     "es": {
-        "about": ("Acerca de", "Qué es Tech Fix Desk y cómo se hacen las guías.", """
+        "about": ("Acerca de", "Qué es Tech Fix Desk, cómo se escriben y se comprueban sus guías y artículos, cómo usamos las fuentes y cómo avisar de un error.", """
 <p>Tech Fix Desk ayuda a resolver problemas cotidianos del ordenador sin conocimientos técnicos. Cada guía parte de lo que ves en pantalla, pone primero el arreglo más rápido y seguro, y te dice cómo saber si ha funcionado.</p>
 <h2>Cómo se hacen las guías</h2>
 <ul><li>Los pasos se basan en las instrucciones publicadas por Microsoft, enlazadas al final de cada guía.</li>
 <li>Cada guía indica qué se ha probado en un PC de prueba y qué no.</li>
 <li>Los pasos que borran algo o son difíciles de deshacer llevan un aviso antes de llegar a ellos.</li></ul>
+<h2>Cómo se hacen los artículos</h2>
+<ul><li>Los artículos explican noticias y decisiones: qué ha cambiado, si te afecta y qué hacer.</li>
+<li>Buscamos primero la fuente original, como una ley, la página del fabricante o un organismo público, y la enlazamos al final.</li>
+<li>Si nos apoyamos en una noticia de prensa, o si las fuentes no coinciden, el texto lo dice.</li>
+<li>Las capturas son nuestras. Si hemos probado algo, el artículo cuenta qué pasó, también cuando no salió bien.</li></ul>
+<h2>Publicidad e independencia</h2>
+<p>Pensamos financiar el sitio con anuncios. Ninguna empresa nos paga por aparecer en un artículo, y no cobramos comisión por los productos que mencionamos.</p>
 <h2>Lo que no hacemos</h2>
 <p>No ofrecemos soporte remoto ni llamamos ni escribimos a nadie por problemas en su ordenador. Si alguien lo hace en nuestro nombre, es una estafa.</p>
 <h2>Correcciones</h2>
 <p>Windows cambia a menudo. Si un paso no coincide con tu pantalla, <a href="contact.html">avísanos</a> y corregimos la guía.</p>"""),
-        "contact": ("Contacto", "Cómo avisar de un error en una guía.", f"""
+        "contact": ("Contacto", "Cómo avisar de un error en una guía o un artículo, proponer un tema o hacer una pregunta a Tech Fix Desk.", f"""
 <p>Para avisar de un error, proponer una guía o hacer una pregunta, <a href="{ISSUES}">abre una incidencia en nuestra página de GitHub</a>. Necesitas una cuenta gratuita de GitHub.</p>
 <p>Indica el nombre de la guía, el número del arreglo y lo que ves en pantalla.</p>
 <div class="warn"><strong>Cuidado</strong><p>Las incidencias son públicas. No incluyas contraseñas, claves de producto, correos ni otros datos personales.</p></div>"""),
@@ -493,7 +540,7 @@ PAGES = {
 <p>Los enlaces a otros sitios siguen las normas de privacidad de cada uno. Los mensajes que dejes en nuestra página de GitHub son públicos y los gestiona GitHub.</p>
 <h2>Tus derechos</h2>
 <p>Según dónde vivas, puedes tener derecho a ver, corregir o borrar tus datos personales. Nosotros no guardamos ninguno. Para cualquier duda, usa la <a href="contact.html">página de contacto</a>.</p>"""),
-        "terms": ("Condiciones de uso", "Condiciones para usar Tech Fix Desk.", """
+        "terms": ("Condiciones de uso", "Condiciones para usar Tech Fix Desk: qué cubren las guías, sus límites y cómo puedes enlazarlas y citarlas.", """
 <p>Última actualización: 27 de diciembre de 2026</p>
 <h2>Usa las guías con cuidado</h2>
 <p>Las guías son información general. Los ordenadores son distintos, y un paso que sirve a la mayoría puede no servir al tuyo. Haz una copia de tus archivos importantes antes de cambiar ajustes del sistema. En un ordenador de la empresa o del centro de estudios, consulta primero con informática.</p>
@@ -571,12 +618,15 @@ def main():
         write(os.path.join(base, "404.html"), not_found(lang))
     urls = []
     for lang in LANGS:
-        urls += [lp("/", lang)] + [lp(f"/{k}/", lang) for k in CATS[lang]]
-        urls += [lp(f"/{g['cat']}/{g['slug']}.html", lang) for g in guides if g["lang"] == lang]
-        urls += [lp(f"/{k}.html", lang) for k in PAGES[lang]]
-        urls += [lp("/articles/", lang)] + [lp(f"/articles/{a['slug']}.html", lang) for a in arts if a["lang"] == lang]
+        mine = [a for a in arts if a["lang"] == lang]
+        dated = [(f"/articles/{a['slug']}.html", a.get("updated", a["date"])) for a in mine]
+        newest = max(d for _, d in dated)
+        pages = [("/", newest), ("/articles/", newest)] + [(f"/{k}/", UPDATED) for k in CATS[lang]]
+        pages += [(f"/{g['cat']}/{g['slug']}.html", UPDATED) for g in guides if g["lang"] == lang]
+        pages += [(f"/{k}.html", PAGES_UPDATED) for k in PAGES[lang]] + dated
+        urls += [(lp(p, lang), d) for p, d in pages]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{UPDATED}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+          + "".join(f"<url><loc>{BASE}{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     print(len(guides), "guides,", check(guides), "pages, links OK")
 

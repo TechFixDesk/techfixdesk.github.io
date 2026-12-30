@@ -2,6 +2,7 @@
 title: Windows 11 December 2026 update: what changed and what to watch
 desc: Microsoft's December 2026 security update fixes printing, the Copilot key and Secure Boot targeting, and lists known issues. What to check after you install it.
 date: 2026-12-08
+updated: 2026-12-29
 src: Microsoft Support: KB5135566 release notes|https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update
 src: Microsoft Security Update Guide, December 2026|https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec
 
@@ -26,7 +27,7 @@ Microsoft released **KB5135566** on 8 December 2026. It is the monthly security 
 2. Open **Settings > System > About** and compare the OS build with this list: 26100.10248 for 24H2, 26200.10248 for 25H2, 26300.10248 for 26H2.
 ? Your OS build is the same as the list, or a higher number in the same series.
 ~ winver-build.png | About Windows box showing version 26H2, OS build 26300.9457
-Quick way to see it: press **Windows + R**, type `winver` and press Enter. We did this on a test PC on 28 December. It showed 26300.9457, lower than the list, so the December update was missing. Windows Update then offered KB5143899, build 26300.10253.
+Quick way to see it: press **Windows + R**, type `winver` and press Enter. We did this on a test PC on 28 December. It showed 26300.9457, lower than the list, so the December update was missing. Windows Update then offered KB5143899, build 26300.10253. The first attempt did not finish: a day later the PC still showed the old build. So check the number again after the restart, and repeat step 1 if it has not changed.
 3. If the install fails with 0x800f081f, wait for the automatic repair. If nothing happens, open **Settings > System > Recovery** and select **Reinstall now** under **Fix problems using Windows Update**. Your apps, files and settings stay.
 
 ! Save your open work and close your files before you restart.
@@ -345,3 +346,429 @@ Some computers need a firmware update from the manufacturer before the new certi
 
 == Older PCs
 A very old computer may never get the firmware it needs. It will keep working, but take it as one more reason to plan its replacement, especially if it also runs an unsupported version of Windows.
+
+@@ eu-replaceable-batteries-2027
+title: EU battery rules from February 2027: what changes for you
+desc: From 18 February 2027, most new gadgets sold in the EU need a battery you can replace yourself. Phones follow a different rule. What it means for buyers.
+date: 2026-12-29
+src: EUR-Lex: Regulation (EU) 2023/1542 on batteries (Article 11)|https://eur-lex.europa.eu/eli/reg/2023/1542/oj
+src: EUR-Lex: Commission guidelines on removable batteries, C/2025/214|https://eur-lex.europa.eu/eli/C/2025/214/oj/eng
+src: EUR-Lex: Delegated Regulation (EU) 2026/1770 on the exceptions|https://eur-lex.europa.eu/eli/reg_del/2026/1770/oj
+src: EUR-Lex: Regulation (EU) 2023/1670 on smartphones and tablets|https://eur-lex.europa.eu/eli/reg/2023/1670/oj
+src: Right to Repair Europe: a closer look at the guidelines|https://repair.eu/news/making-batteries-removable-and-replaceable-a-closer-look-at-the-new-eu-guidelines/
+
+A tired battery is one of the most common reasons to throw away a gadget that otherwise works. The European Union wants to change that. From **18 February 2027**, most new products with a portable battery must let you take the battery out and put in a new one yourself.
+
+You may have read that every phone will need a battery you can pop out again. That is not quite what the law says. Here is what it does say, without the legal language.
+
+== The short version
+- The rule covers new products placed on the EU market from 18 February 2027. It does not reach back to the things you already own.
+- You must be able to change the battery with tools anyone can buy.
+- Phones and tablets follow their own rule, which already applies and allows an exception for very durable batteries.
+- Some smartwatches, toys and medical devices can still have a battery that only a professional may change.
+
+== What "replaceable" means
+The law does not ask for a battery that clicks out in two seconds. It asks for one that an ordinary person can remove with **commercially available tools**. A screwdriver from a hardware shop is fine.
+
+The maker cannot build the product so that you need any of these:
+
+- a special tool, unless it comes free with the product
+- a tool that only the maker has
+- heat or solvents to open the case
+
+That last point matters. Many thin gadgets are glued shut today, and repair shops soften the glue with heat. A design like that does not meet the general rule.
+
+== Two rules that will save you money
+The part about opening the case gets the headlines. Two quieter rules may help you more.
+
+**Spare batteries must exist.** The maker has to offer the battery as a spare part for at least five years after the last unit of that model goes on sale. The price must be "reasonable and non-discriminatory". The law does not put a number on that, and repair groups have criticised the gap.
+
+**Software must not block the swap.** Some devices check the serial number of a part and complain, or lose functions, when it is not the original. The Commission's guidelines name this practice, called parts pairing, as an example of software that gets in the way. A compatible battery must be allowed to work.
+
+== Why phones are different
+Phones and tablets have had their own EU rule since **20 June 2025**. The Commission's guidelines say that, for removing and replacing the battery, this rule comes first.
+
+Under it, a phone maker has two choices:
+
+| Choice | What the maker must do | Who changes the battery |
+| Easy to replace | Sell the spare battery to everyone | You, or any repair shop |
+| Hard to wear out | Keep at least 83 % of capacity after 500 full charges and 80 % after 1,000, and meet the IP67 rating for dust and water | A professional repairer |
+
+So a sealed phone can still be legal in 2027. It has to earn that with a battery that lasts and a body that survives water. In either case, phone batteries must stay available as spare parts for seven years after the model leaves the market.
+
+== The products that got an exception
+In October 2026 the Commission published a longer list of exceptions. It has been in force since 11 November 2026. The products on it still need a replaceable battery, but the maker may leave the job to an independent professional.
+
+The list includes:
+
+- small or sealed wearables, such as some smartwatches and fitness bands
+- toys with rechargeable batteries, until 31 July 2030
+- appliances made to be used in water or washed, such as electric toothbrushes
+- some medical devices, wireless food thermometers and equipment for explosive atmospheres
+
+This is not a free pass. For almost all of these, the exception only counts when it is needed to keep the user and the device safe.
+
+== Should you wait before you buy?
+Probably not, if you need the product now. A few habits are worth more than a date on the calendar.
+
+1. Before you buy, search the model name with the words "battery replacement". See whether a spare battery exists and what it costs.
+2. Look for a repair guide. If the first step is a heat gun, plan on paying a shop.
+3. For a phone, check the EU energy label. It shows how many charge cycles the battery is rated for, and a grade for how easy the phone is to repair.
+4. If you want earbuds, a speaker or a vacuum cleaner and are in no hurry, models designed for the new rule should be easier to keep alive.
+
+! Never open a swollen battery, and never pierce or bend one. Switch the device off, keep it away from anything that burns, and take it to a repair shop or a battery collection point.
+
+== What if you live outside the EU?
+The law only binds products sold in the EU. Makers often prefer one design for the whole world, so some of the benefit may reach other countries. Nobody has to do it, though, so check each model.
+
+If your current phone runs out too soon, a new battery is not always the answer. Start with our guide to a [phone battery that drains fast](/mobile/battery-drains-fast.html).
+
+@@ ai-voice-cloning-family-scams
+title: AI voice cloning scams: how to check it is really your family
+desc: Scammers can copy a relative's voice from a short clip and call you asking for money. How the scam works, what to say on the phone, and how to set a family code word.
+date: 2026-12-29
+src: FTC: How to spot and avoid grandkid scams (November 2026)|https://consumer.ftc.gov/consumer-alerts/2026/11/grandpa-i-need-your-help-how-spot-and-avoid-grandkid-scams
+src: FTC: Scammers use AI to enhance their family emergency schemes|https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes
+src: FBI IC3: Criminals use generative AI to facilitate financial fraud|https://www.ic3.gov/PSA/2024/PSA241203
+src: FBI IC3: Scammers impersonating the IC3 (July 2026)|https://www.ic3.gov/PSA/2026/PSA260720
+
+The phone rings. It is your grandson, and he is crying. There was an accident, he needs money tonight, and please do not tell his parents. It sounds exactly like him.
+
+It may not be him. The US Federal Trade Commission (FTC) says a scammer needs only **a short audio clip** and a voice-cloning program to sound like someone you love. The clip can come from a video posted online.
+
+The good news is that you do not need to be able to hear the difference. You need one habit: hang up and call back.
+
+== What to do during the call
+Do these in order. They work even if the voice is perfect.
+
+1. **Stop talking about money.** Say "I'll call you right back" and hang up. A real relative will understand. A scammer will fight to keep you on the line.
+2. **Call the person on the number you already have.** Do not use a number the caller gives you, and do not press redial.
+3. **No answer? Call someone close to them.** A parent, a partner or a flatmate can often tell you in one minute that everything is fine.
+4. **Ask for your family code word** if you have one. No word, no money.
+5. **If you think someone is in real danger, call the emergency number** of your country yourself.
+
+! A video call is not proof. The FTC and the FBI both warn that criminals can fake a person's image as well as the voice.
+
+== How to spot the trap
+The voice changes from call to call. The script hardly does. Look for these four things together:
+
+- **An emergency.** An arrest, a crash, a hospital, a lost phone abroad.
+- **A hurry.** You must act now, before you have time to think.
+- **A secret.** "Don't tell Mum." This is there to stop you from checking.
+- **A strange way to pay.** A wire transfer, cryptocurrency, a payment app or gift card numbers. All of these are hard to get back.
+
+A caller may also know real details, such as the name of your street or where your niece studies. That proves little. People share such details on social media every day.
+
+== Set a family code word tonight
+The FBI recommends agreeing on **a secret word or phrase** with your family. It costs nothing and takes five minutes at dinner. To make it work:
+
+- Choose something odd and easy to remember, such as "purple umbrella". Avoid pet names, birthdays and streets, because those are easy to find.
+- Say it in person or on a call that you started. Do not write it in a group chat.
+- Agree on the rule as well: anyone who asks for money by phone has to say the word.
+- Practise once. Older relatives and children remember a game better than a warning.
+- Change it if someone outside the family hears it.
+
+No code word yet? Ask something that is not on the internet: "What did we eat last time you were here?" It is weaker than a code word, because a caller can guess or dodge. Calling back is still the better test.
+
+== Should you delete your videos?
+You do not need to disappear from the internet. The FBI suggests limiting how much of your voice and image is public, making accounts private and accepting only followers you know.
+
+A sensible first step is to open your profile in a private browser window, where you are not signed in. Anything you can watch there, a stranger can watch too.
+
+This lowers the risk. It does not remove it, because your voice may be in a friend's video or on a voicemail greeting. That is why the call-back habit matters more.
+
+== If you already sent money
+Do not feel ashamed, and do not wait. Speed is what counts.
+
+1. **Call your bank** or the payment service. Say it was fraud and ask them to stop or reverse the payment.
+2. **Gift cards:** contact the company that issued the card, with the card and the receipt at hand.
+3. **Save the evidence.** Keep the number, the time of the call, the messages and the receipts.
+4. **Report it** to your local police. In the US, use ReportFraud.ftc.gov and www.ic3.gov.
+5. **Tell your family.** The same caller may try your sister next.
+
+Be careful with whoever calls next. The FBI warned in July 2026 that people who have lost money are contacted again by criminals who pose as FBI staff and offer to recover it. The real IC3 does not phone or message people about their complaints.
+
+If the caller also asked you to install something on your computer, follow our article on [fake tech support calls](/articles/tech-support-scam-calls.html).
+
+== One line to remember
+Write it on a note next to the phone of anyone you worry about: **"Hang up. Call back. Then decide."**
+
+@@ old-pc-ssd-or-ram-2027
+title: Old PC in 2027: buy an SSD, more RAM or nothing?
+desc: RAM costs about six times its old low, while SSD prices may ease. How to find what slows your PC down, and which upgrade is worth the money right now.
+date: 2026-12-29
+src: PCWorld: Why is RAM still so expensive? (10 December 2026)|https://www.pcworld.com/article/3310676/pc-makers-are-turning-away-memory-shipments-why-is-ram-still-so-expensive.html
+src: Notebookcheck: DDR5 RAM stays near $440 as TrendForce sees 2028 drop|https://www.notebookcheck.net/DDR5-RAM-stays-near-440-as-TrendForce-sees-2028-drop.1470130.0.html
+
+A slow PC used to have an easy answer: add memory, it is cheap. In December 2026 that advice is out of date. The cheapest 32 GB DDR5 kits cost about **430 to 440 US dollars**. The lowest price ever tracked for a similar kit was 72 dollars.
+
+So before you spend anything, find out what is really slowing you down. It takes two minutes and it is free.
+
+== The short version
+- If Windows runs from a mechanical hard drive, an **SSD** is almost always the best upgrade.
+- If you already have an SSD and memory stays above 85 to 90 % in normal use, **more RAM** helps. Buy only what you need.
+- If neither is true, **keep your money**. The cause is probably software.
+
+== Step 1: find out what is slow
+1. Use the PC as you do on a normal day. Open the browser and the programs you always have open.
+2. Press [[Ctrl]] + [[Shift]] + [[Esc]] to open Task Manager, and select **Performance** on the left.
+3. Look at **Disk 0 (C:)**. Windows writes **SSD** or **HDD** under the name. HDD means a mechanical hard drive.
+4. Look at **Memory**. Note the percentage in use.
+
+~ task-manager-performance.png | Task Manager on the Performance page. Disk 0 (C:) is listed as HDD (SATA) at 97 percent, and Memory at 3.2 of 4.0 GB, 80 percent
+
+This picture is from our own test PC, and it shows a classic case. The processor has room to spare at 34 %. The disk is a mechanical drive and it is working at 97 %. More processor power would change nothing here.
+
+We felt it, too. On 28 December that PC tried to install the monthly Windows update. After 2 hours and 40 minutes it was still working on it. It is a virtual PC with only 4 GB of memory, so yours may do better, but the pattern is a common one.
+
+== Step 2: read your result
+| What you see | What it means | What to do |
+| HDD, and the disk is often near 100 % | Windows waits for the disk all day | Move Windows to an SSD |
+| SSD, and memory is above 85 to 90 % | Windows runs out of room and uses the disk instead | Close programs first, then think about RAM |
+| SSD, and memory is below 70 % | The parts are not the problem | Check startup programs, the browser and malware |
+| Everything is low, but one program is slow | It is that program, or the internet | Update or reinstall it |
+
+These percentages are our rule of thumb, not an official limit.
+
+== Why RAM is so expensive
+Data centres for artificial intelligence buy enormous amounts of memory, and the same few factories supply everyone. They earn more from server memory, so less is left for home PCs.
+
+Prices should not fall soon. The research firm TrendForce expects them to level off towards the end of 2027 and to drop in 2028. Some makers think that supply could stay tight until 2029 or 2030. Nobody knows for sure, and forecasts have been wrong before.
+
+== Why SSDs are a better bet
+SSDs use another kind of chip, and there the news is better. In early December, TrendForce reported that one common type of flash chip lost 20 % on the open market **in a single week**. It expects contract prices to stay flat or fall by up to 5 % in the first quarter of 2027.
+
+Do not expect the shop price to follow the next day. An analyst quoted by PCWorld believes that savings take at least three to six months to reach PC buyers. If you can live with your PC until spring, waiting may pay off. If Windows takes minutes to open a folder, a small SSD today is worth more than a bargain in summer.
+
+== Before you buy an SSD
+- **Check the connector.** Older PCs use 2.5-inch SATA drives. Newer ones often have a slot for M.2 drives, which look like a stick of chewing gum. The manual of your PC or motherboard tells you which one fits.
+- **Choose the size.** For Windows, programs and documents, 500 GB is comfortable for most people. You can keep the old drive for photos and films.
+- **Decide how to move.** You can copy the whole drive with a cloning program, often free from the SSD maker, or install Windows again and start clean.
+
+! Back up your files before you touch the drive. Our [3-2-1 backup article](/articles/back-up-your-files-3-2-1.html) shows a simple way to do it.
+
+== Before you buy RAM
+- **Type matters.** DDR4 and DDR5 do not fit in each other's slots. In Task Manager, the Memory page shows the size and how many slots are used.
+- **Laptops may be sealed.** In many thin models the memory is soldered to the board and cannot be changed.
+- **Consider used memory.** RAM has no moving parts. DDR4 has gone up in price too, so compare first. A used module of the right type, from a shop that accepts returns, can still be a good deal.
+
+== What costs nothing
+Try these first. Many people stop here, happily.
+
+1. Turn off programs that start with Windows. Our [slow startup guide](/slow-pc/slow-startup.html) shows how.
+2. Close browser tabs that you are not using, and remove extensions that you do not need.
+3. If the disk stays at 100 %, follow the [disk guide](/slow-pc/disk-100-percent.html) before you buy a new one.
+4. Restart the PC at least once a week.
+
+If your PC still runs Windows 10, think about that first. A new part does not bring back security updates. See [Windows 10 after the end of support](/articles/windows-10-after-end-of-support.html).
+
+@@ qr-code-scams
+title: QR code scams: how to check a code before you scan it
+desc: Fake QR codes turn up on parking meters, in emails and inside parcels you never ordered. Where the real risk is, how to check a link, and what to do if you scanned one.
+date: 2026-12-29
+src: FTC: See a QR code parked somewhere? (September 2026)|https://consumer.ftc.gov/consumer-alerts/2026/09/see-qr-code-parked-somewhere-dont-scan-ityet
+src: FTC: That unexpected package could be a brushing scam (August 2026)|https://consumer.ftc.gov/consumer-alerts/2026/08/unexpected-package-you-got-could-be-brushing-scam
+src: FTC: QR code on an unexpected package|https://consumer.ftc.gov/consumer-alerts/2025/01/scam-alert-qr-code-unexpected-package
+src: UK National Cyber Security Centre: QR codes, what's the real risk?|https://ncsc.gov.uk/sites/default/files/2026-11/QR-Codes---whats-the-real-risk.pdf
+
+A QR code is a link you cannot read. That is what makes it handy, and it is also what makes it useful to a thief. You point the camera, a page opens, and you never saw the address.
+
+There is no need to be afraid of every menu in every café. The risk depends a lot on **where** the code is. Once you know that, one quick check is enough.
+
+== Where the risk is high, and where it is low
+The UK's National Cyber Security Centre (NCSC) looked at this question. It says that codes in pubs and restaurants are probably safe, and that open public places and emails deserve more care.
+
+| Where you find the code | Risk | Why |
+| On the table in a restaurant | Low | Staff see it every day |
+| On a parking meter or in a station | Higher | Anyone can put a sticker on it |
+| In an email or text message | High | It hides the link from you, and sometimes from spam filters |
+| In a parcel you did not order | High | Its only purpose is to make you scan |
+
+== Three tricks to know
+**The sticker on the meter.** The FTC has reports of scammers who cover the real code on a parking meter with their own. You think you are paying for parking. In fact you are typing your card number into a copy of the page.
+
+**The email with a code in it.** A message says your password expires today, or that a document is waiting, and asks you to scan. Security experts call this "quishing". Scanning moves you from your computer to your phone, where the address is harder to see. At work, it also takes you away from the protection your company has on its computers.
+
+**The mystery parcel.** A cheap item arrives in your name, with a card: "Scan to see who sent this gift." The FTC warns that the code can lead to a page that steals card numbers and passwords. The parcel itself may be part of a "brushing" scam, in which a seller uses your name to post fake reviews.
+
+== How to check a code in ten seconds
+1. **Look at the code itself.** Is it a sticker on top of another one? Are the edges lifting? If so, do not scan it.
+2. **Point the camera, but do not tap yet.** Most phones show the address first. Use the camera app that came with your phone. The NCSC advises against installing a separate scanner app.
+3. **Read the address from right to left, up to the first single slash.** What counts is the name just before it. In `parking.example.com/pay`, the site is `example.com`. In `example.com.pay-now.site/login`, the site is `pay-now.site`, whatever stands at the front.
+4. **Look for small mistakes.** A swapped letter, an extra dash or a short link that hides the real address are good reasons to stop.
+5. **When in doubt, go there yourself.** Open the official app or type the address. For parking, the operator's name and app are usually printed on the meter.
+
+? The name in front of the first single slash is the company you expected, with no extra words after it.
+
+! A padlock or "https" does not mean that a page is honest. It only means that the connection is private. Fake pages have it too.
+
+== What a code can and cannot do
+Scanning alone normally does very little. It reads a piece of text, usually a link. The harm comes from what you do next: enter a password, type a card number, approve a payment or install an app.
+
+So if you scanned a strange code and closed the page at once, you are most likely fine. Keep your phone updated, because updates close the rare holes that a page could use without your help.
+
+== If you already entered your details
+Act today, in this order:
+
+1. **Card number:** call your bank, using the number on the back of the card. Ask them to block the card and send a new one.
+2. **Password:** change it at once on the real site, and everywhere else you used it. Then turn on two-step verification. Our [password article](/articles/strong-passwords-two-step.html) explains both.
+3. **App installed from the page:** delete it. If it asked for special permissions, back up your photos and think about resetting the phone.
+4. **Watch your statements** for a few weeks. Thieves often try a very small payment first.
+5. **Report it.** Tell the parking operator or the shop, so that they can remove the sticker. In the US, report it at ReportFraud.ftc.gov.
+
+== If you use QR codes in your business
+Print the web address under the code, so customers can compare it. Check your posters and terminals for stickers every week. And never send customers an email that asks them to scan a code to sign in. It teaches them the very habit that thieves need.
+
+Emails without a code use the same tricks. See [how to spot a phishing email](/security/spot-phishing-email.html).
+
+@@ usb-c-cables-explained
+title: USB-C cables explained: why they look the same but are not
+desc: One USB-C cable charges a laptop and moves a film in seconds. Another only charges slowly. What the 60W, 240W and Gbps labels mean, and which cable to buy.
+date: 2026-12-29
+src: USB-IF: Cables and connectors, logo requirements|https://usb.org/cable_connector
+src: USB-IF: USB Type-C cable logo usage guidelines (January 2026)|https://usb.org/sites/default/files/usb_type-c_cable_logo_usage_guidelines_jan26_final.pdf
+
+Two USB-C cables lie on your desk. They have the same plug and the same colour. With one, your laptop charges in an hour and an external drive flies. With the other, the laptop complains about a slow charger and the monitor stays black.
+
+Neither is broken. USB-C is only **the shape of the plug**. It says nothing about what the cable can do. Two numbers tell you that: watts and gigabits.
+
+== The short version
+- **Watts (W)** tell you how much power the cable can carry: 60 W or 240 W.
+- **Gigabits per second (Gbps)** tell you how fast it moves data.
+- A cable with only a watt number is a charging cable. It moves data slowly.
+- For a phone, almost any decent cable will do. For a laptop, a monitor or a fast drive, read the label.
+
+== The number for power
+Certified USB-C cables come in two classes, **60 W** and **240 W**. You may still find cables marked 100 W. They belong to an older class that is no longer certified, but they still work up to that limit.
+
+| Device | Typical need | Cable to use |
+| Phone, earbuds, watch | Under 45 W | 60 W |
+| Tablet or light laptop | 30 to 65 W | 60 W, or 240 W to be safe |
+| Large or gaming laptop | 100 W or more | 240 W |
+
+The typical needs are our estimate. The exact figure is printed on your charger, or in the manual.
+
+A 240 W cable does not push 240 W into your phone. The charger and the device agree on the power first, and the device takes only what it can use. So a stronger cable is never dangerous for a small device. It just costs more, and it is often thicker.
+
+== The number for speed
+This is where most people are surprised. Many cables, including some that come in the box with a phone, only move data at 480 Mbps. That speed dates from the year 2000.
+
+Here is what it means if you copy a 50 GB folder of videos. We worked out the times from the maximum speed on the label. Real life is always slower.
+
+| Label on the cable | Best possible time for 50 GB |
+| No number, or 480 Mbps | About 14 minutes |
+| 5 Gbps | 80 seconds |
+| 10 Gbps | 40 seconds |
+| 20 Gbps | 20 seconds |
+| 40 Gbps | 10 seconds |
+| 80 Gbps | 5 seconds |
+
+The slowest part always decides. A 40 Gbps cable will not speed up a USB stick that reads at 1 Gbps, or a phone whose port only knows 480 Mbps. Check the device before you pay for a faster cable.
+
+== How to read the label
+The USB Implementers Forum, or USB-IF, is the group behind the standard. For a USB-C to USB-C cable to be certified, the power figure must be **on the cable itself**. If the cable is faster than 480 Mbps, the speed must be there as well. A good label looks like "40Gbps 240W".
+
+What if there is no label? Then the cable is either old or not certified. It may still be good, but you have to trust the seller. We would use it for charging a phone and nothing more.
+
+Older names such as "SuperSpeed", "USB 3.2 Gen 2" and "USB4 Gen 3" cause more confusion than they solve. Ignore them and look for the number in Gbps.
+
+== And Thunderbolt?
+Thunderbolt uses the same plug and carries a small lightning symbol with a number. Thunderbolt 3 and 4 run at 40 Gbps, and Thunderbolt 5 goes to 80 Gbps or more. These cables also work as normal USB-C cables, so one of them is a good choice for a drawer that should hold a single cable. They are also the most expensive ones.
+
+== Which one should you buy?
+1. **Only charging a phone:** a certified 60 W cable, as long as you like.
+2. **One cable for the travel bag:** 240 W with 20 or 40 Gbps, about one metre long.
+3. **An external SSD:** match the speed printed on the drive, usually 10 or 20 Gbps.
+4. **A monitor:** 20 Gbps or more. Check that the port on your PC supports video, because not all of them do. Look for a small screen symbol, or in the manual.
+
+Keep fast cables short. Speed gets harder with length, so a cheap three-metre cable that promises 40 Gbps deserves some doubt.
+
+== Test the cable you already have
+You do not need a measuring device. Swap one thing at a time.
+
+1. Connect the laptop with its original charger and the cable you want to test. If Windows warns about a slow charger, the cable or the charger is too weak.
+2. Try the same charger with another cable. If the warning goes away, it was the cable.
+3. For speed, copy one large file to an external SSD and watch the figure in the copy window. If it stays around 40 MB/s, you are probably on a 480 Mbps cable.
+4. Put a piece of tape on each cable and write down what you found. You will thank yourself next year.
+
+! Throw away a cable that gets hot, has a loose plug or shows bare wire. No label makes a damaged cable safe.
+
+If a device does not appear at all, the cable is only one of the possible causes. Our guide to a [USB device that is not recognised](/hardware/usb-device-not-recognized.html) goes through the others.
+
+@@ sell-or-give-away-windows-pc
+title: Before you sell or give away your PC: how to erase it
+desc: Deleting your files is not enough. A checklist to back up, sign out, reset Windows 11 with the Clean data option, and remove the PC from your Microsoft account.
+date: 2026-12-29
+src: Microsoft Support: Reset your PC|https://support.microsoft.com/en-us/windows/experience/backup-recovery/reset-your-pc
+src: Microsoft Support: Before you recycle, sell, or gift your Xbox or Windows PC|https://support.microsoft.com/en-us/accounts-billing/security/before-you-recycle-sell-or-gift-your-xbox-or-windows-pc
+
+Your old PC knows a lot about you. It holds photos, tax papers, saved passwords and years of email. Dragging all of it to the Recycle Bin does not remove it. Even after you empty the bin, much of the data can still be read with free recovery programs.
+
+Windows 11 has a tool that does the job properly, and it is already on your PC. The work takes about half an hour of your attention, plus a few hours during which the PC works alone. Do it the day before the buyer comes, not while they wait at the door.
+
+== The checklist
+1. Copy your files and check the copy.
+2. Save the things people forget: codes, licences and saved passwords.
+3. Sign out of your programs.
+4. Reset Windows with **Remove everything** and **Clean data**.
+5. Remove the PC from your Microsoft account.
+
+== 1. Copy your files, and check the copy
+Copy your files to an external drive or to the cloud. Then open a few of them **from another computer**. A backup that you have never opened is only a hope. Our [3-2-1 backup article](/articles/back-up-your-files-3-2-1.html) explains a method that takes little effort.
+
+Look beyond the Documents folder. Check Downloads, the desktop, Pictures and any second drive.
+
+== 2. Save what people forget
+- **The authenticator app or the codes** for two-step sign-in, if you use them on this PC.
+- **Passwords saved in the browser.** Make sure that they sync to your account, or export them.
+- **Licence keys** for programs you paid for. Some programs must be deactivated on the old PC before you can use them on the new one.
+- **The BitLocker recovery key.** If the drive is encrypted, you may be asked for it during the reset. Microsoft shows your keys at `account.microsoft.com/devices/recoverykey`.
+- **Email stored only on this PC**, for example in an Outlook data file.
+
+== 3. Sign out of your programs
+The reset removes your programs, but online services may still list the old PC as a trusted device. Sign out of your browser, cloud storage, messaging and music apps. It takes five minutes and saves you a surprise later.
+
+== 4. Reset Windows
+Connect a laptop to its charger first. The PC must not lose power halfway.
+
+1. Open **Settings > System > Recovery**.
+2. Next to **Reset this PC**, select **Reset PC**.
+3. Choose **Remove everything**. The other option, **Keep my files**, is for repairs. Do not use it here.
+4. Choose **Cloud download** or **Local reinstall**. Cloud download gets a fresh copy of Windows and needs a good connection. Local reinstall uses the files on the PC.
+5. On the page with the settings, select **Change settings** and turn on **Clean data**. This is the step that most people miss.
+6. Read the summary, and confirm.
+
+~ recovery-settings.png | Windows 11 Settings, System, Recovery page. Under Recovery options, the first row is Reset this PC with a Reset PC button
+
+We opened this page on our test PC on 29 December 2026, with Windows 11 version 26H2. We did not run the reset, so steps 3 to 6 follow Microsoft's instructions.
+
+! This deletes everything, and there is no way back. Stop here if you have not opened your backup on another computer.
+
+The screen can stay black for 15 minutes or more. Microsoft warns that restarting the PC by hand during that time can make the reset fail, so leave it alone.
+
+? The PC starts with the first Windows setup screen and asks for a country or region. Switch it off there. The new owner can continue from that point.
+
+== What does "Clean data" do?
+| Choice | What happens | Good for |
+| Keep my files | Windows is reinstalled, your documents stay | Repairing your own PC |
+| Remove everything | Files, programs and settings are deleted | Giving the PC to someone in your home |
+| Remove everything and Clean data | The drive is cleaned as well, which makes recovery harder | Selling, donating or recycling |
+
+Cleaning takes much longer, above all on a large mechanical drive. Let it run overnight.
+
+Microsoft is open about the limits: this function is made for home users and **does not meet government or industry standards** for erasing data. If the PC held medical, legal or company data, ask the IT department, or take the drive out and have it destroyed by a certified service.
+
+== 5. Remove the PC from your account
+On another device, open `account.microsoft.com/devices` and sign in. Find the old PC, select **Show details**, then **More actions > Remove**. Tick the box to confirm, and select **Remove**. Use **Unlink** as well if the PC still counts towards your limit in the Microsoft Store.
+
+== What if the PC does not start?
+You cannot run a reset on a PC that does not start, but the data is still on the drive. Take the drive out. In most desktop PCs and many laptops, it is held by a few screws. Keep it, or put it in a case and use it as an external drive.
+
+If the PC starts but Windows does not, you may still reach the recovery menu. Choose **Troubleshoot > Reset this PC** there.
+
+== A fair deal for the next owner
+- Wipe the keyboard and the screen, and include the original charger.
+- Say honestly how long the battery lasts and what does not work.
+- Check whether the PC can run Windows 11. A PC that is stuck on Windows 10 [no longer gets free security updates](/articles/windows-10-after-end-of-support.html), and the buyer should know that.
+
+If nobody wants it, take it to an electronics collection point. Batteries and circuit boards do not belong in the household bin.

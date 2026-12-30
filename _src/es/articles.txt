@@ -2,6 +2,7 @@
 title: Actualización de Windows 11 de diciembre de 2026: qué cambia y qué vigilar
 desc: La actualización de seguridad de diciembre de 2026 corrige la impresión, la tecla Copilot y los certificados Secure Boot, y tiene problemas conocidos. Qué revisar después de instalarla.
 date: 2026-12-08
+updated: 2026-12-29
 src: Microsoft Support: notas de la versión KB5135566|https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update
 src: Guía de actualizaciones de seguridad de Microsoft, diciembre de 2026|https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec
 
@@ -26,7 +27,7 @@ Microsoft publicó **KB5135566** el 8 de diciembre de 2026. Es la actualización
 2. Abre **Configuración > Sistema > Acerca de** y compara la compilación del sistema con esta lista: 26100.10248 para 24H2, 26200.10248 para 25H2 y 26300.10248 para 26H2.
 ? Deberías ver la misma compilación de la lista, o una superior dentro de la misma serie.
 ~ winver-build.png | Ventana Acerca de Windows con la versión 26H2 y la compilación 26300.9457
-Forma rápida de verla: pulsa **Windows + R**, escribe `winver` y pulsa Intro. Lo hicimos en un PC de prueba el 28 de diciembre. Mostró 26300.9457, inferior a la lista, así que faltaba la actualización de diciembre. Windows Update ofreció entonces KB5143899, compilación 26300.10253.
+Forma rápida de verla: pulsa **Windows + R**, escribe `winver` y pulsa Intro. Lo hicimos en un PC de prueba el 28 de diciembre. Mostró 26300.9457, inferior a la lista, así que faltaba la actualización de diciembre. Windows Update ofreció entonces KB5143899, compilación 26300.10253. El primer intento no terminó: un día después, el PC seguía con la compilación antigua. Vuelve a mirar el número después de reiniciar y repite el paso 1 si no ha cambiado.
 3. Si la instalación falla con 0x800f081f, espera a la reparación automática. Si no pasa nada, ve a **Configuración > Sistema > Recuperación** y pulsa **Reinstalar ahora** en **Solucionar problemas con Windows Update**. Tus aplicaciones, archivos y ajustes se conservan.
 
 ! Guarda tu trabajo y cierra los archivos antes de reiniciar.
@@ -345,3 +346,429 @@ Algunos equipos necesitan una actualización de firmware del fabricante antes de
 
 == PCs antiguos
 Un ordenador muy viejo quizá nunca reciba el firmware que necesita. Seguirá funcionando, pero es una razón más para planear su relevo, sobre todo si además usa un Windows sin soporte.
+
+@@ eu-replaceable-batteries-2027
+title: Baterías reemplazables en la UE desde 2027: qué cambia
+desc: Desde el 18 de febrero de 2027, casi todo aparato nuevo vendido en la UE tendrá una batería que puedas cambiar tú. Los móviles siguen otra norma. Te lo explicamos.
+date: 2026-12-29
+src: EUR-Lex: Reglamento (UE) 2023/1542 sobre pilas y baterías (artículo 11)|https://eur-lex.europa.eu/eli/reg/2023/1542/oj
+src: EUR-Lex: directrices de la Comisión sobre baterías extraíbles, C/2025/214|https://eur-lex.europa.eu/eli/C/2025/214/oj
+src: EUR-Lex: Reglamento Delegado (UE) 2026/1770 sobre las excepciones|https://eur-lex.europa.eu/eli/reg_del/2026/1770/oj
+src: EUR-Lex: Reglamento (UE) 2023/1670 sobre móviles y tabletas|https://eur-lex.europa.eu/eli/reg/2023/1670/oj
+src: Right to Repair Europe: análisis de las directrices (en inglés)|https://repair.eu/news/making-batteries-removable-and-replaceable-a-closer-look-at-the-new-eu-guidelines/
+
+Una batería gastada es uno de los motivos más habituales para tirar un aparato que, por lo demás, funciona. La Unión Europea quiere cambiarlo. Desde el **18 de febrero de 2027**, la mayoría de los productos nuevos con batería portátil deberán permitir que la saques y pongas otra tú mismo.
+
+Quizá hayas leído que todos los móviles volverán a tener una batería de quitar y poner. La ley no dice exactamente eso. Aquí tienes lo que sí dice, sin lenguaje jurídico.
+
+== En pocas palabras
+- La norma afecta a los productos nuevos que lleguen al mercado de la UE desde el 18 de febrero de 2027. No afecta a lo que ya tienes en casa.
+- Debes poder cambiar la batería con herramientas que cualquiera puede comprar.
+- Los móviles y las tabletas siguen una norma propia, que ya se aplica y que admite una excepción para baterías muy duraderas.
+- Algunos relojes inteligentes, juguetes y aparatos médicos podrán llevar una batería que solo cambie un profesional.
+
+== Qué significa «reemplazable»
+La ley no pide una batería que salga con un clic. Pide una que una persona corriente pueda quitar con **herramientas disponibles en el mercado**. Un destornillador de ferretería vale.
+
+Lo que el fabricante no puede hacer es obligarte a usar alguna de estas cosas:
+
+- una herramienta especial, salvo que venga gratis con el producto
+- una herramienta que solo tenga el fabricante
+- calor o disolventes para abrir la carcasa
+
+El último punto es importante. Muchos aparatos finos van hoy pegados, y los talleres ablandan el pegamento con calor. Un diseño así no cumple la norma general.
+
+== Dos reglas que te ahorrarán dinero
+Lo de abrir la carcasa se lleva los titulares. Hay dos reglas más discretas que pueden ayudarte más.
+
+**Tiene que haber baterías de repuesto.** El fabricante debe ofrecer la batería como recambio durante al menos cinco años desde que ponga a la venta la última unidad del modelo. El precio debe ser «razonable y no discriminatorio». La ley no da una cifra, y las asociaciones de reparación han criticado ese hueco.
+
+**El software no puede impedir el cambio.** Algunos aparatos comprueban el número de serie de la pieza y protestan, o pierden funciones, si no es la original. Las directrices de la Comisión citan esa práctica, conocida como emparejamiento de piezas, como ejemplo de software que estorba. Una batería compatible debe poder funcionar.
+
+== Por qué los móviles son distintos
+Los móviles y las tabletas tienen su propia norma europea desde el **20 de junio de 2025**. Las directrices de la Comisión aclaran que, para quitar y cambiar la batería, manda esa norma.
+
+Según ella, el fabricante de un móvil puede elegir:
+
+| Opción | Qué debe hacer el fabricante | Quién cambia la batería |
+| Fácil de cambiar | Vender la batería de repuesto a todo el mundo | Tú o cualquier taller |
+| Difícil de gastar | Conservar al menos el 83 % de la capacidad tras 500 cargas completas y el 80 % tras 1.000, y cumplir la protección IP67 contra polvo y agua | Un reparador profesional |
+
+Por tanto, en 2027 un móvil cerrado puede seguir siendo legal. Tiene que ganárselo con una batería que dure y un cuerpo que aguante el agua. En los dos casos, las baterías de móvil deben seguir disponibles como recambio siete años después de que el modelo deje de venderse.
+
+== Los productos con excepción
+En octubre de 2026 la Comisión publicó una lista de excepciones más larga. Está en vigor desde el 11 de noviembre de 2026. Los productos de la lista también necesitan una batería que se pueda cambiar, pero el fabricante puede dejar ese trabajo a un profesional independiente.
+
+La lista incluye:
+
+- dispositivos que se llevan puestos, pequeños o sellados, como algunos relojes y pulseras de actividad
+- juguetes con batería recargable, hasta el 31 de julio de 2030
+- aparatos pensados para usarse en el agua o lavarse, como los cepillos de dientes eléctricos
+- algunos aparatos médicos, termómetros inalámbricos de cocina y equipos para zonas con riesgo de explosión
+
+No es un cheque en blanco. En casi todos esos casos, la excepción solo vale si hace falta para proteger al usuario y al aparato.
+
+== ¿Conviene esperar para comprar?
+Si lo necesitas ya, probablemente no. Unas pocas costumbres valen más que una fecha en el calendario.
+
+1. Antes de comprar, busca el nombre del modelo junto a «cambiar batería». Mira si hay recambio y cuánto cuesta.
+2. Busca una guía de reparación. Si el primer paso es una pistola de calor, cuenta con pagar un taller.
+3. En un móvil, mira la etiqueta energética de la UE. Indica cuántos ciclos de carga aguanta la batería y una nota de lo fácil que es repararlo.
+4. Si quieres unos auriculares, un altavoz o una aspiradora y no tienes prisa, los modelos pensados para la nueva norma deberían ser más fáciles de conservar.
+
+! No abras nunca una batería hinchada, ni la pinches ni la dobles. Apaga el aparato, aléjalo de todo lo que pueda arder y llévalo a un taller o a un punto de recogida de pilas.
+
+== ¿Y si vives fuera de la UE?
+La ley solo obliga en los productos que se venden en la UE. Los fabricantes suelen preferir un único diseño para todo el mundo, así que parte de la ventaja puede llegar a otros países. Nadie está obligado a ello, de modo que comprueba cada modelo.
+
+Si tu móvil actual dura poco, una batería nueva no siempre es la solución. Empieza por nuestra guía sobre el [móvil que se queda sin batería muy rápido](/es/mobile/battery-drains-fast.html).
+
+@@ ai-voice-cloning-family-scams
+title: Estafas con voz clonada por IA: ¿es de verdad tu familia?
+desc: Con un audio corto pueden copiar la voz de un familiar y llamarte para pedir dinero. Cómo funciona la estafa, qué decir por teléfono y cómo acordar una palabra clave.
+date: 2026-12-29
+src: FTC: cómo detectar las estafas del nieto (noviembre de 2026)|https://consumidor.ftc.gov/alertas-para-consumidores/2026/11/abuelo-necesito-tu-ayuda-como-detectar-y-evitar-las-estafas-del-nieto
+src: FTC: los estafadores usan inteligencia artificial en las falsas emergencias|https://consumidor.ftc.gov/alertas-para-consumidores/2023/03/los-estafadores-usan-inteligencia-artificial-para-perfeccionar-sus-esquemas-de-emergencia-familiar
+src: FBI IC3: uso de la IA generativa en fraudes (en inglés)|https://www.ic3.gov/PSA/2024/PSA241203
+src: FBI IC3: estafadores que se hacen pasar por el IC3, julio de 2026 (en inglés)|https://www.ic3.gov/PSA/2026/PSA260720
+
+Suena el teléfono. Es tu nieto y está llorando. Ha tenido un accidente, necesita dinero esta noche y te pide que no se lo digas a sus padres. La voz es idéntica.
+
+Puede que no sea él. La Comisión Federal de Comercio de Estados Unidos (FTC) advierte de que a un estafador le basta con **un audio corto** y un programa de clonación para sonar como alguien a quien quieres. El audio puede salir de un vídeo publicado en internet.
+
+La buena noticia es que no necesitas notar la diferencia. Necesitas una costumbre: colgar y volver a llamar.
+
+== Qué hacer durante la llamada
+Sigue este orden. Funciona aunque la voz sea perfecta.
+
+1. **Deja de hablar de dinero.** Di «te llamo ahora mismo» y cuelga. Un familiar de verdad lo entenderá. Un estafador hará lo posible por que no cuelgues.
+2. **Llama a esa persona al número que ya tienes.** No uses un número que te dé quien llama ni pulses rellamada.
+3. **¿No contesta? Llama a alguien cercano.** Un padre, la pareja o un compañero de piso suele aclararlo en un minuto.
+4. **Pide la palabra clave de la familia**, si tenéis una. Sin palabra no hay dinero.
+5. **Si crees que alguien corre peligro real, llama tú al número de emergencias** de tu país.
+
+! Una videollamada no es una prueba. La FTC y el FBI advierten de que también se puede falsificar la imagen de una persona, no solo la voz.
+
+== Cómo reconocer la trampa
+La voz cambia de una llamada a otra. El guion, casi nunca. Fíjate en estas cuatro cosas juntas:
+
+- **Una emergencia.** Una detención, un choque, un hospital, un móvil perdido en el extranjero.
+- **Mucha prisa.** Tienes que actuar ya, antes de poder pensar.
+- **Un secreto.** «No se lo digas a mamá». Sirve para que no lo compruebes.
+- **Una forma de pago rara.** Una transferencia, criptomonedas, una aplicación de pagos o los números de una tarjeta regalo. Todo eso es difícil de recuperar.
+
+Quien llama puede saber datos reales, como el nombre de tu calle o dónde estudia tu sobrina. Eso demuestra poco. La gente publica esos detalles en redes sociales todos los días.
+
+== Acordad una palabra clave esta noche
+El FBI recomienda acordar con la familia **una palabra o frase secreta**. No cuesta nada y se hace en cinco minutos durante la cena. Para que funcione:
+
+- Elegid algo raro y fácil de recordar, como «paraguas morado». Evitad mascotas, cumpleaños y calles, porque son fáciles de averiguar.
+- Decidla en persona o en una llamada que hayáis hecho vosotros. No la escribáis en un grupo de chat.
+- Acordad también la regla: quien pida dinero por teléfono tiene que decir la palabra.
+- Practicadlo una vez. Los mayores y los niños recuerdan mejor un juego que un aviso.
+- Cambiadla si la oye alguien de fuera.
+
+¿Aún no tenéis palabra? Pregunta algo que no esté en internet: «¿Qué comimos la última vez que viniste?». Es peor que una palabra clave, porque se puede adivinar o esquivar. Volver a llamar sigue siendo la mejor prueba.
+
+== ¿Hay que borrar los vídeos?
+No hace falta desaparecer de internet. El FBI sugiere limitar cuánta voz e imagen tuya es pública, poner las cuentas en privado y aceptar solo a seguidores que conozcas.
+
+Un buen primer paso es abrir tu perfil en una ventana privada del navegador, sin iniciar sesión. Lo que veas ahí lo puede ver cualquier desconocido.
+
+Esto reduce el riesgo, pero no lo elimina. Tu voz puede estar en el vídeo de un amigo o en el saludo del buzón de voz. Por eso importa más la costumbre de volver a llamar.
+
+== Si ya has enviado dinero
+No te avergüences y no esperes. Lo que cuenta es la rapidez.
+
+1. **Llama a tu banco** o al servicio de pago. Di que ha sido un fraude y pide que paren o anulen el pago.
+2. **Tarjetas regalo:** contacta con la empresa que emitió la tarjeta y ten a mano la tarjeta y el recibo.
+3. **Guarda las pruebas.** El número, la hora de la llamada, los mensajes y los recibos.
+4. **Denúncialo** ante la policía de tu país. En Estados Unidos, usa ReporteFraude.ftc.gov y www.ic3.gov.
+5. **Avisa a tu familia.** La misma persona puede probar después con tu hermana.
+
+Desconfía también de la siguiente llamada. El FBI avisó en julio de 2026 de que a quienes han perdido dinero los contactan otra vez delincuentes que fingen ser del FBI y prometen recuperarlo. El IC3 auténtico no llama ni escribe a la gente por sus denuncias.
+
+Si además te pidieron instalar algo en el ordenador, sigue nuestro artículo sobre [llamadas falsas de soporte técnico](/es/articles/tech-support-scam-calls.html).
+
+== Una frase para recordar
+Escríbela en una nota junto al teléfono de la persona que te preocupa: **«Cuelga. Llama tú. Después decide».**
+
+@@ old-pc-ssd-or-ram-2027
+title: PC viejo en 2027: ¿comprar un SSD, más RAM o nada?
+desc: La RAM cuesta unas seis veces más que en su mínimo y los SSD podrían bajar. Cómo saber qué frena tu PC y qué mejora merece el dinero ahora mismo.
+date: 2026-12-29
+src: PCWorld: por qué la RAM sigue tan cara, 10 de diciembre de 2026 (en inglés)|https://www.pcworld.com/article/3310676/pc-makers-are-turning-away-memory-shipments-why-is-ram-still-so-expensive.html
+src: Notebookcheck: la RAM DDR5 se mantiene cerca de los 440 dólares|https://www.notebookcheck.org/La-RAM-DDR5-se-mantiene-cerca-de-los-440-mientras-TrendForce-preve-una-caida-del-precio-en-2028.1470152.0.html
+
+Un PC lento tenía antes una respuesta fácil: ponle más memoria, que es barata. En diciembre de 2026 ese consejo ya no vale. Los kits DDR5 de 32 GB más baratos cuestan entre **430 y 440 dólares**. El precio más bajo registrado para un kit parecido fue de 72 dólares.
+
+Así que, antes de gastar, averigua qué es lo que de verdad frena tu PC. Se tarda dos minutos y es gratis.
+
+== En pocas palabras
+- Si Windows funciona desde un disco duro mecánico, un **SSD** es casi siempre la mejor mejora.
+- Si ya tienes un SSD y la memoria pasa del 85 o 90 % en un uso normal, **más RAM** ayuda. Compra solo la que necesites.
+- Si no se cumple ninguna de las dos cosas, **guarda el dinero**. Lo más probable es que el problema sea de software.
+
+== Paso 1: averigua qué va lento
+1. Usa el PC como un día cualquiera. Abre el navegador y los programas que siempre tienes abiertos.
+2. Pulsa [[Ctrl]] + [[Mayús]] + [[Esc]] para abrir el Administrador de tareas y elige **Rendimiento** a la izquierda.
+3. Mira **Disco 0 (C:)**. Debajo del nombre, Windows escribe **SSD** o **HDD**. HDD significa disco duro mecánico.
+4. Mira **Memoria** y apunta el porcentaje en uso.
+
+~ task-manager-performance.png | Administrador de tareas en inglés, página de rendimiento. Disk 0 (C:) aparece como HDD (SATA) al 97 por ciento y la memoria, con 3,2 de 4,0 GB, al 80 por ciento
+
+La imagen es de nuestro PC de prueba, con Windows en inglés, y muestra un caso de manual. Al procesador le sobra capacidad: está al 34 %. El disco es mecánico y trabaja al 97 %. Aquí, un procesador más potente no cambiaría nada.
+
+También lo hemos sufrido. El 28 de diciembre, ese PC intentó instalar la actualización mensual de Windows. Después de 2 horas y 40 minutos seguía en ello. Es un PC virtual con solo 4 GB de memoria, así que el tuyo puede ir mejor, pero la situación es muy común.
+
+== Paso 2: interpreta el resultado
+| Lo que ves | Qué significa | Qué hacer |
+| HDD, y el disco suele estar cerca del 100 % | Windows se pasa el día esperando al disco | Pasa Windows a un SSD |
+| SSD, y la memoria supera el 85 o 90 % | A Windows le falta sitio y usa el disco en su lugar | Primero cierra programas y después piensa en la RAM |
+| SSD, y la memoria está por debajo del 70 % | Las piezas no son el problema | Revisa los programas de inicio, el navegador y el malware |
+| Todo está bajo, pero un programa va lento | Es ese programa, o internet | Actualízalo o reinstálalo |
+
+Los porcentajes son nuestra regla práctica, no un límite oficial.
+
+== Por qué está tan cara la RAM
+Los centros de datos para inteligencia artificial compran cantidades enormes de memoria, y las mismas pocas fábricas abastecen a todos. Ganan más con la memoria para servidores, así que queda menos para los PC de casa.
+
+No se espera una bajada pronto. La consultora TrendForce cree que los precios se estabilizarán hacia finales de 2027 y bajarán en 2028. Algunos fabricantes creen que la escasez podría durar hasta 2029 o 2030. Nadie lo sabe con certeza, y estas previsiones ya han fallado otras veces.
+
+== Por qué un SSD es mejor apuesta
+Los SSD usan otro tipo de chip, y ahí las noticias son mejores. A principios de diciembre, TrendForce informó de que un tipo común de chip flash bajó un 20 % en el mercado libre **en una sola semana**. Para el primer trimestre de 2027 espera precios de contrato estables o con bajadas de hasta el 5 %.
+
+No esperes que la tienda baje el precio al día siguiente. Un analista citado por PCWorld calcula que el ahorro tarda al menos de tres a seis meses en llegar a quien compra un PC. Si puedes aguantar unos meses, esperar puede compensar. Si Windows tarda minutos en abrir una carpeta, un SSD pequeño hoy vale más que una ganga dentro de medio año.
+
+== Antes de comprar un SSD
+- **Comprueba el conector.** Los PC antiguos usan unidades SATA de 2,5 pulgadas. Los más nuevos suelen tener una ranura para unidades M.2, que parecen una tira de chicle. El manual del PC o de la placa base te dice cuál encaja.
+- **Elige el tamaño.** Para Windows, programas y documentos, 500 GB son cómodos para la mayoría. Puedes dejar el disco viejo para fotos y películas.
+- **Decide cómo hacer el cambio.** Puedes copiar la unidad entera con un programa de clonación, que el fabricante del SSD suele ofrecer gratis, o instalar Windows de nuevo y empezar limpio.
+
+! Haz una copia de tus archivos antes de tocar el disco. Nuestro [artículo sobre copias 3-2-1](/es/articles/back-up-your-files-3-2-1.html) explica una forma sencilla.
+
+== Antes de comprar RAM
+- **El tipo importa.** La DDR4 y la DDR5 no encajan una en la ranura de la otra. En el Administrador de tareas, la página Memoria muestra el tamaño y cuántas ranuras están en uso.
+- **Algunos portátiles no se pueden ampliar.** En muchos modelos finos, la memoria va soldada a la placa y no se puede cambiar.
+- **Piensa en la segunda mano.** La RAM no tiene piezas móviles. La DDR4 también ha subido, así que compara antes. Un módulo usado, del tipo correcto y de una tienda que acepte devoluciones, puede ser buena compra.
+
+== Lo que no cuesta nada
+Prueba esto primero. Mucha gente se queda aquí, y tan contenta.
+
+1. Desactiva los programas que arrancan con Windows. Nuestra [guía del arranque lento](/es/slow-pc/slow-startup.html) explica cómo.
+2. Cierra las pestañas del navegador que no uses y quita las extensiones que no necesites.
+3. Si el disco sigue al 100 %, sigue la [guía del disco](/es/slow-pc/disk-100-percent.html) antes de comprar otro.
+4. Reinicia el PC al menos una vez por semana.
+
+Si tu PC todavía usa Windows 10, piensa primero en eso. Una pieza nueva no te devuelve las actualizaciones de seguridad. Lee [Windows 10 después del fin del soporte](/es/articles/windows-10-after-end-of-support.html).
+
+@@ qr-code-scams
+title: Estafas con códigos QR: cómo comprobarlos antes de abrir
+desc: Hay códigos QR falsos en parquímetros, correos y paquetes que nunca pediste. Dónde está el riesgo real, cómo leer el enlace y qué hacer si ya escaneaste uno.
+date: 2026-12-29
+src: FTC: códigos QR en parquímetros, septiembre de 2026 (en inglés)|https://consumer.ftc.gov/consumer-alerts/2026/09/see-qr-code-parked-somewhere-dont-scan-ityet
+src: FTC: ese paquete inesperado podría ser una estafa (agosto de 2026)|https://consumidor.ftc.gov/alertas-para-consumidores/2026/08/ese-paquete-inesperado-que-recibiste-podria-ser-una-estafa-brushing
+src: FTC: código QR en un paquete inesperado|https://consumidor.ftc.gov/alertas-para-consumidores/2025/01/alerta-de-estafa-codigo-qr-en-un-paquete-inesperado
+src: NCSC del Reino Unido: cuál es el riesgo real de los códigos QR (en inglés)|https://ncsc.gov.uk/sites/default/files/2026-11/QR-Codes---whats-the-real-risk.pdf
+
+Un código QR es un enlace que no puedes leer. Por eso es cómodo, y por eso mismo le sirve a un ladrón. Apuntas con la cámara, se abre una página y nunca has visto la dirección.
+
+No hace falta tener miedo del menú de cada bar. El riesgo depende mucho de **dónde** está el código. Cuando sabes eso, basta con una comprobación rápida.
+
+== Dónde el riesgo es alto y dónde es bajo
+El centro de ciberseguridad del Reino Unido (NCSC) ha estudiado esta pregunta. Dice que los códigos de bares y restaurantes son probablemente seguros, y que los lugares públicos abiertos y los correos piden más cuidado.
+
+| Dónde está el código | Riesgo | Por qué |
+| En la mesa de un restaurante | Bajo | El personal lo ve todos los días |
+| En un parquímetro o una estación | Mayor | Cualquiera puede pegar una pegatina encima |
+| En un correo o un mensaje | Alto | Te oculta el enlace, y a veces también a los filtros de correo |
+| En un paquete que no pediste | Alto | Solo está ahí para que lo escanees |
+
+== Tres trucos que conviene conocer
+**La pegatina del parquímetro.** La FTC, la agencia de consumo de Estados Unidos, tiene denuncias de estafadores que tapan el código real con el suyo. Crees que pagas el aparcamiento. En realidad escribes el número de tu tarjeta en una copia de la página.
+
+**El correo con un código dentro.** Un mensaje dice que tu contraseña caduca hoy, o que te espera un documento, y te pide escanear. Los expertos lo llaman «quishing». Al escanear pasas del ordenador al móvil, donde cuesta más ver la dirección. En el trabajo, además, te saca de la protección que tu empresa tiene en sus equipos.
+
+**El paquete misterioso.** Llega un objeto barato a tu nombre, con una tarjeta: «Escanea para saber quién te envía este regalo». La FTC advierte de que el código puede llevar a una página que roba tarjetas y contraseñas. El propio paquete puede ser parte de una estafa llamada «brushing», en la que un vendedor usa tu nombre para publicar reseñas falsas.
+
+== Cómo comprobar un código en diez segundos
+1. **Mira el código.** ¿Es una pegatina encima de otra? ¿Se levantan los bordes? Entonces no lo escanees.
+2. **Apunta con la cámara, pero no toques todavía.** La mayoría de los móviles muestra antes la dirección. Usa la cámara que trae el teléfono. El NCSC aconseja no instalar una aplicación aparte para escanear.
+3. **Busca la primera barra suelta de la dirección y lee el nombre que está justo antes.** En `parking.example.com/pago`, el sitio es `example.com`. En `example.com.pagar-ya.site/entrar`, el sitio es `pagar-ya.site`, diga lo que diga el principio.
+4. **Busca pequeños fallos.** Una letra cambiada, un guion de más o un enlace acortado que oculta la dirección real son buenos motivos para parar.
+5. **Si dudas, entra por tu cuenta.** Abre la aplicación oficial o escribe la dirección. En un aparcamiento, el nombre de la empresa y de su aplicación suele estar impreso en el parquímetro.
+
+? El nombre que hay justo antes de la primera barra suelta es el de la empresa que esperabas, sin palabras de más detrás.
+
+! Un candado o «https» no significa que la página sea honrada. Solo significa que la conexión es privada. Las páginas falsas también lo tienen.
+
+== Qué puede hacer un código y qué no
+Escanear, por sí solo, casi nunca hace nada. Lee un texto, normalmente un enlace. El daño viene de lo que haces después: escribir una contraseña o una tarjeta, aprobar un pago o instalar una aplicación.
+
+Si escaneaste un código raro y cerraste la página enseguida, lo más probable es que no pase nada. Mantén el móvil actualizado, porque las actualizaciones cierran los pocos fallos que una página podría usar sin tu ayuda.
+
+== Si ya escribiste tus datos
+Actúa hoy, en este orden:
+
+1. **Tarjeta:** llama a tu banco al número que figura en el dorso. Pide que la bloqueen y te envíen otra.
+2. **Contraseña:** cámbiala ya en el sitio auténtico y en todos los demás donde la uses. Después activa la verificación en dos pasos. Nuestro [artículo sobre contraseñas](/es/articles/strong-passwords-two-step.html) explica las dos cosas.
+3. **Aplicación instalada desde la página:** bórrala. Si pidió permisos especiales, haz una copia de tus fotos y valora restablecer el móvil.
+4. **Vigila los movimientos** de tu cuenta unas semanas. Los ladrones suelen probar antes con un pago muy pequeño.
+5. **Avisa.** Díselo a la empresa del aparcamiento o a la tienda para que quiten la pegatina, y denúncialo ante la policía de tu país.
+
+== Si usas códigos QR en tu negocio
+Imprime la dirección web debajo del código para que el cliente pueda compararla. Revisa cada semana si hay pegatinas en tus carteles y terminales. Y no envíes nunca correos que pidan escanear un código para iniciar sesión. Acostumbra a tus clientes justo a lo que necesita un ladrón.
+
+Los correos sin código usan los mismos trucos. Lee [cómo reconocer un correo falso](/es/security/spot-phishing-email.html).
+
+@@ usb-c-cables-explained
+title: Cables USB-C: por qué parecen iguales y no lo son
+desc: Un cable USB-C carga un portátil y copia una película en segundos. Otro solo carga despacio. Qué significan 60 W, 240 W y Gbps, y qué cable comprar.
+date: 2026-12-29
+src: USB-IF: cables y conectores, requisitos de etiquetado (en inglés)|https://usb.org/cable_connector
+src: USB-IF: guía de uso de los logotipos de cables USB-C, enero de 2026 (en inglés)|https://usb.org/sites/default/files/usb_type-c_cable_logo_usage_guidelines_jan26_final.pdf
+
+Tienes dos cables USB-C en la mesa. El mismo conector, el mismo color. Con uno, el portátil se carga en un rato y el disco externo vuela. Con el otro, el portátil se queja de un cargador lento y el monitor sigue en negro.
+
+Ninguno está roto. USB-C es solo **la forma del conector**. No dice nada de lo que el cable sabe hacer. Eso lo dicen dos números: los vatios y los gigabits.
+
+== En pocas palabras
+- Los **vatios (W)** indican cuánta potencia aguanta el cable: 60 W o 240 W.
+- Los **gigabits por segundo (Gbps)** indican a qué velocidad mueve los datos.
+- Un cable que solo muestra los vatios es un cable de carga. Mueve los datos despacio.
+- Para un móvil sirve casi cualquier cable decente. Para un portátil, un monitor o un disco rápido, lee la etiqueta.
+
+== El número de la potencia
+Los cables USB-C certificados se dividen en dos clases, **60 W** y **240 W**. Todavía puedes encontrar cables que ponen 100 W. Son de una clase anterior que ya no se certifica, pero siguen funcionando hasta ese límite.
+
+| Aparato | Necesidad habitual | Cable |
+| Móvil, auriculares, reloj | Menos de 45 W | 60 W |
+| Tableta o portátil ligero | De 30 a 65 W | 60 W, o 240 W para ir sobrado |
+| Portátil grande o para juegos | 100 W o más | 240 W |
+
+Las necesidades habituales son una estimación nuestra. La cifra exacta está impresa en el cargador o en el manual.
+
+Un cable de 240 W no mete 240 W en tu móvil. El cargador y el aparato acuerdan antes la potencia, y el aparato toma solo la que puede usar. Por eso un cable más potente nunca es peligroso para un aparato pequeño. Solo cuesta más y suele ser más grueso.
+
+== El número de la velocidad
+Aquí se lleva la sorpresa casi todo el mundo. Muchos cables, incluidos algunos que vienen en la caja del móvil, solo mueven datos a 480 Mbps. Esa velocidad es del año 2000.
+
+Esto es lo que supone al copiar una carpeta de vídeos de 50 GB. Hemos calculado los tiempos con la velocidad máxima de la etiqueta. En la vida real siempre se tarda más.
+
+| Etiqueta del cable | Mejor tiempo posible para 50 GB |
+| Sin número, o 480 Mbps | Unos 14 minutos |
+| 5 Gbps | 80 segundos |
+| 10 Gbps | 40 segundos |
+| 20 Gbps | 20 segundos |
+| 40 Gbps | 10 segundos |
+| 80 Gbps | 5 segundos |
+
+Siempre manda la parte más lenta. Un cable de 40 Gbps no acelera una memoria USB que lee a 1 Gbps, ni un móvil cuyo puerto solo llega a 480 Mbps. Comprueba el aparato antes de pagar un cable más rápido.
+
+== Cómo leer la etiqueta
+El USB Implementers Forum, o USB-IF, es el grupo que está detrás del estándar. Para certificar un cable de USB-C a USB-C, la potencia debe figurar **en el propio cable**. Si el cable supera los 480 Mbps, también debe figurar la velocidad. Una buena etiqueta dice algo como «40Gbps 240W».
+
+¿Y si no hay etiqueta? Entonces el cable es antiguo o no está certificado. Puede ser bueno, pero tienes que fiarte del vendedor. Nosotros lo usaríamos para cargar el móvil y para nada más.
+
+Los nombres antiguos, como «SuperSpeed», «USB 3.2 Gen 2» o «USB4 Gen 3», lían más de lo que aclaran. No les hagas caso y busca el número en Gbps.
+
+== ¿Y Thunderbolt?
+Thunderbolt usa el mismo conector y lleva un pequeño rayo con un número. Thunderbolt 4 funciona a 40 Gbps y Thunderbolt 5 llega a 80 Gbps o más. Esos cables también sirven como cables USB-C normales, así que uno de ellos es buena opción si solo quieres tener un cable en el cajón. También son los más caros.
+
+== ¿Cuál deberías comprar?
+1. **Solo para cargar el móvil:** uno certificado de 60 W, del largo que quieras.
+2. **Un único cable para la bolsa de viaje:** 240 W con 20 o 40 Gbps, de un metro más o menos.
+3. **Un SSD externo:** el de la velocidad que ponga en la unidad, normalmente 10 o 20 Gbps.
+4. **Un monitor:** 20 Gbps o más. Comprueba que el puerto de tu PC da señal de vídeo, porque no todos lo hacen. Busca un símbolo pequeño de pantalla o míralo en el manual.
+
+Los cables rápidos, mejor cortos. Cuanto más largo es el cable, más cuesta mantener la velocidad, así que uno barato de tres metros que promete 40 Gbps merece dudas.
+
+== Prueba el cable que ya tienes
+No necesitas ningún aparato de medida. Cambia una sola cosa cada vez.
+
+1. Conecta el portátil con su cargador original y el cable que quieres probar. Si Windows avisa de un cargador lento, el cable o el cargador se quedan cortos.
+2. Prueba el mismo cargador con otro cable. Si el aviso desaparece, era el cable.
+3. Para la velocidad, copia un archivo grande a un SSD externo y mira la cifra en la ventana de copia. Si se queda cerca de 40 MB/s, es probable que el cable sea de 480 Mbps.
+4. Pon un trozo de cinta en cada cable y escribe lo que has averiguado. El año que viene te lo agradecerás.
+
+! Tira el cable que se calienta mucho, que tiene el conector flojo o que enseña los hilos. Ninguna etiqueta hace seguro un cable dañado.
+
+Si un aparato no aparece en absoluto, el cable es solo una de las causas posibles. Nuestra guía del [dispositivo USB no reconocido](/es/hardware/usb-device-not-recognized.html) repasa las demás.
+
+@@ sell-or-give-away-windows-pc
+title: Antes de vender o regalar tu PC: cómo borrarlo bien
+desc: Borrar tus archivos no basta. Haz la copia, cierra sesión, restablece Windows 11 con la opción Limpiar datos y quita el PC de tu cuenta de Microsoft.
+date: 2026-12-29
+src: Soporte técnico de Microsoft: restablecer el PC|https://support.microsoft.com/es-es/windows/experience/backup-recovery/reset-your-pc
+src: Soporte técnico de Microsoft: antes de reciclar, vender o regalar tu Xbox o PC con Windows|https://support.microsoft.com/es-es/accounts-billing/security/before-you-recycle-sell-or-gift-your-xbox-or-windows-pc
+
+Tu PC viejo sabe mucho de ti. Guarda fotos, documentos de impuestos, contraseñas y años de correo. Arrastrarlo todo a la Papelera no lo elimina. Incluso después de vaciarla, a menudo se puede recuperar una parte con programas gratuitos.
+
+Windows 11 tiene una herramienta que lo hace bien y ya está en tu PC. El trabajo pide una media hora de atención, más unas horas en las que el PC trabaja solo. Hazlo el día antes de la entrega, no con el comprador en la puerta.
+
+== La lista
+1. Copia tus archivos y comprueba la copia.
+2. Guarda lo que se suele olvidar: códigos, licencias y contraseñas.
+3. Cierra la sesión en tus programas.
+4. Restablece Windows con **Quitar todo** y **Limpiar datos**.
+5. Quita el PC de tu cuenta de Microsoft.
+
+== 1. Copia tus archivos y comprueba la copia
+Copia tus archivos a un disco externo o a la nube. Después abre algunos **desde otro ordenador**. Una copia que nunca has abierto es solo una esperanza. Nuestro [artículo sobre copias 3-2-1](/es/articles/back-up-your-files-3-2-1.html) explica un método que da poco trabajo.
+
+No mires solo en Documentos. Revisa Descargas, el escritorio, Imágenes y cualquier segundo disco.
+
+== 2. Guarda lo que se suele olvidar
+- **La aplicación de autenticación o los códigos** de la verificación en dos pasos, si los usas en este PC.
+- **Las contraseñas guardadas en el navegador.** Comprueba que se sincronizan con tu cuenta o expórtalas.
+- **Las claves de licencia** de los programas que has pagado. Algunos hay que desactivarlos en el PC viejo antes de usarlos en el nuevo.
+- **La clave de recuperación de BitLocker.** Si la unidad está cifrada, puede que te la pida al restablecer. Microsoft muestra tus claves en `account.microsoft.com/devices/recoverykey`.
+- **El correo que solo está en este PC**, por ejemplo en un archivo de datos de Outlook.
+
+== 3. Cierra la sesión en tus programas
+El restablecimiento borra los programas, pero los servicios de internet pueden seguir viendo el PC viejo como dispositivo de confianza. Cierra la sesión en el navegador, el almacenamiento en la nube, la mensajería y la música. Son cinco minutos y te ahorra una sorpresa.
+
+== 4. Restablece Windows
+Si es un portátil, conéctalo antes al cargador. El PC no debe quedarse sin corriente a medias.
+
+1. Abre **Configuración > Sistema > Recuperación**.
+2. En **Opciones de recuperación**, elige **Restablecer PC**.
+3. Elige **Quitar todo**. La otra opción, **Mantener mis archivos**, es para reparar. Aquí no la uses.
+4. Elige **Descarga en la nube** o **Reinstalación local**. La primera baja una copia nueva de Windows y necesita buena conexión. La segunda usa los archivos del PC.
+5. En la página de configuración, elige **Cambiar configuración** y activa **Limpiar datos**. Es el paso que más gente se salta.
+6. Lee el resumen y confirma.
+
+~ recovery-settings.png | Configuración de Windows 11 en inglés, página System, Recovery. En Recovery options, la primera fila es Reset this PC con el botón Reset PC
+
+Abrimos esta página en nuestro PC de prueba el 29 de diciembre de 2026, con Windows 11 versión 26H2 en inglés. No ejecutamos el restablecimiento, así que los pasos 3 a 6 siguen las instrucciones de Microsoft. Los nombres pueden variar un poco en tu pantalla.
+
+! Esto lo borra todo y no hay marcha atrás. Para aquí si no has abierto tu copia en otro ordenador.
+
+La pantalla puede quedarse en negro 15 minutos o más. Microsoft avisa de que reiniciar el PC a mano en ese momento puede hacer que falle el proceso, así que déjalo tranquilo.
+
+? El PC arranca con la primera pantalla de instalación de Windows y pregunta por el país o la región. Apágalo ahí. El nuevo dueño puede seguir desde ese punto.
+
+== ¿Qué hace «Limpiar datos»?
+| Opción | Qué ocurre | Para qué sirve |
+| Mantener mis archivos | Se reinstala Windows y tus documentos se quedan | Reparar tu propio PC |
+| Quitar todo | Se borran archivos, programas y ajustes | Dar el PC a alguien de casa |
+| Quitar todo y Limpiar datos | Además se limpia la unidad, y recuperar los datos es más difícil | Vender, donar o reciclar |
+
+La limpieza tarda mucho más, sobre todo en un disco mecánico grande. Déjala trabajando por la noche.
+
+Microsoft es clara sobre los límites: esta función está pensada para particulares y **no cumple las normas de borrado de la administración ni de la industria**. Si el PC tenía datos médicos, legales o de empresa, pregunta al departamento de informática, o saca la unidad y encarga su destrucción a un servicio certificado.
+
+== 5. Quita el PC de tu cuenta
+Desde otro dispositivo, abre `account.microsoft.com/devices` e inicia sesión. Busca el PC viejo, elige **Mostrar detalles** y después **Más acciones > Quitar**. Marca la casilla para confirmar y elige **Quitar**. Usa también **Desvincular** si el PC sigue contando en tu límite de Microsoft Store.
+
+== ¿Y si el PC no arranca?
+No puedes restablecer un PC que no enciende, pero los datos siguen en la unidad. Sácala. En casi todos los PC de sobremesa y en muchos portátiles va sujeta con unos pocos tornillos. Guárdala, o ponla en una carcasa y úsala como disco externo.
+
+Si el PC enciende pero Windows no arranca, quizá puedas llegar al menú de recuperación. Ahí, elige **Solucionar problemas > Restablecer este equipo**.
+
+== Un trato justo para el siguiente dueño
+- Limpia el teclado y la pantalla, e incluye el cargador original.
+- Di con sinceridad cuánto dura la batería y qué no funciona.
+- Comprueba si el PC admite Windows 11. Un PC que se queda en Windows 10 [ya no recibe actualizaciones de seguridad gratuitas](/es/articles/windows-10-after-end-of-support.html), y quien lo compra debe saberlo.
+
+Si nadie lo quiere, llévalo a un punto de recogida de aparatos electrónicos. Las baterías y las placas no van a la basura de casa.
