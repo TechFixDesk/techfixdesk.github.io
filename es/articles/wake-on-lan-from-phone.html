@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enciende el PC desde el móvil: probamos Wake-on-LAN | Tech Fix Desk</title>
+<meta name="description" content="El PC duerme, tocas el móvil y despierta. Configuramos Wake-on-LAN en un equipo con Windows 11, paso a paso, con los problemas que tuvimos y sus soluciones.">
+<link rel="canonical" href="https://techfixdesk.github.io/es/articles/wake-on-lan-from-phone.html">
+<link rel="alternate" hreflang="en" href="https://techfixdesk.github.io/articles/wake-on-lan-from-phone.html"><link rel="alternate" hreflang="es" href="https://techfixdesk.github.io/es/articles/wake-on-lan-from-phone.html"><link rel="alternate" hreflang="x-default" href="https://techfixdesk.github.io/articles/wake-on-lan-from-phone.html">
+<meta property="og:title" content="Enciende el PC desde el móvil: probamos Wake-on-LAN">
+<meta property="og:description" content="El PC duerme, tocas el móvil y despierta. Configuramos Wake-on-LAN en un equipo con Windows 11, paso a paso, con los problemas que tuvimos y sus soluciones.">
+<meta property="og:url" content="https://techfixdesk.github.io/es/articles/wake-on-lan-from-phone.html">
+<meta property="og:site_name" content="Tech Fix Desk">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=13">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2QZTS3XVGK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-2QZTS3XVGK");</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9251125759368621" crossorigin="anonymous"></script>
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/lenis.min.js" defer></script>
+<script src="/assets/site.js?v=13" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Enciende el PC desde el móvil: probamos Wake-on-LAN", "description": "El PC duerme, tocas el móvil y despierta. Configuramos Wake-on-LAN en un equipo con Windows 11, paso a paso, con los problemas que tuvimos y sus soluciones.", "inLanguage": "es", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": "https://techfixdesk.github.io/es/articles/wake-on-lan-from-phone.html", "author": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io/es/about.html"}, "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Arreglos prácticos para problemas de informática", "item": "https://techfixdesk.github.io/es/"}, {"@type": "ListItem", "position": 2, "name": "Artículos", "item": "https://techfixdesk.github.io/es/articles/"}, {"@type": "ListItem", "position": 3, "name": "Enciende el PC desde el móvil: probamos Wake-on-LAN", "item": "https://techfixdesk.github.io/es/articles/wake-on-lan-from-phone.html"}]}</script>
+</head>
+<body class="c-articles">
+<a class="skip" href="#main">Ir al contenido</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/es/">Tech Fix Desk</a>
+<nav aria-label="Temas"><a class="c-windows" href="/es/windows/">Windows</a><a class="c-wifi" href="/es/wifi/">Wi-Fi</a><a class="c-microsoft-365" href="/es/microsoft-365/">Microsoft 365</a><a class="c-security" href="/es/security/">Seguridad</a><a class="c-browser" href="/es/browser/">Navegador</a><a class="c-mobile" href="/es/mobile/">Móvil</a><a class="c-slow-pc" href="/es/slow-pc/">PC lento</a><a class="c-hardware" href="/es/hardware/">Hardware</a><a href="/es/articles/" aria-current=page>Artículos</a></nav>
+<div class="tools">
+<button type="button" class="theme" id="theme" aria-label="Theme">Auto</button>
+<a class="lang" href="/articles/wake-on-lan-from-phone.html" hreflang="en" lang="en">English</a>
+</div>
+</div></header>
+<main id="main">
+<div class="wrap guide">
+<article>
+<header><p class="crumb"><a href="/es/">Arreglos prácticos para problemas de informática</a> / <a href="/es/articles/">Artículos</a></p>
+<h1>Enciende el PC desde el móvil: probamos Wake-on-LAN</h1>
+<dl class="facts"><div><dt>Publicado</dt><dd><time datetime="2026-12-30">30 de diciembre de 2026</time></dd></div><div><dt>Lectura</dt><dd>5 min</dd></div></dl><div class="actions"><button type="button" data-print>Imprimir</button><button type="button" data-share>Copiar enlace</button></div></header>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">En este artículo</h2><ul><li><a href="#s-1">En pocas palabras</a></li><li><a href="#s-2">¿Desde qué estado despierta?</a></li><li><a href="#s-3">Paso 1: la BIOS</a></li><li><a href="#s-4">Paso 2: la tarjeta de red en Windows</a></li><li><a href="#s-5">Paso 3: dos números para el móvil</a></li><li><a href="#s-6">Paso 4: la prueba</a></li><li><a href="#s-7">Las tres cosas que nos confundieron</a></li><li><a href="#s-8">¿Y desde fuera de casa?</a></li><li><a href="#s-9">¿Merece la pena?</a></li></ul></nav>
+<div class="prose"><p>Estás en el sofá y el archivo que necesitas está en el PC de arriba. El PC está suspendido, como debe ser. Puedes subir las escaleras. O puedes tocar el móvil y oír cómo arranca el ventilador.</p>
+<p>Eso es <strong>Wake-on-LAN</strong>. La idea es antigua y sencilla: mientras el PC duerme, su tarjeta de red mantiene un oído abierto. Cuando oye un mensaje especial con su propia dirección, el «paquete mágico», despierta al resto de la máquina.</p>
+<p>Lo hemos configurado esta semana en un equipo de sobremesa con Windows 11 y conexión por cable. Funcionó, pero no a la primera. Este es el camino completo, con las partes que nos confundieron.</p>
+<h2 id="s-1">En pocas palabras</h2>
+<ul>
+<li>Necesitas un <strong>cable de red</strong> en el PC. Por Wi-Fi es una lotería, y muchas tarjetas no pueden.</li>
+<li>El PC tiene que estar <strong>suspendido o hibernando</strong>. Microsoft no admite despertarlo desde un apagado completo.</li>
+<li>Hay que ajustar tres sitios: la BIOS, la tarjeta de red en Windows y la aplicación del móvil.</li>
+<li>En casa funciona bien. Desde fuera hace falta una pieza más, que explicamos al final.</li>
+</ul>
+<h2 id="s-2">¿Desde qué estado despierta?</h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Estado del PC</th><th scope="col">¿Despierta?</th></tr></thead><tbody><tr><th scope="row">Suspendido</th><td>Sí</td></tr><tr><th scope="row">Hibernando</th><td>Sí</td></tr><tr><th scope="row">Apagado</th><td>No oficialmente</td></tr><tr><th scope="row">Apagado con inicio rápido</th><td>No</td></tr><tr><th scope="row">Sin corriente</th><td>No</td></tr></tbody></table></div>
+<p>Algunos PC sí despiertan desde un apagado completo, porque la BIOS se encarga sin Windows. Tómalo como un regalo, no como un plan.</p>
+<h2 id="s-3">Paso 1: la BIOS</h2>
+<ol>
+<li>Reinicia el PC y pulsa la tecla del menú de configuración. Suele ser <kbd>F1</kbd>, <kbd>F2</kbd> o <kbd>Supr</kbd>.</li>
+<li>Busca el apartado de energía (Power). En nuestro PC la ruta era Power, luego Automatic Power On y luego <strong>Wake on LAN</strong>.</li>
+<li>Actívalo, guarda y sal.</li>
+</ol>
+<p>El nombre cambia. Puede poner «Power On by PCI-E» o «Resume by LAN». Si no encuentras nada parecido, mira el manual del PC antes de tocar otra cosa.</p>
+<h2 id="s-4">Paso 2: la tarjeta de red en Windows</h2>
+<ol>
+<li>Haz clic derecho en el botón Inicio y abre el <strong>Administrador de dispositivos</strong>.</li>
+<li>Abre Adaptadores de red y haz doble clic en la tarjeta con cable. Su nombre suele llevar Ethernet, Intel o Realtek.</li>
+<li>En la pestaña Administración de energía, marca <strong>Permitir que este dispositivo reactive el equipo</strong> y <strong>Permitir un único Magic Packet para reactivar el equipo</strong>. El texto exacto cambia un poco según la versión.</li>
+<li>En la pestaña Opciones avanzadas, busca <strong>Activar en Magic Packet</strong> (o «Wake on Magic Packet») y ponlo en Habilitado.</li>
+</ol>
+<p>La opción del paquete mágico importa. Sin ella, el tráfico normal de la red puede despertar el PC en plena noche.</p>
+<h2 id="s-5">Paso 3: dos números para el móvil</h2>
+<p>Abre Terminal y ejecuta:</p>
+<div class="cmd"><pre tabindex="0"><code>ipconfig /all</code></pre><button type="button">Copiar</button></div>
+<p>Busca el bloque de tu tarjeta con cable y apunta la <strong>Dirección física</strong>, seis parejas de letras y números. Es la dirección MAC. Apunta también la dirección IPv4.</p>
+<p>Ahora instala en el móvil una aplicación de Wake-on-LAN. Hay muchas gratuitas y todas hacen lo mismo. Conecta el móvil al Wi-Fi de casa y rellena:</p>
+<ul>
+<li><strong>Dirección MAC:</strong> la dirección física que apuntaste.</li>
+<li><strong>IP o dirección de difusión (broadcast):</strong> la de tu red terminada en 255. Si el PC es 192.168.1.40, suele ser 192.168.1.255.</li>
+<li><strong>Puerto:</strong> 9. Si la aplicación ofrece «auto», también sirve.</li>
+</ul>
+<h2 id="s-6">Paso 4: la prueba</h2>
+<p>Suspende el PC desde el menú Inicio. Espera a que pare el ventilador. Luego toca el botón en el móvil.</p>
+<div class="result"><strong>Deberías ver</strong><p>Nuestro PC se suspendió a las 23:24:00 y estaba despierto a las 23:24:18. Ahí entra el tiempo de dormirse y el de encontrar el botón en el móvil.</p></div>
+<p>Para confirmar que fue la red y no un gato en el teclado, pregúntale a Windows:</p>
+<div class="cmd"><pre tabindex="0"><code>powercfg /lastwake</code></pre><button type="button">Copiar</button></div>
+<p>El nuestro respondió con el nombre de la tarjeta de red. Esa es la prueba que buscas.</p>
+<h2 id="s-7">Las tres cosas que nos confundieron</h2>
+<p><strong>La aplicación decía «offline» con el PC encendido.</strong> Pensamos que algo estaba mal configurado. No era así. La aplicación envía un ping para ver si el PC contesta, y el firewall de Windows no responde a los pings de fábrica. El mensaje para despertar no necesita respuesta. Ignora la etiqueta y prueba el botón.</p>
+<p><strong>El PC puede volver a dormirse a los dos minutos.</strong> Cuando la red despierta un PC y nadie toca el ratón, Windows usa un temporizador distinto y oculto. En el nuestro estaba en dos minutos. Si te conectas enseguida con una aplicación de escritorio remoto, lo normal es que no lo notes. Si solo quieres copiar un archivo, puede que sí.</p>
+<p><strong>El inicio rápido estorba.</strong> Con él, «Apagar» no es un apagado normal, y la tarjeta de red no se queda escuchando. Los días en que puedas necesitar el PC, usa Suspender en lugar de Apagar.</p>
+<h2 id="s-8">¿Y desde fuera de casa?</h2>
+<p>Aquí muchas guías prometen de más. El paquete mágico está hecho para tu propia red. Desde la calle, tu móvil no puede gritarle sin más a tu salón. Hay dos formas limpias:</p>
+<ol>
+<li><strong>Una VPN en el router.</strong> Muchos routers la incluyen. El móvil entra en la red de casa desde cualquier sitio, y la aplicación funciona como si estuvieras en el sofá.</li>
+<li><strong>Un aparato pequeño siempre encendido</strong> en casa, como una Raspberry Pi o un disco de red. Te conectas a él y él envía el paquete por ti. Algunos routers lo hacen desde su propia aplicación.</li>
+</ol>
+<div class="warn"><strong>Cuidado</strong><p>No abras un puerto del router a todo internet para conseguirlo, y menos aún para Escritorio remoto. Hay máquinas que buscan puertas abiertas todo el día. Nuestro artículo sobre <a href="/es/articles/secure-your-home-wifi.html">la seguridad del Wi-Fi de casa</a> explica por qué el router merece cuidado.</p></div>
+<p>Solo hemos probado la parte de casa. La de fuera explica cómo funciona la tecnología, no algo que hayamos comprobado en este PC.</p>
+<h2 id="s-9">¿Merece la pena?</h2>
+<p>Si usas el PC desde el móvil o el portátil de vez en cuando, sí. Puede dormir casi todo el día y estar ahí cuando lo necesites. Si lo necesitas cada hora, déjalo encendido y que se apague solo la pantalla. Y si el PC es un portátil con Wi-Fi, ahórrate la tarde: guarda en la nube los archivos que necesites.</p></div>
+<aside class="proof"><h2>Fuentes</h2><ul><li><a href="https://learn.microsoft.com/en-us/windows/win32/power/system-power-states">Microsoft Learn: estados de energía del sistema (en inglés)</a></li><li><a href="https://learn.microsoft.com/en-us/windows-hardware/design/component-guidelines/ethernet">Microsoft Learn: directrices de Ethernet, Wake-On-LAN (en inglés)</a></li></ul></aside>
+<section class="related"><h2>Más artículos</h2><ul class="cards"><li><time datetime="2026-12-30">30 de diciembre de 2026</time><a href="/es/articles/fake-captcha-paste-command.html">CAPTCHA falso: nunca pegues ese comando</a><span>Una página te pide demostrar que eres humano pulsando Windows + R y pegando algo. Es una trampa llamada ClickFix. Cómo funciona y qué hacer si ya lo pegaste.</span></li><li><time datetime="2026-12-30">30 de diciembre de 2026</time><a href="/es/articles/office-2021-end-of-support.html">Office 2021 ya no tiene soporte: qué hacer ahora</a><span>Office 2021 dejó de recibir parches de seguridad el 13 de octubre de 2026. Las aplicaciones abren, pero el riesgo crece. Opciones gratis y de pago, y cómo elegir.</span></li></ul></section>
+</article></div>
+</main>
+<footer><div class="wrap">
+<p>Tech Fix Desk es un sitio independiente. No tiene relación con Microsoft.</p>
+<nav aria-label="Acerca de"><a href="/es/about.html">Acerca de</a><a href="/es/contact.html">Contacto</a><a href="/es/privacy.html">Privacidad y cookies</a><a href="/es/terms.html">Condiciones</a></nav>
+</div></footer>
+<div class="consent" id="consent" hidden role="dialog" aria-label="Cookies"><p>Usamos cookies para contar visitas y mostrar anuncios. Puedes aceptarlas o dejar solo las necesarias. <a href="/es/privacy.html">Privacidad y cookies</a></p><div><button type="button" id="ck-no">Solo necesarias</button> <button type="button" id="ck-yes">Aceptar</button></div></div>
+<script id="i18n" type="application/json">{"copy": "Copiar", "copied": "Copiado", "ctrl": "Pulsa Ctrl+C", "n": "{n} guías coinciden", "one": "1 guía coincide", "none": "Ninguna guía coincide. Prueba con una palabra, como «impresora» o «sonido».", "theme_auto": "Tema: automático", "theme_light": "Tema: claro", "theme_dark": "Tema: oscuro", "print": "Imprimir", "share": "Copiar enlace", "shared": "Enlace copiado", "stop": ["el", "la", "los", "las", "de", "del", "un", "una", "mi", "mis", "pc", "no", "con", "que", "se", "es", "en", "y", "a", "va", "me", "problema"]}</script>
+</body>
+</html>

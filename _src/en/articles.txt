@@ -1146,3 +1146,504 @@ If the PC starts but Windows does not, you may still reach the recovery menu. Ch
 - Check whether the PC can run Windows 11. A PC that is stuck on Windows 10 [no longer gets free security updates](/articles/windows-10-after-end-of-support.html), and the buyer should know that.
 
 If nobody wants it, take it to an electronics collection point. Batteries and circuit boards do not belong in the household bin.
+
+@@ fake-captcha-paste-command
+title: Fake CAPTCHA pages: never paste that command
+desc: A page asks you to prove you are human by pressing Windows + R and pasting something. It is a trap called ClickFix. How it works and what to do if you pasted it.
+date: 2026-12-30
+src: Microsoft Security: Think before you Click(Fix)|https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/
+src: Microsoft Security: TerminalFix campaign (28 August 2026)|https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion
+
+You are looking for a recipe, a driver or a free film. A page stops you with a box you have seen a thousand times: "Verify you are human". You tick it. This time it asks for one more step: press [[Windows]] + [[R]], then [[Ctrl]] + [[V]], then [[Enter]].
+
+Three key presses, five seconds. And you have just installed malware on your own PC, with your own hands.
+
+The trick is called **ClickFix**. Microsoft has seen campaigns that use it target thousands of devices around the world every day. It works because it does not break into anything. It asks politely, and people help.
+
+== The short version
+- A real CAPTCHA never leaves the browser. It never asks you to open Run, Terminal, PowerShell or any other program.
+- When you tick the fake box, the page silently copies a command to your clipboard. The paste does the rest.
+- If you only saw the page and pasted nothing, close the tab. Nothing in this trick runs without you.
+- If you did paste it and press Enter, disconnect the PC and follow the steps below today, not tomorrow.
+
+== How the trap works
+A website is allowed to put text on your clipboard when you click a button. That is how every "Copy" button works. The fake page uses the same feature, but does not tell you what it copied.
+
+Next comes the clever part. Your browser and your antivirus are good at stopping strange downloads. They are less suspicious of a command that you type yourself in a Windows tool. So the criminals let you carry the command across the border.
+
+The command usually fetches a second program from the internet. In many cases that is an **infostealer**, a program that collects saved passwords, browser sessions and files, sends them away and may leave little to see. One of the most common, according to Microsoft, is called Lumma Stealer.
+
+== Real check or fake check?
+
+| What it asks | Real | Fake |
+| Tick a box | Yes | Yes |
+| Pick photos of buses | Yes | Sometimes |
+| Press Windows + R | Never | Yes |
+| Open Terminal or PowerShell | Never | Yes |
+| Paste text outside the browser | Never | Yes |
+
+The logo proves nothing. The fake pages copy the look of Google reCAPTCHA and Cloudflare, and some pretend to be a Discord server or a browser error with a "Fix it" button. The address proves little either: some of these pages sit on normal websites that were hacked.
+
+== What changed in 2026
+Early versions used the Run box, the small window that opens with [[Windows]] + [[R]]. In August 2026 Microsoft described a newer version named **TerminalFix**. It shows a fake Cloudflare check and sends people to Windows Terminal or PowerShell instead, where longer commands run without trouble. That campaign was aimed at companies, and gave the attackers a hidden way into the office network.
+
+Mac users are not safe either. Microsoft has also seen ClickFix pages made for macOS.
+
+So do not memorise one window or one shortcut. Remember the idea: **a website has no reason to make you run something outside the browser.**
+
+== Where people meet these pages
+1. **Emails** about an invoice, a delivery or an account problem, with a link to "verify".
+2. **Adverts and pop-ups**, above all on sites with free films or cracked programs.
+3. **Hacked websites** that were fine last week.
+
+Our guide to [spotting a phishing email](/security/spot-phishing-email.html) helps with the first one. If pages open by themselves, start with [pop-ups and unwanted pages](/browser/pop-ups-and-unwanted-pages.html).
+
+== If you pasted the command
+Do not waste time on feeling stupid. This trick is built to catch careful people who are in a hurry. Work through this list in order.
+
+1. **Disconnect the PC from the internet.** Pull the network cable or turn off Wi-Fi. This stops the program from sending more data.
+2. **Take another device**, such as your phone on mobile data. Change the password of your main email account first, then the bank, then the rest.
+3. **Sign out of all sessions** in each important account. The option is usually under Security. It matters, because a stolen browser session can let someone in without the password and without the code on your phone.
+4. **Scan the PC with Microsoft Defender Offline.** Reconnect if you need to. Open Windows Security, then Virus & threat protection, then Scan options. Choose the offline scan. The PC restarts, so save your work.
+5. **Watch your bank and email** for the next few weeks. If a card was saved in the browser, call the bank and ask for a new one.
+
+? The offline scan runs before Windows starts and takes about a quarter of an hour. The result appears in Protection history.
+
+! A clean scan is good news, not proof. If the command ran and the PC holds banking or work data, the safe answer is to back up your documents and reinstall Windows. If it is a work computer, call your IT team before you do anything else.
+
+The guide to [removing malware](/security/remove-malware.html) explains the scans in more detail, and [strong passwords and two-step sign-in](/articles/strong-passwords-two-step.html) helps you rebuild the accounts.
+
+== Not sure whether it ran?
+Press [[Windows]] + [[R]] and click the small arrow at the end of the box. It lists commands that were used there. Look, but do not press Enter. If you see a long line that starts with `powershell`, `mshta` or `cmd` and you do not know it, treat the PC as infected. An empty list does not clear you, because the newer version uses Terminal instead.
+
+== A habit that costs nothing
+Before you paste anything into a system window, paste it into Notepad first. You will see what the page really gave you. If you expected a code of six digits and you find a line full of symbols and a web address, you have your answer.
+
+And tell one other person. This trick needs somebody who has never heard of it. After a two-minute talk at dinner, your parents or your children have.
+
+@@ office-2021-end-of-support
+title: Office 2021 support has ended: what to do now
+desc: Office 2021 stopped getting security updates on 13 October 2026. Your apps still open, but the risk grows. The options, free and paid, and how to choose.
+date: 2026-12-30
+src: Microsoft: End of support for Office 2021|https://support.microsoft.com/en-us/office/end-of-support-for-office-2021-cae4a42b-1234-4d1f-bf45-c504a64c7352
+src: Microsoft: Compare Microsoft 365 and Office plans|https://support.microsoft.com/en-us/accounts-billing/subscriptions/compare-microsoft-365-and-office-plans
+src: Microsoft: Office 2024 lifecycle|https://learn.microsoft.com/en-us/lifecycle/products/office-2024
+
+You paid once for Office 2021, and that was the whole point. No monthly bill, no surprises. Word opens this morning exactly as it did last year. So why does everybody say it is over?
+
+Because of a date. On **13 October 2026** Microsoft stopped supporting Office 2021. There is no extension and no paid programme for extra security updates, as there was for Windows 10. The apps go on working. The repairs do not.
+
+== The short version
+- Word, Excel and PowerPoint 2021 still open, edit and print. Your files are safe and stay yours.
+- New security holes will not be fixed. The risk is small today and grows every month.
+- You have four ways out: free web apps, a subscription, Office 2024, or a different free program.
+- There is no need to panic and buy tonight. Pick a date in the next few weeks and do it calmly.
+
+== Do you have Office 2021?
+Many people do not know. It takes ten seconds.
+
+1. Open Word or Excel.
+2. Click File, then Account. In some versions it is called Office Account.
+3. Look under Product Information.
+
+? If it says "Office Home & Student 2021", "Office Home & Business 2021" or similar, this article is for you. If it says "Microsoft 365", you have a subscription, it updates itself and you can stop reading here.
+
+Office 2016 and Office 2019 are in a worse place: they lost support a year earlier, in October 2025.
+
+== What really changes
+Microsoft no longer sends security fixes, corrects errors or answers support calls for this version. Most of the online help for it will disappear as well.
+
+Why does that matter for a program that writes letters? Because Office files travel. A Word document or a spreadsheet arrives by email, you open it, and Office has to read whatever is inside. Now and then somebody finds a way to hide something harmful in such a file. On a supported version the hole is closed with an update. On yours it stays open.
+
+So the danger is not your own shopping list. It is **the file from somebody else**.
+
+== The four options compared
+
+| Option | You pay | Good for |
+| Web apps | Nothing | Letters, simple sheets |
+| Microsoft 365 | Every month or year | Several devices, storage |
+| Office 2024 | Once | One PC, no subscription |
+| LibreOffice | Nothing | Working offline for free |
+
+We leave out prices on purpose. They change by country and by season, and an old number would only mislead you. Check the official shop on the day you decide.
+
+== Option 1: the free web apps
+Word, Excel and PowerPoint also run in the browser, free with a Microsoft account. You get 5 GB of storage, and there is nothing to install or update.
+
+The limits are real. You need the internet, and some advanced tools are missing. If you write a few letters a month, you will probably not notice. **Try this first.** Open your most complicated file there. If it looks right and you can work with it, you have saved your money.
+
+== Option 2: Microsoft 365
+This is the subscription. The Personal plan is for one person, with 1 TB of cloud storage, and you can be signed in on up to five devices at once. Family plans can be shared. The apps are always current, so this story does not repeat itself.
+
+The price of that comfort is a bill that never ends. If you stop paying, you can still open and print your documents, but you cannot edit them in the desktop apps.
+
+== Option 3: Office 2024
+This is the direct successor: pay once, install on one PC or Mac. It gets security updates, but no new features, and no cloud storage is included. Office 2021 does not give you a free upgrade to it.
+
+Know two things before you buy. First, its support ends on **9 October 2029**, so you are buying less than three years of updates. Divide the price by that and compare it with the subscription. Second, the Home edition does not include classic Outlook. You need Home & Business for that. If your mail lives in Outlook, read our article on [how long classic Outlook will last](/articles/classic-outlook-support-2035.html) first.
+
+! Be careful with very cheap keys from unknown shops. A "lifetime Office" for the price of a pizza is often a company licence sold without permission. It can stop working at any time, and you have nobody to complain to.
+
+== Option 4: LibreOffice
+LibreOffice is a free, open-source office suite with a word processor, spreadsheets and presentations. It works offline and opens Word and Excel files. Simple documents usually look fine. Complicated layouts and spreadsheets with macros may not. Download it only from libreoffice.org.
+
+== How to switch without losing anything
+1. **Back up your documents.** Changing Office does not touch them, but a copy costs little. The [3-2-1 method](/articles/back-up-your-files-3-2-1.html) shows how.
+2. **Write down your extras:** templates, add-ins and mail accounts in Outlook.
+3. **Test the new option** with three real files: a long document, a sheet with formulas and something you print often.
+4. **Remove Office 2021** in Settings, Apps, Installed apps, once you are happy. Then install the new version.
+5. **Open the three files again** and print one page.
+
+== If you must keep it a little longer
+Perhaps the budget says February. Then lower the risk in the meantime:
+
+- Open files from other people in the web apps, not in Office 2021.
+- Never click "Enable Content" or "Enable Editing" in a file you did not expect.
+- Keep Windows and your browser up to date. They still protect you, even if Office does not.
+
+== Our advice
+Start with the web apps, because the test is free. If they are not enough and you use two or more devices, the subscription makes sense. If you have one PC and hate monthly bills, take Office 2024 and note October 2029 in your calendar. The only bad choice is to forget about it.
+
+@@ wake-on-lan-from-phone
+title: Wake your PC from your phone: a real test of Wake-on-LAN
+desc: Your PC sleeps, you tap your phone and it wakes up. We set up Wake-on-LAN on a Windows 11 desktop, step by step, with the problems we met and how we solved them.
+date: 2026-12-30
+src: Microsoft Learn: System power states|https://learn.microsoft.com/en-us/windows/win32/power/system-power-states
+src: Microsoft Learn: Ethernet guidelines, Wake-On-LAN|https://learn.microsoft.com/en-us/windows-hardware/design/component-guidelines/ethernet
+
+You are on the sofa and the file you need is on the PC upstairs. The PC is asleep, as it should be. You could climb the stairs. Or you could tap your phone and hear the fan start.
+
+That is **Wake-on-LAN**. The idea is old and simple: while the PC sleeps, its network card keeps one ear open. When it hears a special message with its own address, the "magic packet", it wakes the rest of the machine.
+
+We set it up this week on a Windows 11 desktop with a cable connection. It worked, but not at the first try. Here is the whole path, including the parts that confused us.
+
+== The short version
+- You need a **network cable** in the PC. Over Wi-Fi it is a gamble, and many cards cannot do it.
+- The PC must be **asleep or hibernating**. Microsoft does not support waking from a full shutdown.
+- Three places need a setting: the BIOS, the network card in Windows and the app on the phone.
+- At home it works well. From outside your home you need one extra piece, explained at the end.
+
+== From which state can it wake?
+
+| State of the PC | Can it wake? |
+| Sleep | Yes |
+| Hibernate | Yes |
+| Shut down | Not officially |
+| Shut down with fast startup | No |
+| No power at the socket | No |
+
+Some PCs do wake from a full shutdown, because the BIOS handles it without Windows. Treat that as a present, not as a plan.
+
+== Step 1: the BIOS
+1. Restart the PC and press the key for the setup menu. It is often [[F1]], [[F2]] or [[Del]].
+2. Look in the Power section. On our PC the path was Power, then Automatic Power On, then **Wake on LAN**.
+3. Turn it on, save and exit.
+
+The name differs. It may say "Power On by PCI-E" or "Resume by LAN". If you find nothing like it, look in the manual of your PC before you change anything else.
+
+== Step 2: the network card in Windows
+1. Right-click the Start button and open **Device Manager**.
+2. Open Network adapters and double-click the wired card. Its name often contains Ethernet, Intel or Realtek.
+3. In the Power Management tab, tick **Allow this device to wake the computer** and **Only allow a magic packet to wake the computer**.
+4. In the Advanced tab, find **Wake on Magic Packet** and set it to Enabled.
+
+The magic packet option matters. Without it, ordinary network traffic may wake the PC in the middle of the night.
+
+== Step 3: two numbers for the phone
+Open Terminal and run:
+
+```
+ipconfig /all
+```
+
+Find the block of your wired card and write down the **Physical Address**, six pairs of letters and numbers. This is the MAC address. Note the IPv4 address too.
+
+Now install a Wake-on-LAN app on your phone. There are many free ones that all do the same job. Connect the phone to your home Wi-Fi and fill in:
+
+- **MAC address:** the physical address you wrote down.
+- **IP or broadcast address:** your network with 255 at the end. If the PC is 192.168.1.40, this is usually 192.168.1.255.
+- **Port:** 9. If the app offers "auto", that is fine as well.
+
+== Step 4: the test
+Put the PC to sleep from the Start menu. Wait until the fan stops. Then tap the button on the phone.
+
+? Our PC went to sleep at 23:24:00 and was awake at 23:24:18. That includes the time to fall asleep and to find the button on the phone.
+
+To make sure that it was the network and not a cat on the keyboard, ask Windows:
+
+```
+powercfg /lastwake
+```
+
+Ours answered with the name of the network card. That is the proof you want.
+
+== The three things that confused us
+**The app said "offline" while the PC was on.** We thought the setup was wrong. It was not. The app sends a ping to see whether the PC answers, and the Windows firewall ignores pings by default. The wake message does not need an answer. Ignore the label and test the button.
+
+**The PC may fall asleep again after two minutes.** When a PC is woken by the network and nobody touches the mouse, Windows uses a separate, hidden timer. On ours it was set to two minutes. If you connect with a remote desktop app right away, you will normally not notice. If you only want to copy a file, you may.
+
+**Fast startup gets in the way.** With it, "Shut down" is not a normal shutdown, and the network card is not left listening. Use Sleep instead of Shut down on the days when you may need the PC.
+
+== What about from outside your home?
+This is where many guides promise too much. The magic packet is made for your own network. From the street, your phone cannot simply shout into your living room. There are two clean ways:
+
+1. **A VPN on your router.** Many routers include one. Your phone joins your home network from anywhere, and the app works as if you were on the sofa.
+2. **A small device that is always on** at home, such as a Raspberry Pi or a network drive. You connect to it, and it sends the packet for you. Some routers can do this from their own app.
+
+! Do not open a port on your router to the whole internet to make this work, and never do it for Remote Desktop. Machines scan for such open doors all day. Our article on [home Wi-Fi security](/articles/secure-your-home-wifi.html) explains why the router deserves care.
+
+We have tested the home part only. The outside part is how the technology works, not something we have tried on this PC.
+
+== Is it worth it?
+If you use the PC from your phone or laptop now and then, yes. It can sleep most of the day and still be there when you need it. If you need it every hour, leave it on and let only the screen sleep. And if the PC is a laptop on Wi-Fi, save yourself an evening: put the files you need in the cloud instead.
+
+@@ how-long-phone-updates
+title: How long will your phone get updates?
+desc: A phone without security updates still works, but it is a poor place for your bank. What Google, Samsung and Apple offer, the EU rule, and how to check yours.
+date: 2026-12-30
+src: Google: When you'll get software updates on Pixel phones|https://support.google.com/pixelphone/answer/4457705?hl=en
+src: Samsung Mobile Security: update scope|https://security.samsungmobile.com/workScope.smsb
+src: Apple: security releases|https://support.apple.com/en-us/100100
+src: European Union: Regulation 2023/1670|https://eur-lex.europa.eu/eli/reg/2023/1670/oj/eng
+
+In the shop, two phones lie next to each other. Same screen size, same camera numbers, and one costs a hundred less. The label does not tell you the most important difference: one will get security updates until the 2030s, and the other may stop in two years.
+
+After that date a phone does not break. It still calls, takes photos and opens WhatsApp. But newly found holes stay open, and little by little some apps stop supporting it.
+
+== The short version
+- Look for **years of security updates** before you look at the camera.
+- The years count from the day the **model went on sale**, not from the day you buy it.
+- Google promises 7 years for the Pixel 8 and later. Samsung offers up to 7 years on some models.
+- In the EU, a rule in force since June 2025 sets a minimum.
+
+== Two kinds of update
+People mix them up, and shops do not help.
+
+**System updates** bring a new version of Android or iOS, with new functions and a new look. Nice to have.
+
+**Security updates** close holes that criminals could use. You see almost nothing when they arrive. These are the ones that matter. A phone with an older Android version and a fresh security update is in better shape than you may think.
+
+== What the big brands offer
+
+| Phone | Updates |
+| Pixel 8 and later | 7 years |
+| Pixel 6a, 7, 7a, Fold | 5 years |
+| Pixel 6 and older | Ended |
+| Samsung Galaxy | Up to 7 years, by model |
+| iPhone | No fixed number |
+
+This is what each company says on its own pages in December 2026.
+
+**Google** is the clearest. It counts from the day the phone first appeared in its US online store. A Pixel 8 from October 2023 is covered until October 2030.
+
+**Samsung** speaks of "up to" 7 years, and those two words matter. The top models get monthly updates, many Galaxy A and M phones get them every quarter. Samsung keeps a public list, and a model that has disappeared from it is no longer covered. Check the exact name, because an A17 and an A57 are not treated the same.
+
+**Apple** does not promise a number on its update page, but we can look at what it does. On 21 December 2026 it released iOS 27.3.1 for the iPhone 11, a phone from 2019, and all later models. On the same day it published a security update for the iPhone XS and XR, which are from 2018. That is about eight years, and a very good record. It is still a habit, not a promise.
+
+== The trap: a new phone that is already old
+Here is a mistake that is very easy to make. A phone came out in autumn 2023 with five years of updates. In December 2026 it is on offer. It is new, sealed and cheap. But three of the five years are already gone.
+
+Do this small sum before you buy:
+
+1. Find the date when the model first went on sale. The maker's press page or an online encyclopedia has it.
+2. Add the years of security updates.
+3. Subtract today's date.
+4. Divide the price by the years that are left.
+
+An example with round numbers: a phone for 200 with two years left costs 100 a year. A phone for 420 with six years left costs 70 a year. **The cheap phone is the expensive one.**
+
+== What the EU rule says
+Since 20 June 2025, smartphones and tablets that reach the market in the European Union must follow a set of rules on repair and long life. The main points:
+
+- If the maker provides updates, they must stay free and available for **at least five years after it stops selling the model**. That is a better starting point than the launch date.
+- Security updates must reach you within 4 months after the new code is published, and new functions within 6 months.
+- Important spare parts must be available for 7 years after the end of sales.
+- The battery must keep at least 80% of its capacity after 800 charge cycles.
+
+There is also an energy label with a grade for repairs, from A to E. Look for it on the box or in the online shop. Phones that were already in the shops before that date do not have to follow these rules, so old stock may come without the label.
+
+If you want to know what is coming for batteries, we wrote about [replaceable batteries from 2027](/articles/eu-replaceable-batteries-2027.html).
+
+== Check your own phone now
+**On Android:** open Settings, then About phone, then Android version. Look for "Android security update" and its date. On some phones it is under Security and privacy.
+
+**On an iPhone:** open Settings, then General, then Software Update.
+
+? If the date is less than three or four months old, all is well. If it is older than six months and the phone says it is up to date, the support has probably ended.
+
+== Your phone no longer gets updates. Now what?
+You do not have to throw it away tonight. But change what you do with it.
+
+1. **Move banking and your main email** to a phone or computer that is supported.
+2. **Install apps only from the official store**, and delete those you do not use.
+3. **Keep the browser up to date.** It is updated through the store, even on old systems, for some years.
+4. **Give it a quiet job:** music player, kitchen radio, camera for the garden.
+
+! Do not pass an unsupported phone to a child or a grandparent as their main phone. They are the people who most need the protection it no longer has.
+
+== Before you pay
+Ask the seller one question: "Until which month and year will this model get security updates?" If there is a clear answer, good. If the answer is about megapixels, look it up yourself before you take out your card.
+
+@@ ai-chatbot-privacy-settings
+title: What not to tell an AI chatbot, and the settings to change
+desc: ChatGPT, Gemini, Copilot and Claude keep your chats, and some may use them for training. What never to type, and where to find the privacy switch in each one.
+date: 2026-12-30
+src: OpenAI: Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-faq
+src: Google: Gemini Apps Privacy Hub|https://support.google.com/gemini/answer/13594961?hl=en
+src: Microsoft: Copilot for individuals, activity history|https://support.microsoft.com/en-us/privacy/microsoft-copilot/activity-history
+src: Anthropic: Is my data used for model training?|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training
+
+It is late, and you have a letter from the hospital that you do not understand. You take a photo, drop it into a chatbot and ask what it means. The answer is clear and kind. It helps.
+
+It is also a photo with your name, your date of birth, your insurance number and your diagnosis, and it now sits on the server of a company.
+
+That does not make you careless. These tools feel like a private talk, and they are useful precisely when things are personal. You can keep the help and lose most of the risk. It takes one habit and five minutes in the settings.
+
+== The short version
+- Treat the chat like an email to a company, not like a diary.
+- Ask about the **problem**, not about the **person**. Remove names, numbers and addresses first.
+- In each service there is a place where you can see or change whether your chats train the AI.
+- "Not used for training" does not mean "not stored". Chats are normally kept for some time even so.
+
+== What you should never type or upload
+1. **Passwords, PINs and codes** that arrive by text message. No chatbot needs them.
+2. **Card and bank account numbers**, and photos of either.
+3. **Identity documents:** passport, driving licence, social security or tax number.
+4. **Medical papers with your name on them.** The text is fine, the header is not.
+5. **Other people's secrets.** Your friend did not agree to be in your chat.
+6. **Work material:** customer lists, contracts, code, salary tables. Many companies forbid it, and it can cost you your job.
+
+== The habit: ask about the problem
+You rarely need the private part to get a good answer. Compare:
+
+**Too much:** "I am Maria Lopez, born on 3 May 1961, and Dr Smith at the City Hospital found an HbA1c of 7.9. Here is the letter."
+
+**Enough:** "A person of 65 has an HbA1c of 7.9. What does that mean, and what should they ask the doctor?"
+
+The second question gets the same answer. With documents, cover the header with your hand before you take the photo, or cut the picture so that only the relevant part remains. In a text, replace names with "A" and "B", and amounts with round numbers.
+
+== Where to find the training switch
+
+| Service | Where to look |
+| ChatGPT | Settings, Data controls |
+| Gemini | Settings, Gemini History |
+| Claude | Settings, Privacy |
+| Copilot (old app) | Profile, Privacy |
+
+We checked these places on the companies' help pages in December 2026. Menus move often, so if you do not find one, look for the word "data", "history" or "privacy".
+
+**ChatGPT.** The switch is called **Improve the model for everyone**. On personal Free, Plus and Pro accounts it is on by default. If you turn it off, you keep your chat history. It applies to your account on all devices.
+
+**Gemini.** History is on by default for adults, and Google deletes it after 18 months unless you choose another period. On the same page you decide whether your data trains the AI. Even with History off, new chats are kept for about two months. Chats that were read by human reviewers can be kept for up to three years, separated from your account, and deleting your history does not remove them. Google itself asks you not to enter confidential information.
+
+**Claude.** Your chats are used to improve the models if you allow it. In that case, data can be kept for up to five years in a form without your identity. Chats that are flagged for a safety review can also be used, for that purpose.
+
+**Copilot.** Microsoft replaced the consumer app in August 2026. For the new one it says that prompts, answers and files are not used to train the underlying models. The older app did use conversations and has a switch under Privacy, called "Training on conversation activity". If you still have the old app, update it.
+
+== Use the temporary chat
+For a delicate question, some of these services offer a chat that leaves no trace in your history. In ChatGPT and Gemini it is called **temporary chat**, in Claude **incognito chat**. According to the companies, these chats are not used for training.
+
+They are not invisible. OpenAI may keep them for up to 30 days for safety reasons, and Google for around two months. It is a good tool for a private question. It is still not the place for a password.
+
+== Three things people forget
+**Shared links.** If you share a chat with a link, anyone with that link may be able to read it. Look through your shared links in the settings and delete the old ones.
+
+**Memory.** Many assistants remember facts about you between chats. Open the memory page and read it. It can be surprising. Delete what you do not want there.
+
+**Connected apps.** When you connect your email or your files, the assistant can read much more than one question needs. Connect only what you really use, and disconnect the rest.
+
+! The account itself is now worth protecting. Whoever gets in can read months of your questions. Use a [strong password and two-step sign-in](/articles/strong-passwords-two-step.html).
+
+== Do you have a work account?
+Company accounts follow other rules, and your administrator sets them. In general, business versions have stricter terms than the free ones. Ask which tool you may use and for what. "I did not know" is a weak answer after a customer list has left the house.
+
+== Five minutes today
+1. Open the settings of the chatbot you use most and check the training option.
+2. Read the memory page and delete what does not belong there.
+3. Delete old chats with documents or names in them.
+4. Turn on two-step sign-in.
+
+After that, keep asking. A good question without your name is still a good question.
+
+@@ is-wifi-7-worth-it
+title: Is Wi-Fi 7 worth it? What it changes at home
+desc: Wi-Fi 7 routers promise huge speeds. What you need to use them, how to check your PC with one command, and when a cheaper fix will help you more.
+date: 2026-12-30
+src: Microsoft: Faster and more secure Wi-Fi in Windows|https://support.microsoft.com/en-us/windows/experience/connectivity-networking/faster-and-more-secure-wi-fi-in-windows
+src: Wi-Fi Alliance: Wi-Fi generations|https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-7
+
+The box has eight antennas and a very large number on it. The seller says that films will never stop again. At home you plug it in, sit down in the bedroom, start the film, and it stops at the same place as yesterday.
+
+The router is not bad. It solved a problem you did not have. **Wi-Fi 7** is a real step forward, but only for some homes. Here is how to find out whether yours is one of them.
+
+== The short version
+- Wi-Fi 7 needs three things: a Wi-Fi 7 router, a Wi-Fi 7 device and, on a PC, Windows 11 24H2 or later.
+- It does not make your internet contract faster. If you pay for 300 Mbps, you get 300 Mbps.
+- If the problem is a weak signal in one room, moving the router or adding a second access point helps more.
+- If your router is old and you must replace it anyway, Wi-Fi 7 is a sensible choice for the long term.
+
+== What is new
+Wi-Fi 7 arrived in 2024. Three ideas make the difference.
+
+**Two roads at once.** Until now, your laptop used one band at a time: 2.4, 5 or 6 GHz. With Wi-Fi 7 it can use several together. If one is crowded, the data takes the other. This is called Multi-Link Operation, or MLO, and for most people it is the best part, because it makes the connection steadier.
+
+**A wider road.** In the 6 GHz band, the channels can be twice as wide as before, up to 320 MHz. That brings the big numbers, but only at close range, and not all countries open the whole band.
+
+**Fuller lorries.** Each signal carries about 20% more data than in Wi-Fi 6, as long as the connection is very good.
+
+Microsoft speaks of up to four times the speed of Wi-Fi 6. The words "up to" do a lot of work there. That is the best case, with the best hardware, in the same room.
+
+== The number that decides
+Your internet speed is set by the slowest link in the chain. This is how long a 50 GB game takes to download, by contract. We worked it out from the full speed; real life is slower.
+
+| Your contract | Time for 50 GB |
+| 100 Mbps | 67 minutes |
+| 300 Mbps | 22 minutes |
+| 1 Gbps | 7 minutes |
+| 2.5 Gbps | Under 3 minutes |
+
+A good Wi-Fi 6 connection in the same room can deliver all but the last line. Even Wi-Fi 5 manages the first two without effort. So for downloads, Wi-Fi 7 only shines if your contract is above 1 Gbps, or if you copy large files between devices inside your home.
+
+== Check your PC with one command
+Before you buy a router, see what your computer can do. Open Terminal and run:
+
+```
+netsh wlan show drivers
+```
+
+Look for the line **Radio types supported**.
+
+| You see | It means |
+| 802.11be | Wi-Fi 7 |
+| 802.11ax | Wi-Fi 6 or 6E |
+| 802.11ac | Wi-Fi 5 |
+| 802.11n | Wi-Fi 4 |
+
+? We ran it on our test PC, a desktop with Windows 11 25H2. The best it offered was 802.11n, which is Wi-Fi 4. A Wi-Fi 7 router would give that PC no new speed at all. A network cable, or a new Wi-Fi card, would.
+
+That is a common surprise: the Windows version is new, and the Wi-Fi card is ten years old. For phones, look at the technical data on the maker's page.
+
+== Is Wi-Fi 7 really in use?
+If you already have both sides, check whether it works. Open Settings, then Network & internet, then Wi-Fi, then the properties of your network. Look at **Network band (channel)**. If two bands appear, such as 5 GHz and 6 GHz, MLO is active.
+
+If you see only one, install the latest driver for the Wi-Fi card and the latest firmware for the router. Then see whether MLO is turned on in the router menu.
+
+== Cheaper fixes to try first
+1. **Move the router.** Out of the cupboard, off the floor, towards the middle of the home. This is free, and it often helps more than a new box.
+2. **Use a cable for what does not move:** the TV, the console, the desktop PC. It leaves the air free for everything else.
+3. **Restart and update the router.** Many are never updated in their whole life.
+4. **Add a mesh system or an access point** if there are thick walls or several floors. One strong router does not beat three walls. The fast 6 GHz band is the worst of all at going through them.
+
+Our guide to [slow Wi-Fi](/wifi/slow-wifi.html) shows how to find the real cause in ten minutes. If the connection drops, start with [Wi-Fi that keeps disconnecting](/wifi/wifi-keeps-disconnecting-windows-11.html).
+
+== When it makes sense
+**Yes, buy it** if you have a contract above 1 Gbps, if you live in a block of flats with many networks around you and already own Wi-Fi 7 devices, or if your router is dying and you want one that lasts.
+
+**Wait** if your router has Wi-Fi 6 and works well. You will hardly notice a change. Wi-Fi 8 is already on the way, and it aims at reliability more than speed.
+
+**Do not buy it** to cure one dead corner in the house. That is a problem of distance and walls, not of generation.
+
+! If the router comes from your internet provider, ask before you replace it. Some contracts include a free newer model, and some connections need a setting that only the provider can give you.
+
+== One last tip
+Wi-Fi 7 routers also work with older devices, so nothing you own stops working. But each device connects at its own best speed. Count how many of yours support Wi-Fi 7 today. If the answer is zero or one, spend the money on a good place for the router and a long cable. Then look again next year, when the prices will probably be lower.

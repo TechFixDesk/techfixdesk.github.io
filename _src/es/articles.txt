@@ -1147,3 +1147,504 @@ Si el PC enciende pero Windows no arranca, quizá puedas llegar al menú de recu
 - Comprueba si el PC admite Windows 11. Un PC que se queda en Windows 10 [ya no recibe actualizaciones de seguridad gratuitas](/es/articles/windows-10-after-end-of-support.html), y quien lo compra debe saberlo.
 
 Si nadie lo quiere, llévalo a un punto de recogida de aparatos electrónicos. Las baterías y las placas no van a la basura de casa.
+
+@@ fake-captcha-paste-command
+title: CAPTCHA falso: nunca pegues ese comando
+desc: Una página te pide demostrar que eres humano pulsando Windows + R y pegando algo. Es una trampa llamada ClickFix. Cómo funciona y qué hacer si ya lo pegaste.
+date: 2026-12-30
+src: Microsoft Security: Think before you Click(Fix) (en inglés)|https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/
+src: Microsoft Security: campaña TerminalFix, 28 de agosto de 2026 (en inglés)|https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion
+
+Buscas una receta, un controlador o una película gratis. Una página te frena con una casilla que has visto mil veces: «Verifica que eres humano». La marcas. Esta vez te pide un paso más: pulsa [[Windows]] + [[R]], luego [[Ctrl]] + [[V]] y luego [[Intro]].
+
+Tres pulsaciones, cinco segundos. Y acabas de instalar un programa malicioso en tu propio PC, con tus propias manos.
+
+El truco se llama **ClickFix**. Microsoft ha visto campañas que lo usan contra miles de dispositivos de todo el mundo cada día. Funciona porque no fuerza ninguna puerta. Lo pide con educación, y la gente ayuda.
+
+== En pocas palabras
+- Un CAPTCHA de verdad nunca sale del navegador. Nunca te pide abrir Ejecutar, Terminal, PowerShell ni ningún otro programa.
+- Al marcar la casilla falsa, la página copia un comando en tu portapapeles sin decírtelo. Al pegarlo, haces el resto.
+- Si solo viste la página y no pegaste nada, cierra la pestaña. Este truco no arranca sin ti.
+- Si lo pegaste y pulsaste Intro, desconecta el PC y sigue los pasos de abajo hoy, no mañana.
+
+== Cómo funciona la trampa
+Una web puede poner texto en tu portapapeles cuando pulsas un botón. Así funcionan todos los botones de «Copiar». La página falsa usa la misma función, pero no te dice qué ha copiado.
+
+Luego viene la parte astuta. El navegador y el antivirus saben frenar descargas raras. Desconfían menos de un comando que escribes tú mismo en una herramienta de Windows. Por eso los delincuentes dejan que seas tú quien lo pase por la frontera.
+
+El comando suele traer un segundo programa de internet. Muchas veces es un **ladrón de datos** (en inglés, infostealer): recoge contraseñas guardadas, sesiones del navegador y archivos, los envía fuera y puede dejar muy pocas señales. Según Microsoft, uno de los más comunes se llama Lumma Stealer.
+
+== ¿Verificación real o falsa?
+
+| Qué te pide | Real | Falsa |
+| Marcar una casilla | Sí | Sí |
+| Elegir fotos de autobuses | Sí | A veces |
+| Pulsar Windows + R | Nunca | Sí |
+| Abrir Terminal o PowerShell | Nunca | Sí |
+| Pegar fuera del navegador | Nunca | Sí |
+
+El logotipo no demuestra nada. Las páginas falsas copian el aspecto de Google reCAPTCHA y de Cloudflare, y algunas imitan un servidor de Discord o un error del navegador con un botón para «arreglarlo». La dirección tampoco demuestra mucho: algunas de estas páginas están en webs normales que han sido atacadas.
+
+== Qué cambió en 2026
+Las primeras versiones usaban el cuadro Ejecutar, la ventanita que se abre con [[Windows]] + [[R]]. En agosto de 2026 Microsoft describió una versión más nueva, **TerminalFix**. Muestra una verificación falsa de Cloudflare y envía a la gente a Terminal o PowerShell, donde los comandos largos se ejecutan sin problemas. Esa campaña iba contra empresas y daba a los atacantes una entrada oculta a la red de la oficina.
+
+Quien usa un Mac tampoco está a salvo. Microsoft también ha visto páginas ClickFix hechas para macOS.
+
+Así que no memorices una ventana ni un atajo. Quédate con la idea: **una web no tiene ningún motivo para hacerte ejecutar algo fuera del navegador.**
+
+== Dónde aparecen estas páginas
+1. **Correos** sobre una factura, un paquete o un problema con tu cuenta, con un enlace para «verificar».
+2. **Anuncios y ventanas emergentes**, sobre todo en webs de películas gratis o programas pirateados.
+3. **Webs atacadas** que la semana pasada estaban bien.
+
+Para lo primero te ayuda nuestra guía para [reconocer un correo de phishing](/es/security/spot-phishing-email.html). Si se te abren páginas solas, empieza por [ventanas emergentes y páginas no deseadas](/es/browser/pop-ups-and-unwanted-pages.html).
+
+== Si pegaste el comando
+No pierdas tiempo en sentirte mal. Este truco está pensado para atrapar a gente cuidadosa que tiene prisa. Sigue esta lista en orden.
+
+1. **Desconecta el PC de internet.** Quita el cable de red o apaga el Wi-Fi. Así el programa no puede enviar más datos.
+2. **Usa otro dispositivo**, por ejemplo el móvil con sus datos. Cambia primero la contraseña de tu correo principal, luego la del banco y luego las demás.
+3. **Cierra todas las sesiones** en cada cuenta importante. La opción suele estar en Seguridad. Es importante, porque con una sesión robada alguien puede entrar sin la contraseña y sin el código de tu móvil.
+4. **Analiza el PC con Microsoft Defender sin conexión.** Vuelve a conectarte si hace falta. Abre Seguridad de Windows, luego Protección contra virus y amenazas y luego Opciones de examen. Elige el examen sin conexión. El PC se reinicia, así que guarda tu trabajo.
+5. **Vigila el banco y el correo** durante las próximas semanas. Si tenías una tarjeta guardada en el navegador, llama al banco y pide otra.
+
+? El examen sin conexión se ejecuta antes de que arranque Windows y tarda alrededor de un cuarto de hora. El resultado aparece en el Historial de protección.
+
+! Un análisis limpio es una buena noticia, no una prueba. Si el comando se ejecutó y en el PC hay datos del banco o del trabajo, lo seguro es copiar tus documentos y reinstalar Windows. Si es un equipo del trabajo, llama a tu equipo de informática antes de hacer nada más.
+
+La guía para [eliminar malware](/es/security/remove-malware.html) explica mejor los análisis, y el artículo sobre [contraseñas seguras y verificación en dos pasos](/es/articles/strong-passwords-two-step.html) te ayuda a recuperar las cuentas.
+
+== ¿No sabes si llegó a ejecutarse?
+Pulsa [[Windows]] + [[R]] y haz clic en la flechita del final del cuadro. Muestra los comandos que se han usado ahí. Mira, pero no pulses Intro. Si ves una línea larga que empieza por `powershell`, `mshta` o `cmd` y no la reconoces, trata el PC como infectado. Una lista vacía no te libra, porque la versión nueva usa Terminal.
+
+== Una costumbre que no cuesta nada
+Antes de pegar algo en una ventana del sistema, pégalo en el Bloc de notas. Verás lo que la página te ha dado de verdad. Si esperabas un código de seis cifras y encuentras una línea llena de símbolos y una dirección web, ya tienes la respuesta.
+
+Y cuéntaselo a otra persona. Este truco necesita a alguien que nunca haya oído hablar de él. Tras dos minutos de charla en la cena, tus padres o tus hijos ya lo conocen.
+
+@@ office-2021-end-of-support
+title: Office 2021 ya no tiene soporte: qué hacer ahora
+desc: Office 2021 dejó de recibir parches de seguridad el 13 de octubre de 2026. Las aplicaciones abren, pero el riesgo crece. Opciones gratis y de pago, y cómo elegir.
+date: 2026-12-30
+src: Microsoft: fin del soporte de Office 2021 (en inglés)|https://support.microsoft.com/en-us/office/end-of-support-for-office-2021-cae4a42b-1234-4d1f-bf45-c504a64c7352
+src: Microsoft: comparar planes de Microsoft 365 y Office (en inglés)|https://support.microsoft.com/en-us/accounts-billing/subscriptions/compare-microsoft-365-and-office-plans
+src: Microsoft: ciclo de vida de Office 2024 (en inglés)|https://learn.microsoft.com/en-us/lifecycle/products/office-2024
+
+Pagaste Office 2021 una sola vez, y esa era la gracia. Sin cuota mensual, sin sorpresas. Word se abre esta mañana igual que el año pasado. Entonces, ¿por qué todo el mundo dice que se acabó?
+
+Por una fecha. El **13 de octubre de 2026** Microsoft dejó de dar soporte a Office 2021. No hay prórroga ni un programa de pago con parches extra, como sí hubo para Windows 10. Las aplicaciones siguen funcionando. Las reparaciones, no.
+
+== En pocas palabras
+- Word, Excel y PowerPoint 2021 siguen abriendo, editando e imprimiendo. Tus archivos están a salvo y siguen siendo tuyos.
+- Los fallos de seguridad nuevos no se arreglarán. El riesgo es pequeño hoy y crece cada mes.
+- Tienes cuatro salidas: aplicaciones web gratis, una suscripción, Office 2024 u otro programa gratuito.
+- No hace falta asustarse y comprar esta noche. Elige un día de las próximas semanas y hazlo con calma.
+
+== ¿Tienes Office 2021?
+Mucha gente no lo sabe. Se mira en diez segundos.
+
+1. Abre Word o Excel.
+2. Haz clic en Archivo y luego en Cuenta. En algunas versiones se llama Cuenta de Office.
+3. Mira debajo de Información del producto.
+
+? Si pone «Office Hogar y Estudiantes 2021», «Office Hogar y Empresas 2021» o algo parecido, este artículo es para ti. Si pone «Microsoft 365», tienes una suscripción, se actualiza sola y puedes dejar de leer aquí.
+
+Office 2016 y Office 2019 están peor: perdieron el soporte un año antes, en octubre de 2025.
+
+== Qué cambia de verdad
+Microsoft ya no envía parches de seguridad, no corrige errores y no atiende consultas sobre esta versión. También desaparecerá casi toda su ayuda en línea.
+
+¿Por qué importa eso en un programa para escribir cartas? Porque los archivos de Office viajan. Un documento de Word o una hoja de cálculo llega por correo, lo abres, y Office tiene que leer lo que haya dentro. De vez en cuando alguien encuentra la forma de esconder algo dañino en un archivo así. En una versión con soporte, el agujero se cierra con una actualización. En la tuya se queda abierto.
+
+Por eso el peligro no es tu lista de la compra. Es **el archivo de otra persona**.
+
+== Las cuatro opciones, comparadas
+
+| Opción | Pagas | Ideal para |
+| Apps web | Nada | Cartas, hojas simples |
+| Microsoft 365 | Cada mes o año | Varios equipos y nube |
+| Office 2024 | Una vez | Un PC, sin cuotas |
+| LibreOffice | Nada | Trabajar sin internet |
+
+No ponemos precios a propósito. Cambian según el país y la época, y una cifra vieja solo te confundiría. Míralo en la tienda oficial el día que decidas.
+
+== Opción 1: las aplicaciones web gratuitas
+Word, Excel y PowerPoint también funcionan en el navegador, gratis con una cuenta de Microsoft. Incluyen 5 GB de almacenamiento, y no hay nada que instalar ni actualizar.
+
+Los límites son reales. Necesitas internet y faltan algunas herramientas avanzadas. Si escribes unas cuantas cartas al mes, seguramente no lo notarás. **Prueba esto primero.** Abre ahí tu archivo más complicado. Si se ve bien y puedes trabajar con él, te has ahorrado el dinero.
+
+== Opción 2: Microsoft 365
+Es la suscripción. El plan Personal es para una persona, con 1 TB en la nube, y puedes tener la sesión abierta en hasta cinco dispositivos a la vez. Los planes familiares se pueden compartir. Las aplicaciones siempre están al día, así que esta historia no se repite.
+
+El precio de esa comodidad es una factura que no termina nunca. Si dejas de pagar, podrás abrir e imprimir tus documentos, pero no editarlos en las aplicaciones de escritorio.
+
+== Opción 3: Office 2024
+Es el sucesor directo: pagas una vez y lo instalas en un PC o un Mac. Recibe parches de seguridad, pero no funciones nuevas, y no incluye almacenamiento en la nube. Tener Office 2021 no te da derecho a una actualización gratis.
+
+Ten en cuenta dos cosas antes de comprar. La primera: su soporte termina el **9 de octubre de 2029**, así que compras menos de tres años de parches. Divide el precio entre ese tiempo y compáralo con la suscripción. La segunda: la edición Hogar no incluye el Outlook clásico. Para eso necesitas Hogar y Empresas. Si tu correo vive en Outlook, lee antes [cuánto durará el Outlook clásico](/es/articles/classic-outlook-support-2035.html).
+
+! Cuidado con las claves muy baratas de tiendas desconocidas. Un «Office para siempre» a precio de pizza suele ser una licencia de empresa vendida sin permiso. Puede dejar de funcionar en cualquier momento, y no tendrás a quién reclamar.
+
+== Opción 4: LibreOffice
+LibreOffice es una suite gratuita y de código abierto, con procesador de texto, hojas de cálculo y presentaciones. Funciona sin internet y abre archivos de Word y Excel. Los documentos sencillos suelen verse bien. Los diseños complicados y las hojas con macros, no siempre. Descárgalo solo de libreoffice.org.
+
+== Cómo cambiar sin perder nada
+1. **Haz una copia de tus documentos.** Cambiar de Office no los toca, pero una copia cuesta poco. El [método 3-2-1](/es/articles/back-up-your-files-3-2-1.html) explica cómo.
+2. **Apunta tus extras:** plantillas, complementos y cuentas de correo en Outlook.
+3. **Prueba la opción nueva** con tres archivos reales: un documento largo, una hoja con fórmulas y algo que imprimas a menudo.
+4. **Quita Office 2021** en Configuración, Aplicaciones, Aplicaciones instaladas, cuando estés conforme. Después instala la versión nueva.
+5. **Abre otra vez los tres archivos** e imprime una página.
+
+== Si tienes que aguantar un poco más
+Quizá el presupuesto dice que en febrero. Entonces baja el riesgo mientras tanto:
+
+- Abre los archivos de otras personas en las aplicaciones web, no en Office 2021.
+- No pulses nunca «Habilitar contenido» ni «Habilitar edición» en un archivo que no esperabas.
+- Mantén Windows y el navegador al día. Te siguen protegiendo, aunque Office ya no lo haga.
+
+== Nuestro consejo
+Empieza por las aplicaciones web, porque probarlas es gratis. Si se quedan cortas y usas dos o más dispositivos, la suscripción tiene sentido. Si tienes un solo PC y odias las cuotas, elige Office 2024 y apunta octubre de 2029 en el calendario. La única mala decisión es olvidarse del tema.
+
+@@ wake-on-lan-from-phone
+title: Enciende el PC desde el móvil: probamos Wake-on-LAN
+desc: El PC duerme, tocas el móvil y despierta. Configuramos Wake-on-LAN en un equipo con Windows 11, paso a paso, con los problemas que tuvimos y sus soluciones.
+date: 2026-12-30
+src: Microsoft Learn: estados de energía del sistema (en inglés)|https://learn.microsoft.com/en-us/windows/win32/power/system-power-states
+src: Microsoft Learn: directrices de Ethernet, Wake-On-LAN (en inglés)|https://learn.microsoft.com/en-us/windows-hardware/design/component-guidelines/ethernet
+
+Estás en el sofá y el archivo que necesitas está en el PC de arriba. El PC está suspendido, como debe ser. Puedes subir las escaleras. O puedes tocar el móvil y oír cómo arranca el ventilador.
+
+Eso es **Wake-on-LAN**. La idea es antigua y sencilla: mientras el PC duerme, su tarjeta de red mantiene un oído abierto. Cuando oye un mensaje especial con su propia dirección, el «paquete mágico», despierta al resto de la máquina.
+
+Lo hemos configurado esta semana en un equipo de sobremesa con Windows 11 y conexión por cable. Funcionó, pero no a la primera. Este es el camino completo, con las partes que nos confundieron.
+
+== En pocas palabras
+- Necesitas un **cable de red** en el PC. Por Wi-Fi es una lotería, y muchas tarjetas no pueden.
+- El PC tiene que estar **suspendido o hibernando**. Microsoft no admite despertarlo desde un apagado completo.
+- Hay que ajustar tres sitios: la BIOS, la tarjeta de red en Windows y la aplicación del móvil.
+- En casa funciona bien. Desde fuera hace falta una pieza más, que explicamos al final.
+
+== ¿Desde qué estado despierta?
+
+| Estado del PC | ¿Despierta? |
+| Suspendido | Sí |
+| Hibernando | Sí |
+| Apagado | No oficialmente |
+| Apagado con inicio rápido | No |
+| Sin corriente | No |
+
+Algunos PC sí despiertan desde un apagado completo, porque la BIOS se encarga sin Windows. Tómalo como un regalo, no como un plan.
+
+== Paso 1: la BIOS
+1. Reinicia el PC y pulsa la tecla del menú de configuración. Suele ser [[F1]], [[F2]] o [[Supr]].
+2. Busca el apartado de energía (Power). En nuestro PC la ruta era Power, luego Automatic Power On y luego **Wake on LAN**.
+3. Actívalo, guarda y sal.
+
+El nombre cambia. Puede poner «Power On by PCI-E» o «Resume by LAN». Si no encuentras nada parecido, mira el manual del PC antes de tocar otra cosa.
+
+== Paso 2: la tarjeta de red en Windows
+1. Haz clic derecho en el botón Inicio y abre el **Administrador de dispositivos**.
+2. Abre Adaptadores de red y haz doble clic en la tarjeta con cable. Su nombre suele llevar Ethernet, Intel o Realtek.
+3. En la pestaña Administración de energía, marca **Permitir que este dispositivo reactive el equipo** y **Permitir un único Magic Packet para reactivar el equipo**. El texto exacto cambia un poco según la versión.
+4. En la pestaña Opciones avanzadas, busca **Activar en Magic Packet** (o «Wake on Magic Packet») y ponlo en Habilitado.
+
+La opción del paquete mágico importa. Sin ella, el tráfico normal de la red puede despertar el PC en plena noche.
+
+== Paso 3: dos números para el móvil
+Abre Terminal y ejecuta:
+
+```
+ipconfig /all
+```
+
+Busca el bloque de tu tarjeta con cable y apunta la **Dirección física**, seis parejas de letras y números. Es la dirección MAC. Apunta también la dirección IPv4.
+
+Ahora instala en el móvil una aplicación de Wake-on-LAN. Hay muchas gratuitas y todas hacen lo mismo. Conecta el móvil al Wi-Fi de casa y rellena:
+
+- **Dirección MAC:** la dirección física que apuntaste.
+- **IP o dirección de difusión (broadcast):** la de tu red terminada en 255. Si el PC es 192.168.1.40, suele ser 192.168.1.255.
+- **Puerto:** 9. Si la aplicación ofrece «auto», también sirve.
+
+== Paso 4: la prueba
+Suspende el PC desde el menú Inicio. Espera a que pare el ventilador. Luego toca el botón en el móvil.
+
+? Nuestro PC se suspendió a las 23:24:00 y estaba despierto a las 23:24:18. Ahí entra el tiempo de dormirse y el de encontrar el botón en el móvil.
+
+Para confirmar que fue la red y no un gato en el teclado, pregúntale a Windows:
+
+```
+powercfg /lastwake
+```
+
+El nuestro respondió con el nombre de la tarjeta de red. Esa es la prueba que buscas.
+
+== Las tres cosas que nos confundieron
+**La aplicación decía «offline» con el PC encendido.** Pensamos que algo estaba mal configurado. No era así. La aplicación envía un ping para ver si el PC contesta, y el firewall de Windows no responde a los pings de fábrica. El mensaje para despertar no necesita respuesta. Ignora la etiqueta y prueba el botón.
+
+**El PC puede volver a dormirse a los dos minutos.** Cuando la red despierta un PC y nadie toca el ratón, Windows usa un temporizador distinto y oculto. En el nuestro estaba en dos minutos. Si te conectas enseguida con una aplicación de escritorio remoto, lo normal es que no lo notes. Si solo quieres copiar un archivo, puede que sí.
+
+**El inicio rápido estorba.** Con él, «Apagar» no es un apagado normal, y la tarjeta de red no se queda escuchando. Los días en que puedas necesitar el PC, usa Suspender en lugar de Apagar.
+
+== ¿Y desde fuera de casa?
+Aquí muchas guías prometen de más. El paquete mágico está hecho para tu propia red. Desde la calle, tu móvil no puede gritarle sin más a tu salón. Hay dos formas limpias:
+
+1. **Una VPN en el router.** Muchos routers la incluyen. El móvil entra en la red de casa desde cualquier sitio, y la aplicación funciona como si estuvieras en el sofá.
+2. **Un aparato pequeño siempre encendido** en casa, como una Raspberry Pi o un disco de red. Te conectas a él y él envía el paquete por ti. Algunos routers lo hacen desde su propia aplicación.
+
+! No abras un puerto del router a todo internet para conseguirlo, y menos aún para Escritorio remoto. Hay máquinas que buscan puertas abiertas todo el día. Nuestro artículo sobre [la seguridad del Wi-Fi de casa](/es/articles/secure-your-home-wifi.html) explica por qué el router merece cuidado.
+
+Solo hemos probado la parte de casa. La de fuera explica cómo funciona la tecnología, no algo que hayamos comprobado en este PC.
+
+== ¿Merece la pena?
+Si usas el PC desde el móvil o el portátil de vez en cuando, sí. Puede dormir casi todo el día y estar ahí cuando lo necesites. Si lo necesitas cada hora, déjalo encendido y que se apague solo la pantalla. Y si el PC es un portátil con Wi-Fi, ahórrate la tarde: guarda en la nube los archivos que necesites.
+
+@@ how-long-phone-updates
+title: ¿Cuántos años recibirá actualizaciones tu móvil?
+desc: Un móvil sin parches de seguridad funciona, pero es mal sitio para tu banco. Qué ofrecen Google, Samsung y Apple, qué dice la norma europea y cómo mirar el tuyo.
+date: 2026-12-30
+src: Google: cuándo recibirás actualizaciones en un Pixel (en inglés)|https://support.google.com/pixelphone/answer/4457705?hl=en
+src: Samsung Mobile Security: modelos con actualizaciones (en inglés)|https://security.samsungmobile.com/workScope.smsb
+src: Apple: versiones de seguridad (en inglés)|https://support.apple.com/en-us/100100
+src: Unión Europea: Reglamento 2023/1670|https://eur-lex.europa.eu/eli/reg/2023/1670/oj/spa
+
+En la tienda hay dos móviles juntos. La misma pantalla, los mismos números en la cámara, y uno cuesta cien menos. La etiqueta no te cuenta la diferencia más importante: uno recibirá parches de seguridad hasta la década de 2030, y el otro quizá deje de recibirlos en dos años.
+
+Pasada esa fecha el móvil no se rompe. Sigue llamando, haciendo fotos y abriendo WhatsApp. Pero los fallos nuevos se quedan sin arreglar y, poco a poco, algunas aplicaciones dejan de admitirlo.
+
+== En pocas palabras
+- Mira los **años de parches de seguridad** antes que la cámara.
+- Los años cuentan desde que el **modelo salió a la venta**, no desde que tú lo compras.
+- Google promete 7 años en el Pixel 8 y posteriores. Samsung ofrece hasta 7 años en algunos modelos.
+- En la Unión Europea, una norma vigente desde junio de 2025 fija un mínimo.
+
+== Dos tipos de actualización
+La gente las confunde, y las tiendas no ayudan.
+
+**Las actualizaciones del sistema** traen una versión nueva de Android o iOS, con funciones nuevas y otro aspecto. Están bien.
+
+**Las actualizaciones de seguridad** cierran agujeros que podrían usar los delincuentes. Casi no se nota cuando llegan. Son las que importan. Un móvil con un Android algo antiguo y un parche de seguridad reciente está mejor de lo que parece.
+
+== Qué ofrecen las grandes marcas
+
+| Móvil | Actualizaciones |
+| Pixel 8 y posteriores | 7 años |
+| Pixel 6a, 7, 7a, Fold | 5 años |
+| Pixel 6 y anteriores | Terminadas |
+| Samsung Galaxy | Hasta 7 años, según modelo |
+| iPhone | Sin número fijo |
+
+Es lo que dice cada empresa en sus propias páginas en diciembre de 2026.
+
+**Google** es la más clara. Cuenta desde el día en que el móvil apareció en su tienda en línea de Estados Unidos. Un Pixel 8 de octubre de 2023 está cubierto hasta octubre de 2030.
+
+**Samsung** habla de «hasta» 7 años, y esa palabra pesa. Los modelos más altos reciben parches cada mes; muchos Galaxy A y M, cada trimestre. Samsung publica una lista, y un modelo que ha desaparecido de ella ya no está cubierto. Mira el nombre exacto, porque un A17 y un A57 no reciben el mismo trato.
+
+**Apple** no promete una cifra en su página de actualizaciones, pero podemos mirar lo que hace. El 21 de diciembre de 2026 publicó iOS 27.3.1 para el iPhone 11, un móvil de 2019, y todos los posteriores. El mismo día sacó un parche de seguridad para los iPhone XS y XR, que son de 2018. Son unos ocho años, un historial muy bueno. Aun así es una costumbre, no una promesa.
+
+== La trampa: un móvil nuevo que ya es viejo
+Este es un error muy fácil de cometer. Un móvil salió en otoño de 2023 con cinco años de parches. En diciembre de 2026 está de oferta. Es nuevo, precintado y barato. Pero de los cinco años ya han pasado tres.
+
+Haz esta cuenta antes de comprar:
+
+1. Busca la fecha en que el modelo salió a la venta. Está en la web de prensa del fabricante o en una enciclopedia en línea.
+2. Suma los años de parches de seguridad.
+3. Resta la fecha de hoy.
+4. Divide el precio entre los años que quedan.
+
+Un ejemplo con números redondos: un móvil de 200 al que le quedan dos años sale a 100 al año. Uno de 420 al que le quedan seis sale a 70 al año. **El barato es el caro.**
+
+== Qué dice la norma europea
+Desde el 20 de junio de 2025, los móviles y tabletas que llegan al mercado de la Unión Europea deben cumplir unas reglas sobre reparación y duración. Los puntos principales:
+
+- Si el fabricante ofrece actualizaciones, deben seguir disponibles y gratis **al menos cinco años desde que deja de vender el modelo**. Es mejor punto de partida que la fecha de lanzamiento.
+- Los parches de seguridad deben llegarte como mucho 4 meses después de publicarse el código nuevo, y las funciones nuevas, 6 meses después.
+- Las piezas de repuesto importantes deben estar disponibles 7 años desde el fin de las ventas.
+- La batería debe conservar al menos el 80 % de su capacidad tras 800 ciclos de carga.
+
+También hay una etiqueta energética con una nota de reparación, de la A a la E. Búscala en la caja o en la tienda en línea. Los móviles que ya estaban en las tiendas antes de esa fecha no tienen que cumplir estas reglas, así que las existencias antiguas pueden venir sin etiqueta.
+
+Si te interesa lo que viene con las baterías, escribimos sobre las [baterías reemplazables desde 2027](/es/articles/eu-replaceable-batteries-2027.html).
+
+== Mira tu móvil ahora
+**En Android:** abre Ajustes, luego Información del teléfono y luego Versión de Android. Busca «Actualización de seguridad de Android» y su fecha. En algunos móviles está en Seguridad y privacidad.
+
+**En un iPhone:** abre Ajustes, luego General y luego Actualización de software.
+
+? Si la fecha tiene menos de tres o cuatro meses, todo va bien. Si tiene más de seis y el móvil dice que está al día, lo más probable es que el soporte haya terminado.
+
+== Tu móvil ya no recibe parches. ¿Y ahora?
+No tienes que tirarlo esta noche. Pero cambia lo que haces con él.
+
+1. **Lleva el banco y tu correo principal** a un móvil o un ordenador con soporte.
+2. **Instala aplicaciones solo de la tienda oficial** y borra las que no uses.
+3. **Mantén el navegador al día.** Se actualiza desde la tienda, incluso en sistemas antiguos, durante algunos años.
+4. **Dale un trabajo tranquilo:** reproductor de música, radio de cocina, cámara para el jardín.
+
+! No le pases un móvil sin soporte a un niño o a un abuelo como teléfono principal. Son quienes más necesitan la protección que ya no tiene.
+
+== Antes de pagar
+Hazle una pregunta al vendedor: «¿Hasta qué mes y año recibirá parches de seguridad este modelo?». Si la respuesta es clara, bien. Si te habla de megapíxeles, búscalo tú antes de sacar la tarjeta.
+
+@@ ai-chatbot-privacy-settings
+title: Qué no contarle a un chatbot de IA y qué ajustes cambiar
+desc: ChatGPT, Gemini, Copilot y Claude guardan tus chats, y algunos pueden usarlos para entrenar. Qué no escribir nunca y dónde está el ajuste de privacidad de cada uno.
+date: 2026-12-30
+src: OpenAI: controles de datos de ChatGPT (en inglés)|https://help.openai.com/en/articles/7730893-data-controls-faq
+src: Google: centro de privacidad de las aplicaciones de Gemini (en inglés)|https://support.google.com/gemini/answer/13594961?hl=en
+src: Microsoft: Copilot para particulares, historial de actividad (en inglés)|https://support.microsoft.com/en-us/privacy/microsoft-copilot/activity-history
+src: Anthropic: ¿se usan mis datos para entrenar? (en inglés)|https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training
+
+Es tarde y tienes una carta del hospital que no entiendes. Le haces una foto, se la pasas a un chatbot y preguntas qué significa. La respuesta es clara y amable. Ayuda.
+
+También es una foto con tu nombre, tu fecha de nacimiento, tu número de seguro y tu diagnóstico, y ahora está en el servidor de una empresa.
+
+Eso no te convierte en una persona descuidada. Estas herramientas parecen una charla privada, y son útiles justo cuando el asunto es personal. Puedes quedarte con la ayuda y quitar casi todo el riesgo. Hacen falta una costumbre y cinco minutos en los ajustes.
+
+== En pocas palabras
+- Trata el chat como un correo a una empresa, no como un diario.
+- Pregunta por el **problema**, no por la **persona**. Quita antes nombres, números y direcciones.
+- En cada servicio hay un sitio donde ver o cambiar si tus chats entrenan a la IA.
+- «No se usa para entrenar» no significa «no se guarda». Lo normal es que los chats se conserven un tiempo igualmente.
+
+== Lo que nunca debes escribir ni subir
+1. **Contraseñas, PIN y códigos** que llegan por SMS. Ningún chatbot los necesita.
+2. **Números de tarjeta y de cuenta bancaria**, y fotos de ambos.
+3. **Documentos de identidad:** pasaporte, carné de conducir, número de identidad o fiscal.
+4. **Papeles médicos con tu nombre.** El texto vale, el encabezado no.
+5. **Secretos de otras personas.** Tu amigo no aceptó estar en tu chat.
+6. **Material del trabajo:** listas de clientes, contratos, código, sueldos. Muchas empresas lo prohíben, y te puede costar el puesto.
+
+== La costumbre: pregunta por el problema
+Casi nunca hace falta la parte privada para recibir una buena respuesta. Compara:
+
+**Demasiado:** «Soy María López, nací el 3 de mayo de 1961, y el doctor Pérez, del Hospital Central, me ha encontrado una HbA1c de 7,9. Aquí está la carta».
+
+**Suficiente:** «Una persona de 65 años tiene una HbA1c de 7,9. ¿Qué significa y qué debería preguntar al médico?».
+
+La segunda pregunta recibe la misma respuesta. Con los documentos, tapa el encabezado con la mano antes de hacer la foto, o recorta la imagen para dejar solo la parte que importa. En un texto, cambia los nombres por «A» y «B», y las cantidades por números redondos.
+
+== Dónde está el ajuste de entrenamiento
+
+| Servicio | Dónde mirar |
+| ChatGPT | Configuración, Controles de datos |
+| Gemini | Configuración, Historial de Gemini |
+| Claude | Configuración, Privacidad |
+| Copilot (app antigua) | Perfil, Privacidad |
+
+Hemos comprobado estos sitios en las páginas de ayuda en inglés de cada empresa, en diciembre de 2026. El nombre en español puede variar un poco y los menús se mueven a menudo. Si no encuentras uno, busca «datos», «historial» o «privacidad».
+
+**ChatGPT.** El ajuste se llama **Mejorar el modelo para todos** (en inglés, «Improve the model for everyone»). En las cuentas personales Free, Plus y Pro viene activado. Si lo apagas, conservas tu historial. Se aplica a tu cuenta en todos los dispositivos.
+
+**Gemini.** El historial viene activado para los adultos, y Google lo borra a los 18 meses si no eliges otro plazo. En la misma página decides si tus datos entrenan a la IA. Aunque apagues el historial, los chats nuevos se guardan unos dos meses. Los que han leído revisores humanos pueden conservarse hasta tres años, separados de tu cuenta, y borrar el historial no los elimina. La propia Google te pide que no introduzcas información confidencial.
+
+**Claude.** Tus chats se usan para mejorar los modelos si tú lo permites. En ese caso los datos pueden guardarse hasta cinco años, en una forma sin tu identidad. Los chats marcados para una revisión de seguridad también pueden usarse, con ese fin.
+
+**Copilot.** Microsoft cambió la aplicación para particulares en agosto de 2026. De la nueva dice que las preguntas, respuestas y archivos no se usan para entrenar los modelos de base. La antigua sí usaba las conversaciones y tiene un ajuste en Privacidad, llamado «Training on conversation activity». Si aún tienes la antigua, actualízala.
+
+== Usa el chat temporal
+Para una pregunta delicada, varios de estos servicios ofrecen un chat que no deja rastro en tu historial. En ChatGPT y Gemini se llama **chat temporal**, y en Claude, **chat de incógnito**. Según las empresas, esos chats no se usan para entrenar.
+
+No son invisibles. OpenAI puede guardarlos hasta 30 días por seguridad, y Google, unos dos meses. Es una buena herramienta para una pregunta privada. Sigue sin ser sitio para una contraseña.
+
+== Tres cosas que se olvidan
+**Los enlaces compartidos.** Si compartes un chat con un enlace, quien tenga ese enlace puede llegar a leerlo. Revisa tus enlaces compartidos en los ajustes y borra los antiguos.
+
+**La memoria.** Muchos asistentes recuerdan datos tuyos de un chat a otro. Abre la página de memoria y léela. Puede sorprenderte. Borra lo que no quieras ahí.
+
+**Las aplicaciones conectadas.** Al conectar tu correo o tus archivos, el asistente puede leer mucho más de lo que pide una pregunta. Conecta solo lo que uses de verdad y desconecta el resto.
+
+! La propia cuenta ya merece protección. Quien entre puede leer meses de preguntas tuyas. Usa una [contraseña segura y verificación en dos pasos](/es/articles/strong-passwords-two-step.html).
+
+== ¿Tienes una cuenta del trabajo?
+Las cuentas de empresa siguen otras reglas, y las pone tu administrador. En general, las versiones para empresas tienen condiciones más estrictas que las gratuitas. Pregunta qué herramienta puedes usar y para qué. «No lo sabía» es una respuesta floja cuando una lista de clientes ya ha salido de la casa.
+
+== Cinco minutos hoy
+1. Abre los ajustes del chatbot que más usas y mira la opción de entrenamiento.
+2. Lee la página de memoria y borra lo que sobre.
+3. Borra los chats antiguos que tengan documentos o nombres.
+4. Activa la verificación en dos pasos.
+
+Después, sigue preguntando. Una buena pregunta sin tu nombre sigue siendo una buena pregunta.
+
+@@ is-wifi-7-worth-it
+title: Wi-Fi 7: ¿merece la pena? Qué cambia en casa
+desc: Los routers Wi-Fi 7 prometen velocidades enormes. Qué necesitas para usarlos, cómo mirar tu PC con un comando y cuándo te ayuda más un arreglo más barato.
+date: 2026-12-30
+src: Microsoft: Wi-Fi más rápido y seguro en Windows (en inglés)|https://support.microsoft.com/en-us/windows/experience/connectivity-networking/faster-and-more-secure-wi-fi-in-windows
+src: Wi-Fi Alliance: generaciones de Wi-Fi (en inglés)|https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-7
+
+La caja tiene ocho antenas y un número muy grande. El vendedor dice que las películas no volverán a pararse. En casa lo enchufas, te sientas en el dormitorio, pones la película y se para en el mismo punto que ayer.
+
+El router no es malo. Resolvió un problema que no tenías. El **Wi-Fi 7** es un avance real, pero solo para algunas casas. Así puedes saber si la tuya es una de ellas.
+
+== En pocas palabras
+- El Wi-Fi 7 necesita tres cosas: un router Wi-Fi 7, un dispositivo Wi-Fi 7 y, en un PC, Windows 11 24H2 o posterior.
+- No acelera tu contrato de internet. Si pagas 300 Mbps, tienes 300 Mbps.
+- Si el problema es poca señal en una habitación, ayuda más mover el router o añadir un segundo punto de acceso.
+- Si tu router es viejo y hay que cambiarlo de todos modos, el Wi-Fi 7 es una compra sensata a largo plazo.
+
+== Qué tiene de nuevo
+El Wi-Fi 7 llegó en 2024. Tres ideas marcan la diferencia.
+
+**Dos carreteras a la vez.** Hasta ahora, tu portátil usaba una sola banda cada vez: 2,4, 5 o 6 GHz. Con Wi-Fi 7 puede usar varias juntas. Si una está llena, los datos van por la otra. Se llama Multi-Link Operation, o MLO, y para la mayoría es lo mejor, porque hace la conexión más estable.
+
+**Una carretera más ancha.** En la banda de 6 GHz, los canales pueden ser el doble de anchos que antes, hasta 320 MHz. De ahí salen los números grandes, pero solo de cerca, y no todos los países abren la banda entera.
+
+**Camiones más llenos.** Cada señal lleva alrededor de un 20 % más de datos que en Wi-Fi 6, siempre que la conexión sea muy buena.
+
+Microsoft habla de hasta cuatro veces la velocidad del Wi-Fi 6. La palabra «hasta» trabaja mucho ahí. Es el mejor caso, con el mejor equipo y en la misma habitación.
+
+== El número que decide
+La velocidad la marca el eslabón más lento de la cadena. Esto tarda en descargarse un juego de 50 GB según el contrato. Lo hemos calculado con la velocidad completa; en la vida real se tarda más.
+
+| Tu contrato | Tiempo para 50 GB |
+| 100 Mbps | 67 minutos |
+| 300 Mbps | 22 minutos |
+| 1 Gbps | 7 minutos |
+| 2,5 Gbps | Menos de 3 minutos |
+
+Una buena conexión Wi-Fi 6 en la misma habitación puede con todo menos la última línea. Hasta el Wi-Fi 5 cumple las dos primeras sin esfuerzo. Así que, para descargar, el Wi-Fi 7 solo brilla si tu contrato pasa de 1 Gbps o si copias archivos grandes entre equipos dentro de casa.
+
+== Mira tu PC con un comando
+Antes de comprar un router, comprueba qué sabe hacer tu ordenador. Abre Terminal y ejecuta:
+
+```
+netsh wlan show drivers
+```
+
+Busca la línea **Tipos de radio admitidos**.
+
+| Ves | Significa |
+| 802.11be | Wi-Fi 7 |
+| 802.11ax | Wi-Fi 6 o 6E |
+| 802.11ac | Wi-Fi 5 |
+| 802.11n | Wi-Fi 4 |
+
+? Lo ejecutamos en nuestro PC de pruebas, un sobremesa con Windows 11 25H2. Lo mejor que ofrecía era 802.11n, es decir, Wi-Fi 4. Un router Wi-Fi 7 no le daría a ese PC ninguna velocidad nueva. Un cable de red o una tarjeta Wi-Fi nueva, sí.
+
+Es una sorpresa habitual: la versión de Windows es nueva y la tarjeta Wi-Fi tiene diez años. En los móviles, mira los datos técnicos en la web del fabricante.
+
+== ¿Se está usando de verdad?
+Si ya tienes las dos partes, comprueba que funciona. Abre Configuración, luego Red e Internet, luego Wi-Fi y luego las propiedades de tu red. Mira **Banda de red (canal)**. Si aparecen dos bandas, por ejemplo 5 GHz y 6 GHz, el MLO está activo.
+
+Si solo ves una, instala el controlador más reciente de la tarjeta Wi-Fi y el firmware más reciente del router. Luego mira si el MLO está activado en el menú del router.
+
+== Arreglos más baratos para probar antes
+1. **Mueve el router.** Fuera del armario, lejos del suelo, hacia el centro de la casa. Es gratis y a menudo ayuda más que una caja nueva.
+2. **Usa cable para lo que no se mueve:** la tele, la consola, el PC de sobremesa. Deja el aire libre para lo demás.
+3. **Reinicia y actualiza el router.** Muchos no se actualizan en toda su vida.
+4. **Añade un sistema mesh o un punto de acceso** si hay paredes gruesas o varias plantas. Un router potente no gana a tres paredes. La banda rápida de 6 GHz es la que peor las atraviesa.
+
+Nuestra guía sobre el [Wi-Fi lento](/es/wifi/slow-wifi.html) enseña a encontrar la causa real en diez minutos. Si la conexión se corta, empieza por el [Wi-Fi que se desconecta](/es/wifi/wifi-keeps-disconnecting-windows-11.html).
+
+== Cuándo tiene sentido
+**Sí, cómpralo** si tu contrato pasa de 1 Gbps, si vives en un edificio con muchas redes alrededor y ya tienes dispositivos Wi-Fi 7, o si tu router está en las últimas y quieres uno que dure.
+
+**Espera** si tu router tiene Wi-Fi 6 y va bien. Apenas notarás el cambio. El Wi-Fi 8 ya está en camino, y busca más la fiabilidad que la velocidad.
+
+**No lo compres** para curar un rincón sin señal. Ese es un problema de distancia y paredes, no de generación.
+
+! Si el router es de tu compañía de internet, pregunta antes de cambiarlo. Algunos contratos incluyen gratis un modelo más nuevo, y algunas conexiones necesitan un ajuste que solo te puede dar la compañía.
+
+== Un último consejo
+Los routers Wi-Fi 7 también funcionan con dispositivos antiguos, así que nada de lo que tienes deja de servir. Pero cada uno se conecta a su propia velocidad máxima. Cuenta cuántos de los tuyos admiten Wi-Fi 7 hoy. Si la respuesta es cero o uno, gasta el dinero en un buen sitio para el router y un cable largo. Y vuelve a mirarlo el año que viene, cuando los precios probablemente hayan bajado.

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://techfixdesk.github.io/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://techfixdesk.github.io/articles/</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://techfixdesk.github.io/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://techfixdesk.github.io/articles/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://techfixdesk.github.io/windows/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://techfixdesk.github.io/wifi/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://techfixdesk.github.io/microsoft-365/</loc><lastmod>2026-12-27</lastmod></url>
@@ -59,8 +59,14 @@
 <url><loc>https://techfixdesk.github.io/articles/qr-code-scams.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://techfixdesk.github.io/articles/usb-c-cables-explained.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://techfixdesk.github.io/articles/sell-or-give-away-windows-pc.html</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://techfixdesk.github.io/es/</loc><lastmod>2026-12-29</lastmod></url>
-<url><loc>https://techfixdesk.github.io/es/articles/</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://techfixdesk.github.io/articles/fake-captcha-paste-command.html</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://techfixdesk.github.io/articles/office-2021-end-of-support.html</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://techfixdesk.github.io/articles/wake-on-lan-from-phone.html</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://techfixdesk.github.io/articles/how-long-phone-updates.html</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://techfixdesk.github.io/articles/ai-chatbot-privacy-settings.html</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://techfixdesk.github.io/articles/is-wifi-7-worth-it.html</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://techfixdesk.github.io/es/</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://techfixdesk.github.io/es/articles/</loc><lastmod>2026-12-30</lastmod></url>
 <url><loc>https://techfixdesk.github.io/es/windows/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://techfixdesk.github.io/es/wifi/</loc><lastmod>2026-12-27</lastmod></url>
 <url><loc>https://techfixdesk.github.io/es/microsoft-365/</loc><lastmod>2026-12-27</lastmod></url>
@@ -118,4 +124,10 @@
 <url><loc>https://techfixdesk.github.io/es/articles/qr-code-scams.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://techfixdesk.github.io/es/articles/usb-c-cables-explained.html</loc><lastmod>2026-12-29</lastmod></url>
 <url><loc>https://techfixdesk.github.io/es/articles/sell-or-give-away-windows-pc.html</loc><lastmod>2026-12-29</lastmod></url>
+<url><loc>https://techfixdesk.github.io/es/articles/fake-captcha-paste-command.html</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://techfixdesk.github.io/es/articles/office-2021-end-of-support.html</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://techfixdesk.github.io/es/articles/wake-on-lan-from-phone.html</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://techfixdesk.github.io/es/articles/how-long-phone-updates.html</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://techfixdesk.github.io/es/articles/ai-chatbot-privacy-settings.html</loc><lastmod>2026-12-30</lastmod></url>
+<url><loc>https://techfixdesk.github.io/es/articles/is-wifi-7-worth-it.html</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>

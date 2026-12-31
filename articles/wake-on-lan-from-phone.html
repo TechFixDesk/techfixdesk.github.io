@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wake your PC from your phone: a real test of Wake-on-LAN | Tech Fix Desk</title>
+<meta name="description" content="Your PC sleeps, you tap your phone and it wakes up. We set up Wake-on-LAN on a Windows 11 desktop, step by step, with the problems we met and how we solved them.">
+<link rel="canonical" href="https://techfixdesk.github.io/articles/wake-on-lan-from-phone.html">
+<link rel="alternate" hreflang="en" href="https://techfixdesk.github.io/articles/wake-on-lan-from-phone.html"><link rel="alternate" hreflang="es" href="https://techfixdesk.github.io/es/articles/wake-on-lan-from-phone.html"><link rel="alternate" hreflang="x-default" href="https://techfixdesk.github.io/articles/wake-on-lan-from-phone.html">
+<meta property="og:title" content="Wake your PC from your phone: a real test of Wake-on-LAN">
+<meta property="og:description" content="Your PC sleeps, you tap your phone and it wakes up. We set up Wake-on-LAN on a Windows 11 desktop, step by step, with the problems we met and how we solved them.">
+<meta property="og:url" content="https://techfixdesk.github.io/articles/wake-on-lan-from-phone.html">
+<meta property="og:site_name" content="Tech Fix Desk">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/style.css?v=13">
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("consent","default",{analytics_storage:"denied",ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"});</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2QZTS3XVGK"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-2QZTS3XVGK");</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9251125759368621" crossorigin="anonymous"></script>
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/lenis.min.js" defer></script>
+<script src="/assets/site.js?v=13" defer></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Wake your PC from your phone: a real test of Wake-on-LAN", "description": "Your PC sleeps, you tap your phone and it wakes up. We set up Wake-on-LAN on a Windows 11 desktop, step by step, with the problems we met and how we solved them.", "inLanguage": "en", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "mainEntityOfPage": "https://techfixdesk.github.io/articles/wake-on-lan-from-phone.html", "author": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io/about.html"}, "publisher": {"@type": "Organization", "name": "Tech Fix Desk", "url": "https://techfixdesk.github.io"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Practical IT fixes", "item": "https://techfixdesk.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://techfixdesk.github.io/articles/"}, {"@type": "ListItem", "position": 3, "name": "Wake your PC from your phone: a real test of Wake-on-LAN", "item": "https://techfixdesk.github.io/articles/wake-on-lan-from-phone.html"}]}</script>
+</head>
+<body class="c-articles">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="logo" href="/">Tech Fix Desk</a>
+<nav aria-label="Topics"><a class="c-windows" href="/windows/">Windows</a><a class="c-wifi" href="/wifi/">Wi-Fi</a><a class="c-microsoft-365" href="/microsoft-365/">Microsoft 365</a><a class="c-security" href="/security/">Security</a><a class="c-browser" href="/browser/">Browser</a><a class="c-mobile" href="/mobile/">Phone</a><a class="c-slow-pc" href="/slow-pc/">Slow PC</a><a class="c-hardware" href="/hardware/">Hardware</a><a href="/articles/" aria-current=page>Articles</a></nav>
+<div class="tools">
+<button type="button" class="theme" id="theme" aria-label="Theme">Auto</button>
+<a class="lang" href="/es/articles/wake-on-lan-from-phone.html" hreflang="es" lang="es">Español</a>
+</div>
+</div></header>
+<main id="main">
+<div class="wrap guide">
+<article>
+<header><p class="crumb"><a href="/">Practical IT fixes</a> / <a href="/articles/">Articles</a></p>
+<h1>Wake your PC from your phone: a real test of Wake-on-LAN</h1>
+<dl class="facts"><div><dt>Published</dt><dd><time datetime="2026-12-30">30 December 2026</time></dd></div><div><dt>Reading time</dt><dd>5 min</dd></div></dl><div class="actions"><button type="button" data-print>Print</button><button type="button" data-share>Copy link</button></div></header>
+<nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">In this article</h2><ul><li><a href="#s-1">The short version</a></li><li><a href="#s-2">From which state can it wake?</a></li><li><a href="#s-3">Step 1: the BIOS</a></li><li><a href="#s-4">Step 2: the network card in Windows</a></li><li><a href="#s-5">Step 3: two numbers for the phone</a></li><li><a href="#s-6">Step 4: the test</a></li><li><a href="#s-7">The three things that confused us</a></li><li><a href="#s-8">What about from outside your home?</a></li><li><a href="#s-9">Is it worth it?</a></li></ul></nav>
+<div class="prose"><p>You are on the sofa and the file you need is on the PC upstairs. The PC is asleep, as it should be. You could climb the stairs. Or you could tap your phone and hear the fan start.</p>
+<p>That is <strong>Wake-on-LAN</strong>. The idea is old and simple: while the PC sleeps, its network card keeps one ear open. When it hears a special message with its own address, the "magic packet", it wakes the rest of the machine.</p>
+<p>We set it up this week on a Windows 11 desktop with a cable connection. It worked, but not at the first try. Here is the whole path, including the parts that confused us.</p>
+<h2 id="s-1">The short version</h2>
+<ul>
+<li>You need a <strong>network cable</strong> in the PC. Over Wi-Fi it is a gamble, and many cards cannot do it.</li>
+<li>The PC must be <strong>asleep or hibernating</strong>. Microsoft does not support waking from a full shutdown.</li>
+<li>Three places need a setting: the BIOS, the network card in Windows and the app on the phone.</li>
+<li>At home it works well. From outside your home you need one extra piece, explained at the end.</li>
+</ul>
+<h2 id="s-2">From which state can it wake?</h2>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">State of the PC</th><th scope="col">Can it wake?</th></tr></thead><tbody><tr><th scope="row">Sleep</th><td>Yes</td></tr><tr><th scope="row">Hibernate</th><td>Yes</td></tr><tr><th scope="row">Shut down</th><td>Not officially</td></tr><tr><th scope="row">Shut down with fast startup</th><td>No</td></tr><tr><th scope="row">No power at the socket</th><td>No</td></tr></tbody></table></div>
+<p>Some PCs do wake from a full shutdown, because the BIOS handles it without Windows. Treat that as a present, not as a plan.</p>
+<h2 id="s-3">Step 1: the BIOS</h2>
+<ol>
+<li>Restart the PC and press the key for the setup menu. It is often <kbd>F1</kbd>, <kbd>F2</kbd> or <kbd>Del</kbd>.</li>
+<li>Look in the Power section. On our PC the path was Power, then Automatic Power On, then <strong>Wake on LAN</strong>.</li>
+<li>Turn it on, save and exit.</li>
+</ol>
+<p>The name differs. It may say "Power On by PCI-E" or "Resume by LAN". If you find nothing like it, look in the manual of your PC before you change anything else.</p>
+<h2 id="s-4">Step 2: the network card in Windows</h2>
+<ol>
+<li>Right-click the Start button and open <strong>Device Manager</strong>.</li>
+<li>Open Network adapters and double-click the wired card. Its name often contains Ethernet, Intel or Realtek.</li>
+<li>In the Power Management tab, tick <strong>Allow this device to wake the computer</strong> and <strong>Only allow a magic packet to wake the computer</strong>.</li>
+<li>In the Advanced tab, find <strong>Wake on Magic Packet</strong> and set it to Enabled.</li>
+</ol>
+<p>The magic packet option matters. Without it, ordinary network traffic may wake the PC in the middle of the night.</p>
+<h2 id="s-5">Step 3: two numbers for the phone</h2>
+<p>Open Terminal and run:</p>
+<div class="cmd"><pre tabindex="0"><code>ipconfig /all</code></pre><button type="button">Copy</button></div>
+<p>Find the block of your wired card and write down the <strong>Physical Address</strong>, six pairs of letters and numbers. This is the MAC address. Note the IPv4 address too.</p>
+<p>Now install a Wake-on-LAN app on your phone. There are many free ones that all do the same job. Connect the phone to your home Wi-Fi and fill in:</p>
+<ul>
+<li><strong>MAC address:</strong> the physical address you wrote down.</li>
+<li><strong>IP or broadcast address:</strong> your network with 255 at the end. If the PC is 192.168.1.40, this is usually 192.168.1.255.</li>
+<li><strong>Port:</strong> 9. If the app offers "auto", that is fine as well.</li>
+</ul>
+<h2 id="s-6">Step 4: the test</h2>
+<p>Put the PC to sleep from the Start menu. Wait until the fan stops. Then tap the button on the phone.</p>
+<div class="result"><strong>What you should see</strong><p>Our PC went to sleep at 23:24:00 and was awake at 23:24:18. That includes the time to fall asleep and to find the button on the phone.</p></div>
+<p>To make sure that it was the network and not a cat on the keyboard, ask Windows:</p>
+<div class="cmd"><pre tabindex="0"><code>powercfg /lastwake</code></pre><button type="button">Copy</button></div>
+<p>Ours answered with the name of the network card. That is the proof you want.</p>
+<h2 id="s-7">The three things that confused us</h2>
+<p><strong>The app said "offline" while the PC was on.</strong> We thought the setup was wrong. It was not. The app sends a ping to see whether the PC answers, and the Windows firewall ignores pings by default. The wake message does not need an answer. Ignore the label and test the button.</p>
+<p><strong>The PC may fall asleep again after two minutes.</strong> When a PC is woken by the network and nobody touches the mouse, Windows uses a separate, hidden timer. On ours it was set to two minutes. If you connect with a remote desktop app right away, you will normally not notice. If you only want to copy a file, you may.</p>
+<p><strong>Fast startup gets in the way.</strong> With it, "Shut down" is not a normal shutdown, and the network card is not left listening. Use Sleep instead of Shut down on the days when you may need the PC.</p>
+<h2 id="s-8">What about from outside your home?</h2>
+<p>This is where many guides promise too much. The magic packet is made for your own network. From the street, your phone cannot simply shout into your living room. There are two clean ways:</p>
+<ol>
+<li><strong>A VPN on your router.</strong> Many routers include one. Your phone joins your home network from anywhere, and the app works as if you were on the sofa.</li>
+<li><strong>A small device that is always on</strong> at home, such as a Raspberry Pi or a network drive. You connect to it, and it sends the packet for you. Some routers can do this from their own app.</li>
+</ol>
+<div class="warn"><strong>Careful</strong><p>Do not open a port on your router to the whole internet to make this work, and never do it for Remote Desktop. Machines scan for such open doors all day. Our article on <a href="/articles/secure-your-home-wifi.html">home Wi-Fi security</a> explains why the router deserves care.</p></div>
+<p>We have tested the home part only. The outside part is how the technology works, not something we have tried on this PC.</p>
+<h2 id="s-9">Is it worth it?</h2>
+<p>If you use the PC from your phone or laptop now and then, yes. It can sleep most of the day and still be there when you need it. If you need it every hour, leave it on and let only the screen sleep. And if the PC is a laptop on Wi-Fi, save yourself an evening: put the files you need in the cloud instead.</p></div>
+<aside class="proof"><h2>Sources</h2><ul><li><a href="https://learn.microsoft.com/en-us/windows/win32/power/system-power-states">Microsoft Learn: System power states</a></li><li><a href="https://learn.microsoft.com/en-us/windows-hardware/design/component-guidelines/ethernet">Microsoft Learn: Ethernet guidelines, Wake-On-LAN</a></li></ul></aside>
+<section class="related"><h2>More articles</h2><ul class="cards"><li><time datetime="2026-12-30">30 December 2026</time><a href="/articles/fake-captcha-paste-command.html">Fake CAPTCHA pages: never paste that command</a><span>A page asks you to prove you are human by pressing Windows + R and pasting something. It is a trap called ClickFix. How it works and what to do if you pasted it.</span></li><li><time datetime="2026-12-30">30 December 2026</time><a href="/articles/office-2021-end-of-support.html">Office 2021 support has ended: what to do now</a><span>Office 2021 stopped getting security updates on 13 October 2026. Your apps still open, but the risk grows. The options, free and paid, and how to choose.</span></li></ul></section>
+</article></div>
+</main>
+<footer><div class="wrap">
+<p>Tech Fix Desk is an independent site. It is not connected with Microsoft.</p>
+<nav aria-label="About"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy and cookies</a><a href="/terms.html">Terms</a></nav>
+</div></footer>
+<div class="consent" id="consent" hidden role="dialog" aria-label="Cookies"><p>We use cookies to count visits and to show ads. You can accept them or keep only what the site needs. <a href="/privacy.html">Privacy and cookies</a></p><div><button type="button" id="ck-no">Only necessary</button> <button type="button" id="ck-yes">Accept</button></div></div>
+<script id="i18n" type="application/json">{"copy": "Copy", "copied": "Copied", "ctrl": "Press Ctrl+C", "n": "{n} guides match", "one": "1 guide matches", "none": "No guide matches. Try one word, such as “printer” or “sound”.", "theme_auto": "Theme: auto", "theme_light": "Theme: light", "theme_dark": "Theme: dark", "print": "Print", "share": "Copy link", "shared": "Link copied", "stop": ["a", "an", "the", "is", "in", "on", "to", "of", "and", "my", "pc", "i", "it", "not", "with", "does", "wont", "cant", "problem"]}</script>
+</body>
+</html>
