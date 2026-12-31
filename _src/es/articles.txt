@@ -1,6 +1,7 @@
 @@ windows-11-december-2026-update
 title: Actualización de Windows 11 de diciembre de 2026: qué cambia y qué vigilar
 desc: La actualización de seguridad de diciembre de 2026 corrige la impresión, la tecla Copilot y los certificados Secure Boot, y tiene problemas conocidos. Qué revisar después de instalarla.
+cover: Un portátil con una flecha de actualización, junto a copos de nieve y engranajes
 date: 2026-12-08
 updated: 2026-12-29
 src: Microsoft Support: notas de la versión KB5135566|https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update
@@ -73,6 +74,7 @@ Las actualizaciones mensuales cierran agujeros de seguridad. Un PC que se queda 
 @@ classic-outlook-support-2035
 title: Outlook clásico seguirá funcionando al menos hasta 2035
 desc: Microsoft amplía el soporte de Outlook clásico para Windows y cancela el cambio automático al nuevo Outlook. Qué significa para ti.
+cover: Un reloj de arena dentro de un sobre abierto, con casi toda la arena todavía arriba
 date: 2026-12-16
 updated: 2026-12-29
 src: PCWorld: Microsoft da marcha atrás, Outlook clásico seguirá en uso hasta 2035|https://www.pcworld.com/article/3316348/microsoft-backs-down-classic-outlook-will-remain-in-use-until-2035.html
@@ -147,6 +149,7 @@ Si el Outlook clásico te da guerra hoy, cambiar de programa no es el primer pas
 @@ tech-support-scam-calls
 title: Llamadas falsas de soporte técnico: cómo reconocerlas y qué hacer
 desc: Alguien asegura que tu PC tiene un virus y pide acceso remoto o un pago. Señales de aviso y pasos a seguir si ya diste acceso.
+cover: Un auricular de teléfono cuyo cable termina en un anzuelo
 date: 2026-12-27
 updated: 2026-12-29
 src: INCIBE: Línea de ayuda en ciberseguridad 017|https://www.incibe.es
@@ -228,6 +231,7 @@ Avisa a tu banco y denuncia la llamada. En España, puedes llamar gratis a la l�
 @@ windows-10-after-end-of-support
 title: ¿Sigues con Windows 10? Estas son tus opciones reales
 desc: El soporte de Windows 10 terminó en octubre de 2025. Las actualizaciones de seguridad ampliadas llegan hasta el 12 de octubre de 2027. Cómo inscribirte y cómo planificar el cambio.
+cover: Un ordenador bajo un paraguas con un agujero por el que pasa una gota
 date: 2026-12-28
 updated: 2026-12-29
 src: Microsoft: actualizaciones de seguridad ampliadas para consumidores|https://www.microsoft.com/en-us/windows/extended-security-updates
@@ -316,6 +320,7 @@ Si tu PC cumple, actualiza un fin de semana tranquilo y con una copia reciente. 
 @@ passkeys-explained
 title: Claves de acceso (passkeys): entrar sin contraseña
 desc: Una clave de acceso te permite iniciar sesión con la cara, la huella o un PIN. Por qué resiste el phishing, dónde se guarda y cómo empezar sin quedarte fuera.
+cover: Una llave con una huella dactilar en la cabeza, delante de una cerradura
 date: 2026-12-28
 updated: 2026-12-29
 src: Microsoft Support: administrar las claves de acceso guardadas|https://support.microsoft.com/accounts-billing/security/manage-your-saved-passkeys
@@ -398,6 +403,7 @@ Todavía no. Muchas webs no ofrecen claves de acceso. Úsalas donde puedas y, en
 @@ back-up-your-files-3-2-1
 title: La copia 3-2-1: cómo no perder tus fotos y documentos
 desc: Los discos fallan, los móviles se roban y el ransomware existe. Una regla sencilla protege tus archivos y se configura en una tarde.
+cover: La misma carpeta en un portátil, un disco externo y una nube
 date: 2026-12-28
 updated: 2026-12-29
 src: CISA: copias de seguridad|https://www.cisa.gov/back-business-data
@@ -481,6 +487,7 @@ Elige una fecha que recuerdes, como el primer domingo del mes. Conecta el disco,
 @@ strong-passwords-two-step
 title: Contraseñas que aguantan: qué dice hoy el consejo
 desc: Olvida los cambios obligatorios y los símbolos raros. La longitud, no repetir, un gestor de contraseñas y la verificación en dos pasos importan mucho más.
+cover: Un candado con una contraseña oculta y un móvil que confirma el acceso
 date: 2026-12-28
 updated: 2026-12-29
 src: NIST SP 800-63B, guía de autenticación|https://pages.nist.gov/800-63-4/sp800-63b/authenticators
@@ -571,6 +578,7 @@ Al activar la verificación en dos pasos, la mayoría de servicios muestran cód
 @@ secure-your-home-wifi
 title: Protege el Wi-Fi de casa en 20 minutos
 desc: El router es la puerta de tu red doméstica. Siete ajustes que ponen mucho más difícil entrar.
+cover: Una casa con señal Wi-Fi en el tejado y un escudo al lado
 date: 2026-12-28
 updated: 2026-12-29
 src: CISA: proteger routers de hogar y pequeña empresa|https://www.cisa.gov/news-events/alerts/2015/12/15/securing-home-and-small-business-routers
@@ -647,6 +655,7 @@ Guarda las contraseñas nuevas en tu gestor. Si pierdes la de administrador, res
 @@ secure-boot-certificates-2026
 title: Los certificados de Arranque seguro caducan: ¿hay que preocuparse?
 desc: Los certificados que protegen el arranque de Windows son de 2011 y empezaron a caducar en 2026. La mayoría de PCs se actualiza solo. Cómo comprobar el tuyo y qué no hacer.
+cover: Un certificado con sello junto a un reloj
 date: 2026-12-28
 updated: 2026-12-29
 src: Microsoft Support: dispositivos Windows con actualizaciones gestionadas por Microsoft|https://support.microsoft.com/help/5062711
@@ -725,6 +734,7 @@ Un ordenador muy viejo quizá nunca reciba el firmware que necesita. Seguirá fu
 @@ eu-replaceable-batteries-2027
 title: Baterías reemplazables en la UE desde 2027: qué cambia
 desc: Desde el 18 de febrero de 2027, casi todo aparato nuevo vendido en la UE tendrá una batería que puedas cambiar tú. Los móviles siguen otra norma. Te lo explicamos.
+cover: Un móvil y, al lado, la batería que se le ha sacado
 date: 2026-12-29
 src: EUR-Lex: Reglamento (UE) 2023/1542 sobre pilas y baterías (artículo 11)|https://eur-lex.europa.eu/eli/reg/2023/1542/oj
 src: EUR-Lex: directrices de la Comisión sobre baterías extraíbles, C/2025/214|https://eur-lex.europa.eu/eli/C/2025/214/oj
@@ -801,6 +811,7 @@ Si tu móvil actual dura poco, una batería nueva no siempre es la solución. Em
 @@ ai-voice-cloning-family-scams
 title: Estafas con voz clonada por IA: ¿es de verdad tu familia?
 desc: Con un audio corto pueden copiar la voz de un familiar y llamarte para pedir dinero. Cómo funciona la estafa, qué decir por teléfono y cómo acordar una palabra clave.
+cover: Dos bocadillos con la misma onda de voz, uno violeta y otro rojo
 date: 2026-12-29
 src: FTC: cómo detectar las estafas del nieto (noviembre de 2026)|https://consumidor.ftc.gov/alertas-para-consumidores/2026/11/abuelo-necesito-tu-ayuda-como-detectar-y-evitar-las-estafas-del-nieto
 src: FTC: los estafadores usan inteligencia artificial en las falsas emergencias|https://consumidor.ftc.gov/alertas-para-consumidores/2023/03/los-estafadores-usan-inteligencia-artificial-para-perfeccionar-sus-esquemas-de-emergencia-familiar
@@ -871,6 +882,7 @@ Escríbela en una nota junto al teléfono de la persona que te preocupa: **«Cue
 @@ old-pc-ssd-or-ram-2027
 title: PC viejo en 2027: ¿comprar un SSD, más RAM o nada?
 desc: La RAM cuesta unas seis veces más que en su mínimo y los SSD podrían bajar. Cómo saber qué frena tu PC y qué mejora merece el dinero ahora mismo.
+cover: Un módulo de memoria y un disco SSD
 date: 2026-12-29
 src: PCWorld: por qué la RAM sigue tan cara, 10 de diciembre de 2026 (en inglés)|https://www.pcworld.com/article/3310676/pc-makers-are-turning-away-memory-shipments-why-is-ram-still-so-expensive.html
 src: Notebookcheck: la RAM DDR5 se mantiene cerca de los 440 dólares|https://www.notebookcheck.org/La-RAM-DDR5-se-mantiene-cerca-de-los-440-mientras-TrendForce-preve-una-caida-del-precio-en-2028.1470152.0.html
@@ -940,6 +952,7 @@ Si tu PC todavía usa Windows 10, piensa primero en eso. Una pieza nueva no te d
 @@ qr-code-scams
 title: Estafas con códigos QR: cómo comprobarlos antes de abrir
 desc: Hay códigos QR falsos en parquímetros, correos y paquetes que nunca pediste. Dónde está el riesgo real, cómo leer el enlace y qué hacer si ya escaneaste uno.
+cover: Un código QR tapado por una pegatina roja con un anzuelo
 date: 2026-12-29
 src: FTC: códigos QR en parquímetros, septiembre de 2026 (en inglés)|https://consumer.ftc.gov/consumer-alerts/2026/09/see-qr-code-parked-somewhere-dont-scan-ityet
 src: FTC: ese paquete inesperado podría ser una estafa (agosto de 2026)|https://consumidor.ftc.gov/alertas-para-consumidores/2026/08/ese-paquete-inesperado-que-recibiste-podria-ser-una-estafa-brushing
@@ -999,6 +1012,7 @@ Los correos sin código usan los mismos trucos. Lee [cómo reconocer un correo f
 @@ usb-c-cables-explained
 title: Cables USB-C: por qué parecen iguales y no lo son
 desc: Un cable USB-C carga un portátil y copia una película en segundos. Otro solo carga despacio. Qué significan 60 W, 240 W y Gbps, y qué cable comprar.
+cover: Dos cables USB-C con el mismo conector, uno fino y otro grueso
 date: 2026-12-29
 src: USB-IF: cables y conectores, requisitos de etiquetado (en inglés)|https://usb.org/cable_connector
 src: USB-IF: guía de uso de los logotipos de cables USB-C, enero de 2026 (en inglés)|https://usb.org/sites/default/files/usb_type-c_cable_logo_usage_guidelines_jan26_final.pdf
@@ -1073,6 +1087,7 @@ Si un aparato no aparece en absoluto, el cable es solo una de las causas posible
 @@ sell-or-give-away-windows-pc
 title: Antes de vender o regalar tu PC: cómo borrarlo bien
 desc: Borrar tus archivos no basta. Haz la copia, cierra sesión, restablece Windows 11 con la opción Limpiar datos y quita el PC de tu cuenta de Microsoft.
+cover: Un portátil con una marca de verificación, dentro de una caja con etiqueta de precio
 date: 2026-12-29
 src: Soporte técnico de Microsoft: restablecer el PC|https://support.microsoft.com/es-es/windows/experience/backup-recovery/reset-your-pc
 src: Soporte técnico de Microsoft: antes de reciclar, vender o regalar tu Xbox o PC con Windows|https://support.microsoft.com/es-es/accounts-billing/security/before-you-recycle-sell-or-gift-your-xbox-or-windows-pc
@@ -1151,6 +1166,7 @@ Si nadie lo quiere, llévalo a un punto de recogida de aparatos electrónicos. L
 @@ fake-captcha-paste-command
 title: CAPTCHA falso: nunca pegues ese comando
 desc: Una página te pide demostrar que eres humano pulsando Windows + R y pegando algo. Es una trampa llamada ClickFix. Cómo funciona y qué hacer si ya lo pegaste.
+cover: Una ventana del navegador con una casilla enganchada a un anzuelo
 date: 2026-12-30
 src: Microsoft Security: Think before you Click(Fix) (en inglés)|https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/
 src: Microsoft Security: campaña TerminalFix, 28 de agosto de 2026 (en inglés)|https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion
@@ -1225,6 +1241,7 @@ Y cuéntaselo a otra persona. Este truco necesita a alguien que nunca haya oído
 @@ office-2021-end-of-support
 title: Office 2021 ya no tiene soporte: qué hacer ahora
 desc: Office 2021 dejó de recibir parches de seguridad el 13 de octubre de 2026. Las aplicaciones abren, pero el riesgo crece. Opciones gratis y de pago, y cómo elegir.
+cover: Tres documentos de oficina atados con una cinta que tiene el sello roto
 date: 2026-12-30
 src: Microsoft: fin del soporte de Office 2021 (en inglés)|https://support.microsoft.com/en-us/office/end-of-support-for-office-2021-cae4a42b-1234-4d1f-bf45-c504a64c7352
 src: Microsoft: comparar planes de Microsoft 365 y Office (en inglés)|https://support.microsoft.com/en-us/accounts-billing/subscriptions/compare-microsoft-365-and-office-plans
@@ -1308,6 +1325,7 @@ Empieza por las aplicaciones web, porque probarlas es gratis. Si se quedan corta
 @@ wake-on-lan-from-phone
 title: Enciende el PC desde el móvil: probamos Wake-on-LAN
 desc: El PC duerme, tocas el móvil y despierta. Configuramos Wake-on-LAN en un equipo con Windows 11, paso a paso, con los problemas que tuvimos y sus soluciones.
+cover: Un móvil envía una señal a un monitor en el que sale el sol
 date: 2026-12-30
 src: Microsoft Learn: estados de energía del sistema (en inglés)|https://learn.microsoft.com/en-us/windows/win32/power/system-power-states
 src: Microsoft Learn: directrices de Ethernet, Wake-On-LAN (en inglés)|https://learn.microsoft.com/en-us/windows-hardware/design/component-guidelines/ethernet
@@ -1401,6 +1419,7 @@ Si usas el PC desde el móvil o el portátil de vez en cuando, sí. Puede dormir
 @@ how-long-phone-updates
 title: ¿Cuántos años recibirá actualizaciones tu móvil?
 desc: Un móvil sin parches de seguridad funciona, pero es mal sitio para tu banco. Qué ofrecen Google, Samsung y Apple, qué dice la norma europea y cómo mirar el tuyo.
+cover: Un móvil con un escudo y hojas encima, dos de ellas ya secas
 date: 2026-12-30
 src: Google: cuándo recibirás actualizaciones en un Pixel (en inglés)|https://support.google.com/pixelphone/answer/4457705?hl=en
 src: Samsung Mobile Security: modelos con actualizaciones (en inglés)|https://security.samsungmobile.com/workScope.smsb
@@ -1488,6 +1507,7 @@ Hazle una pregunta al vendedor: «¿Hasta qué mes y año recibirá parches de s
 @@ ai-chatbot-privacy-settings
 title: Qué no contarle a un chatbot de IA y qué ajustes cambiar
 desc: ChatGPT, Gemini, Copilot y Claude guardan tus chats, y algunos pueden usarlos para entrenar. Qué no escribir nunca y dónde está el ajuste de privacidad de cada uno.
+cover: Un bocadillo con candado y un documento con las líneas privadas tachadas
 date: 2026-12-30
 src: OpenAI: controles de datos de ChatGPT (en inglés)|https://help.openai.com/en/articles/7730893-data-controls-faq
 src: Google: centro de privacidad de las aplicaciones de Gemini (en inglés)|https://support.google.com/gemini/answer/13594961?hl=en
@@ -1569,6 +1589,7 @@ Después, sigue preguntando. Una buena pregunta sin tu nombre sigue siendo una b
 @@ is-wifi-7-worth-it
 title: Wi-Fi 7: ¿merece la pena? Qué cambia en casa
 desc: Los routers Wi-Fi 7 prometen velocidades enormes. Qué necesitas para usarlos, cómo mirar tu PC con un comando y cuándo te ayuda más un arreglo más barato.
+cover: Un router unido a un portátil por tres cintas de colores distintos
 date: 2026-12-30
 src: Microsoft: Wi-Fi más rápido y seguro en Windows (en inglés)|https://support.microsoft.com/en-us/windows/experience/connectivity-networking/faster-and-more-secure-wi-fi-in-windows
 src: Wi-Fi Alliance: generaciones de Wi-Fi (en inglés)|https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-7

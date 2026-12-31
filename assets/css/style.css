@@ -157,7 +157,9 @@ footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 
 /* Article lists: the home block and the articles page */
 .cards { list-style: none; margin: 1.25rem 0; padding: 0; display: grid; gap: 1.25rem; }
-.cards li { border-left: .375rem solid var(--cable); padding-left: 1rem; }
+.cards li { position: relative; display: grid; grid-template-columns: 13rem 1fr; grid-template-rows: auto auto 1fr; column-gap: 1.25rem; max-width: 60rem; }
+.cards img { grid-row: 1 / span 3; width: 100%; height: auto; border-radius: 4px; }
+.cards a::after { content: ""; position: absolute; inset: 0; }
 .cards time { display: block; color: var(--soft); font-size: .9rem; }
 .cards a { font-family: var(--head); font-size: 1.3rem; font-weight: 600; line-height: 1.25; text-decoration: none; }
 .cards a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
@@ -165,8 +167,11 @@ footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
 .latest { background: var(--steel); padding: clamp(2rem, 4vw, 3rem) 0; }
 .latest h2 { margin-top: 0; }
 .latest .cards { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+.latest .cards li { display: block; } .latest .cards img { margin-bottom: .75rem; }
 .latest p { margin: 0; }
-@media (max-width: 60rem) { .latest .cards { grid-template-columns: 1fr; } }
+@media (max-width: 60rem) { .latest .cards { grid-template-columns: 1fr; } .latest .cards img { max-width: 30rem; } }
+@media (max-width: 40rem) { .cards li { grid-template-columns: 6.5rem 1fr; column-gap: .9rem; } .cards a { font-size: 1.15rem; } }
+.cover { display: block; width: 100%; max-width: 44rem; height: auto; border-radius: 4px; margin: .75rem 0 .5rem; }
 
 /* Comparison tables in articles; the wrapper scrolls only if a long word does not fit */
 .table { overflow-x: auto; margin: 1.1rem 0 1.4rem; }

@@ -13,9 +13,9 @@ OUT = os.path.dirname(SRC)
 BASE = "https://techfixdesk.github.io"
 NAME = "Tech Fix Desk"
 UPDATED = "2026-12-27"
-PAGES_UPDATED = "2026-12-29"
+PAGES_UPDATED = "2026-12-30"
 ISSUES = "https://github.com/TechFixDesk/techfixdesk.github.io/issues"
-ASSET_V = "13"
+ASSET_V = "14"
 LANGS = ("en", "es")
 
 T = {
@@ -237,7 +237,8 @@ def fmt_date(iso, lang):
 
 
 def load_articles():
-    """Articles live in _src/{lang}/articles.txt: "@@ slug", then title/desc/date/src lines, a blank line, the body."""
+    """Articles live in _src/{lang}/articles.txt: "@@ slug", then title/desc/cover/date/src lines, a blank line, the body.
+    "cover" describes assets/covers/<slug>.webp, which covers.py draws."""
     arts = []
     for lang in LANGS:
         with open(os.path.join(SRC, lang, "articles.txt"), encoding="utf-8") as f:
@@ -260,7 +261,7 @@ def actions(lang):
 
 def article_cards(lang, items):
     cards = "".join(
-        f'<li><time datetime="{a["date"]}">{fmt_date(a["date"], lang)}</time>'
+        f'<li><img src="/assets/covers/{a["slug"]}-s.webp" width="480" height="270" loading="lazy" alt=""><time datetime="{a["date"]}">{fmt_date(a["date"], lang)}</time>'
         f'<a href="{lp("/articles/" + a["slug"] + ".html", lang)}">{html.escape(a["title"])}</a>'
         f'<span>{html.escape(a["desc"])}</span></li>'
         for a in items)
@@ -302,7 +303,8 @@ def article(lang, a, items):
     src = "".join(f'<li><a href="{html.escape(u)}">{html.escape(ti)}</a></li>' for ti, u in a["src"])
     others = [x for x in items if x is not a][:2]
     more = f'<section class="related"><h2>{t["more_articles"]}</h2>{article_cards(lang, others)}</section>' if others else ""
-    ld = json_ld({"@type": "Article", "headline": a["title"], "description": a["desc"], "inLanguage": lang,
+    cover = f"/assets/covers/{a['slug']}.webp"
+    ld = json_ld({"@type": "Article", "image": BASE + cover, "headline": a["title"], "description": a["desc"], "inLanguage": lang,
                   "datePublished": a["date"], "dateModified": a.get("updated", a["date"]),
                   "mainEntityOfPage": BASE + lp(path, lang),
                   "author": {"@type": "Organization", "name": NAME, "url": BASE + lp("/about.html", lang)},
@@ -314,18 +316,19 @@ def article(lang, a, items):
 <header><p class="crumb"><a href="{lp('/', lang)}">{t['home']}</a> / <a href="{lp('/articles/', lang)}">{t['articles']}</a></p>
 <h1>{html.escape(a['title'])}</h1>
 <dl class="facts"><div><dt>{t['published']}</dt><dd><time datetime="{a['date']}">{fmt_date(a['date'], lang)}</time></dd></div>{updated}<div><dt>{t['read']}</dt><dd>{t['minutes'].format(n=minutes)}</dd></div></dl>{actions(lang)}</header>
+<img class="cover" src="{cover}" width="1200" height="675" fetchpriority="high" alt="{html.escape(a['cover'])}">
 <nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">{t['in_article']}</h2><ul>{toc}</ul></nav>
 <div class="prose">{prose}</div>
 <aside class="proof"><h2>{t['sources_t']}</h2><ul>{src}</ul></aside>
 {more}
-</article></div>""", "articles", ld)
+</article></div>""", "articles", ld, image=cover)
 
 
 PORT = ('<svg class="port" viewBox="0 0 44 36" aria-hidden="true"><rect class="port-frame" x="1" y="1" width="42" height="34" rx="3"/>'
         '<path class="port-hole" d="M8 8h28v14h-5v5h-4v4H17v-4h-4v-5H8z"/><path class="port-plug" d="M13 10h18v11h-3v5h-3v10h-6V26h-3v-5h-3z"/></svg>')
 
 
-def shell(lang, title, desc, path, content, cat="", extra="", index=True, site_name=NAME):
+def shell(lang, title, desc, path, content, cat="", extra="", index=True, site_name=NAME, image=""):
     t = T[lang]
     cats = CATS[lang]
     nav = "".join(f'<a class="c-{k}" href="{lp("/" + k + "/", lang)}"{" aria-current=page" if k == cat else ""}>{v[0]}</a>'
@@ -336,6 +339,7 @@ def shell(lang, title, desc, path, content, cat="", extra="", index=True, site_n
     canon = BASE + lp(path, lang)
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{BASE + lp(path, l)}">' for l in LANGS)
     alts += f'<link rel="alternate" hreflang="x-default" href="{BASE + path}">'
+    og_image = f'\n<meta property="og:image" content="{BASE + image}">\n<meta name="twitter:card" content="summary_large_image">' if image else ""
     switch = lp(path, "es" if lang == "en" else "en")
     body_cls = f' class="c-{cat}"' if cat else ""
     return f"""<!DOCTYPE html>
@@ -350,7 +354,7 @@ def shell(lang, title, desc, path, content, cat="", extra="", index=True, site_n
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:site_name" content="{NAME}">
+<meta property="og:site_name" content="{NAME}">{og_image}
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/style.css?v={ASSET_V}">
@@ -468,6 +472,7 @@ PAGES = {
 <ul><li>Articles explain news and decisions: what changed, whether it affects you, and what to do.</li>
 <li>We look for the original source first, such as a law, a manufacturer's page or a public agency, and link it at the end.</li>
 <li>When we rely on a news report, or when sources disagree, the text says so.</li>
+<li>The cover pictures are our own drawings, made with code. They illustrate the topic and are not photos of a test.</li>
 <li>Screenshots are our own. If we tried something, the article says what happened, even when it did not work.</li></ul>
 <h2>Advertising and independence</h2>
 <p>We plan to pay for the site with ads. No company pays us to appear in an article, and we do not earn a commission on products we mention.</p>
@@ -514,6 +519,7 @@ PAGES = {
 <ul><li>Los artículos explican noticias y decisiones: qué ha cambiado, si te afecta y qué hacer.</li>
 <li>Buscamos primero la fuente original, como una ley, la página del fabricante o un organismo público, y la enlazamos al final.</li>
 <li>Si nos apoyamos en una noticia de prensa, o si las fuentes no coinciden, el texto lo dice.</li>
+<li>Las portadas son dibujos propios, hechos con código. Ilustran el tema y no son fotos de una prueba.</li>
 <li>Las capturas son nuestras. Si hemos probado algo, el artículo cuenta qué pasó, también cuando no salió bien.</li></ul>
 <h2>Publicidad e independencia</h2>
 <p>Pensamos financiar el sitio con anuncios. Ninguna empresa nos paga por aparecer en un artículo, y no cobramos comisión por los productos que mencionamos.</p>

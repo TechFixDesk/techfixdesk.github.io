@@ -1,6 +1,7 @@
 @@ windows-11-december-2026-update
 title: Windows 11 December 2026 update: what changed and what to watch
 desc: Microsoft's December 2026 security update fixes printing, the Copilot key and Secure Boot targeting, and lists known issues. What to check after you install it.
+cover: A laptop with an update arrow, next to snowflakes and gears
 date: 2026-12-08
 updated: 2026-12-29
 src: Microsoft Support: KB5135566 release notes|https://support.microsoft.com/en-us/servicing/os/windows-11/2026/12/kb5135566-windows-11-24h2-25h2-26h2-security-update
@@ -73,6 +74,7 @@ Monthly updates close security holes. A PC that stays weeks behind stays open to
 @@ classic-outlook-support-2035
 title: Classic Outlook will keep working until at least 2035
 desc: Microsoft has extended support for classic Outlook for Windows and dropped its planned automatic switch to the new Outlook. What it means for you.
+cover: An hourglass standing in an open envelope, with most of the sand still at the top
 date: 2026-12-16
 updated: 2026-12-29
 src: PCWorld: Microsoft backs down, classic Outlook will remain in use until 2035|https://www.pcworld.com/article/3316348/microsoft-backs-down-classic-outlook-will-remain-in-use-until-2035.html
@@ -147,6 +149,7 @@ If classic Outlook gives you trouble today, changing program is not the first st
 @@ tech-support-scam-calls
 title: Fake tech support calls: how to spot them and what to do
 desc: Someone says your PC has a virus and asks for remote access or a payment. Learn the warning signs and the steps to take if you already gave access.
+cover: A telephone handset whose cord ends in a fishing hook
 date: 2026-12-27
 updated: 2026-12-29
 src: Microsoft Support: protect yourself from online scams and attacks|https://support.microsoft.com/en-us/support/protect-yourself-from-online-scams-and-attacks
@@ -227,6 +230,7 @@ Tell your bank and report the call. In the United States, report the scam to the
 @@ windows-10-after-end-of-support
 title: Still on Windows 10? What your options really are
 desc: Windows 10 support ended in October 2025. Extended Security Updates now run to 12 October 2027. How to enrol, what it covers, and how to plan the move.
+cover: A computer under an umbrella with a hole that lets a drop through
 date: 2026-12-28
 updated: 2026-12-29
 src: Microsoft: Windows 10 Consumer Extended Security Updates|https://www.microsoft.com/en-us/windows/extended-security-updates
@@ -315,6 +319,7 @@ If your PC qualifies, upgrade when you have a quiet weekend and a fresh backup. 
 @@ passkeys-explained
 title: Passkeys explained: sign in without a password
 desc: A passkey lets you sign in with your face, fingerprint or PIN. Why it resists phishing, where it is stored, and how to start without locking yourself out.
+cover: A key with a fingerprint on its head, in front of a lock
 date: 2026-12-28
 updated: 2026-12-29
 src: Microsoft Support: manage your saved passkeys|https://support.microsoft.com/accounts-billing/security/manage-your-saved-passkeys
@@ -397,6 +402,7 @@ Not yet. Many sites still do not offer passkeys. Use passkeys where you can, and
 @@ back-up-your-files-3-2-1
 title: The 3-2-1 backup: how not to lose your photos and documents
 desc: Disks fail, phones get stolen and ransomware exists. A simple rule protects your files, and it takes one afternoon to set up.
+cover: The same folder on a laptop, an external drive and a cloud
 date: 2026-12-28
 updated: 2026-12-29
 src: CISA: back up data|https://www.cisa.gov/back-business-data
@@ -480,6 +486,7 @@ Pick a date you will remember, such as the first Sunday of the month. Plug in th
 @@ strong-passwords-two-step
 title: Passwords that hold up: what the advice says now
 desc: Forget forced changes and strange symbols. Length, uniqueness, a password manager and two-step verification matter far more.
+cover: A padlock with a hidden password and a phone that confirms the sign-in
 date: 2026-12-28
 updated: 2026-12-29
 src: NIST SP 800-63B, authentication guidance|https://pages.nist.gov/800-63-4/sp800-63b/authenticators
@@ -570,6 +577,7 @@ When you turn on two-step verification, most services show recovery codes. Print
 @@ secure-your-home-wifi
 title: Lock down your home Wi-Fi in 20 minutes
 desc: Your router is the front door of your home network. Seven settings that make it much harder to break into.
+cover: A house with a Wi-Fi signal on the roof and a shield beside it
 date: 2026-12-28
 updated: 2026-12-29
 src: CISA: securing home and small business routers|https://www.cisa.gov/news-events/alerts/2015/12/15/securing-home-and-small-business-routers
@@ -646,6 +654,7 @@ Save your new passwords in your password manager. If you lose the admin password
 @@ secure-boot-certificates-2026
 title: Secure Boot certificates are expiring: should you worry?
 desc: The certificates that protect Windows start-up date from 2011 and began expiring in 2026. Most PCs update on their own. How to check yours, and what not to do.
+cover: A certificate with a seal next to a clock
 date: 2026-12-28
 updated: 2026-12-29
 src: Microsoft Support: Windows devices with Microsoft-managed updates|https://support.microsoft.com/help/5062711
@@ -724,6 +733,7 @@ A very old computer may never get the firmware it needs. It will keep working, b
 @@ eu-replaceable-batteries-2027
 title: EU battery rules from February 2027: what changes for you
 desc: From 18 February 2027, most new gadgets sold in the EU need a battery you can replace yourself. Phones follow a different rule. What it means for buyers.
+cover: A phone and, beside it, the battery that has been taken out
 date: 2026-12-29
 src: EUR-Lex: Regulation (EU) 2023/1542 on batteries (Article 11)|https://eur-lex.europa.eu/eli/reg/2023/1542/oj
 src: EUR-Lex: Commission guidelines on removable batteries, C/2025/214|https://eur-lex.europa.eu/eli/C/2025/214/oj/eng
@@ -800,6 +810,7 @@ If your current phone runs out too soon, a new battery is not always the answer.
 @@ ai-voice-cloning-family-scams
 title: AI voice cloning scams: how to check it is really your family
 desc: Scammers can copy a relative's voice from a short clip and call you asking for money. How the scam works, what to say on the phone, and how to set a family code word.
+cover: Two speech bubbles with the same voice wave, one violet and one red
 date: 2026-12-29
 src: FTC: How to spot and avoid grandkid scams (November 2026)|https://consumer.ftc.gov/consumer-alerts/2026/11/grandpa-i-need-your-help-how-spot-and-avoid-grandkid-scams
 src: FTC: Scammers use AI to enhance their family emergency schemes|https://consumer.ftc.gov/consumer-alerts/2023/03/scammers-use-ai-enhance-their-family-emergency-schemes
@@ -870,6 +881,7 @@ Write it on a note next to the phone of anyone you worry about: **"Hang up. Call
 @@ old-pc-ssd-or-ram-2027
 title: Old PC in 2027: buy an SSD, more RAM or nothing?
 desc: RAM costs about six times its old low, while SSD prices may ease. How to find what slows your PC down, and which upgrade is worth the money right now.
+cover: A memory module and a solid-state drive
 date: 2026-12-29
 src: PCWorld: Why is RAM still so expensive? (10 December 2026)|https://www.pcworld.com/article/3310676/pc-makers-are-turning-away-memory-shipments-why-is-ram-still-so-expensive.html
 src: Notebookcheck: DDR5 RAM stays near $440 as TrendForce sees 2028 drop|https://www.notebookcheck.net/DDR5-RAM-stays-near-440-as-TrendForce-sees-2028-drop.1470130.0.html
@@ -939,6 +951,7 @@ If your PC still runs Windows 10, think about that first. A new part does not br
 @@ qr-code-scams
 title: QR code scams: how to check a code before you scan it
 desc: Fake QR codes turn up on parking meters, in emails and inside parcels you never ordered. Where the real risk is, how to check a link, and what to do if you scanned one.
+cover: A QR code covered by a red sticker with a fishing hook
 date: 2026-12-29
 src: FTC: See a QR code parked somewhere? (September 2026)|https://consumer.ftc.gov/consumer-alerts/2026/09/see-qr-code-parked-somewhere-dont-scan-ityet
 src: FTC: That unexpected package could be a brushing scam (August 2026)|https://consumer.ftc.gov/consumer-alerts/2026/08/unexpected-package-you-got-could-be-brushing-scam
@@ -998,6 +1011,7 @@ Emails without a code use the same tricks. See [how to spot a phishing email](/s
 @@ usb-c-cables-explained
 title: USB-C cables explained: why they look the same but are not
 desc: One USB-C cable charges a laptop and moves a film in seconds. Another only charges slowly. What the 60W, 240W and Gbps labels mean, and which cable to buy.
+cover: Two USB-C cables with the same plug, one thin and one thick
 date: 2026-12-29
 src: USB-IF: Cables and connectors, logo requirements|https://usb.org/cable_connector
 src: USB-IF: USB Type-C cable logo usage guidelines (January 2026)|https://usb.org/sites/default/files/usb_type-c_cable_logo_usage_guidelines_jan26_final.pdf
@@ -1072,6 +1086,7 @@ If a device does not appear at all, the cable is only one of the possible causes
 @@ sell-or-give-away-windows-pc
 title: Before you sell or give away your PC: how to erase it
 desc: Deleting your files is not enough. A checklist to back up, sign out, reset Windows 11 with the Clean data option, and remove the PC from your Microsoft account.
+cover: A laptop with a tick on the screen, in a cardboard box with a price tag
 date: 2026-12-29
 src: Microsoft Support: Reset your PC|https://support.microsoft.com/en-us/windows/experience/backup-recovery/reset-your-pc
 src: Microsoft Support: Before you recycle, sell, or gift your Xbox or Windows PC|https://support.microsoft.com/en-us/accounts-billing/security/before-you-recycle-sell-or-gift-your-xbox-or-windows-pc
@@ -1150,6 +1165,7 @@ If nobody wants it, take it to an electronics collection point. Batteries and ci
 @@ fake-captcha-paste-command
 title: Fake CAPTCHA pages: never paste that command
 desc: A page asks you to prove you are human by pressing Windows + R and pasting something. It is a trap called ClickFix. How it works and what to do if you pasted it.
+cover: A browser window whose checkbox hangs from a fishing hook
 date: 2026-12-30
 src: Microsoft Security: Think before you Click(Fix)|https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique/
 src: Microsoft Security: TerminalFix campaign (28 August 2026)|https://www.microsoft.com/en-us/security/blog/2026/08/28/terminalfix-campaign-deploys-reverse-tunnel-through-multistage-intrusion
@@ -1224,6 +1240,7 @@ And tell one other person. This trick needs somebody who has never heard of it. 
 @@ office-2021-end-of-support
 title: Office 2021 support has ended: what to do now
 desc: Office 2021 stopped getting security updates on 13 October 2026. Your apps still open, but the risk grows. The options, free and paid, and how to choose.
+cover: Three office documents tied with a ribbon whose seal is broken
 date: 2026-12-30
 src: Microsoft: End of support for Office 2021|https://support.microsoft.com/en-us/office/end-of-support-for-office-2021-cae4a42b-1234-4d1f-bf45-c504a64c7352
 src: Microsoft: Compare Microsoft 365 and Office plans|https://support.microsoft.com/en-us/accounts-billing/subscriptions/compare-microsoft-365-and-office-plans
@@ -1307,6 +1324,7 @@ Start with the web apps, because the test is free. If they are not enough and yo
 @@ wake-on-lan-from-phone
 title: Wake your PC from your phone: a real test of Wake-on-LAN
 desc: Your PC sleeps, you tap your phone and it wakes up. We set up Wake-on-LAN on a Windows 11 desktop, step by step, with the problems we met and how we solved them.
+cover: A phone sends a signal to a monitor where the sun is rising
 date: 2026-12-30
 src: Microsoft Learn: System power states|https://learn.microsoft.com/en-us/windows/win32/power/system-power-states
 src: Microsoft Learn: Ethernet guidelines, Wake-On-LAN|https://learn.microsoft.com/en-us/windows-hardware/design/component-guidelines/ethernet
@@ -1400,6 +1418,7 @@ If you use the PC from your phone or laptop now and then, yes. It can sleep most
 @@ how-long-phone-updates
 title: How long will your phone get updates?
 desc: A phone without security updates still works, but it is a poor place for your bank. What Google, Samsung and Apple offer, the EU rule, and how to check yours.
+cover: A phone with a shield and leaves on top, two of them already dry
 date: 2026-12-30
 src: Google: When you'll get software updates on Pixel phones|https://support.google.com/pixelphone/answer/4457705?hl=en
 src: Samsung Mobile Security: update scope|https://security.samsungmobile.com/workScope.smsb
@@ -1487,6 +1506,7 @@ Ask the seller one question: "Until which month and year will this model get sec
 @@ ai-chatbot-privacy-settings
 title: What not to tell an AI chatbot, and the settings to change
 desc: ChatGPT, Gemini, Copilot and Claude keep your chats, and some may use them for training. What never to type, and where to find the privacy switch in each one.
+cover: A speech bubble with a padlock and a document with its private lines blacked out
 date: 2026-12-30
 src: OpenAI: Data controls in ChatGPT|https://help.openai.com/en/articles/7730893-data-controls-faq
 src: Google: Gemini Apps Privacy Hub|https://support.google.com/gemini/answer/13594961?hl=en
@@ -1568,6 +1588,7 @@ After that, keep asking. A good question without your name is still a good quest
 @@ is-wifi-7-worth-it
 title: Is Wi-Fi 7 worth it? What it changes at home
 desc: Wi-Fi 7 routers promise huge speeds. What you need to use them, how to check your PC with one command, and when a cheaper fix will help you more.
+cover: A router joined to a laptop by three ribbons of different colours
 date: 2026-12-30
 src: Microsoft: Faster and more secure Wi-Fi in Windows|https://support.microsoft.com/en-us/windows/experience/connectivity-networking/faster-and-more-secure-wi-fi-in-windows
 src: Wi-Fi Alliance: Wi-Fi generations|https://www.wi-fi.org/discover-wi-fi/wi-fi-certified-7
