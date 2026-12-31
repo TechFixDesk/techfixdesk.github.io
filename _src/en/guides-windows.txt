@@ -210,6 +210,7 @@ desc: Free up space on drive C in Windows 11 without deleting anything important
 time: 15 to 40 minutes
 admin: Only to delete old Windows files
 words: low disk space storage sense clean temporary files windows.old ssd red bar hibernation
+checked: On 31 December 2026 we ran the cleanup, Temporary files and Storage Sense steps on an English Windows 11 virtual machine (build 26300). Removing temporary files freed 3.6 GB and left Downloads untouched. The large-file search had not finished after more than 10 minutes. Removing an old Windows version and the OneDrive steps were not tested.
 src: Manage drive space with Storage Sense|https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense
 src: Delete your previous version of Windows|https://support.microsoft.com/en-us/windows/deployment/install-upgrade/delete-your-previous-version-of-windows
 
@@ -223,9 +224,9 @@ A full Windows drive stops updates, makes apps crash and slows the PC. The aim h
 => Use the built-in cleanup | 10 min
 1. In **Settings > System > Storage**, select **Cleanup recommendations**.
 2. Open each group. **Temporary files** is safe for almost everyone.
-3. Untick **Downloads** unless you have checked that folder.
-4. Select **Clean up** under each group.
-5. Go back and select **Temporary files** in the list to see further categories, such as delivery optimisation files and thumbnails.
+3. Leave **Downloads** unticked unless you have checked that folder. It is unticked by default.
+4. Select **Clean up** under each group. A group with nothing to offer says so and has no button.
+5. Go back and select **Temporary files** in the list to see further categories, such as delivery optimisation files and thumbnails. Select **Remove files**, then **Continue**.
 ? The free space figure at the top of the Storage page goes up.
 
 => Remove the previous version of Windows | 10 min
@@ -244,7 +245,7 @@ After a large upgrade, Windows keeps the old version so you can go back. It can 
 ```
 size:gigantic
 ```
-5. Windows lists files larger than 4 GB. Look at the folder of each one. Move videos, backups and disc images you recognise to another drive.
+5. Windows lists files larger than 4 GB. This search can take many minutes on a slow drive. Look at the folder of each one. Move videos, backups and disc images you recognise to another drive.
 ! Leave files such as `pagefile.sys`, `hiberfil.sys` and `swapfile.sys` alone. Windows manages them.
 ? You have moved or removed the few items that take the most space.
 

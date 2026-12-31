@@ -5,6 +5,7 @@ desc: Acelera el arranque de Windows 11: desactiva las apps de inicio que no nec
 time: 10 a 20 minutos
 admin: Para el arreglo 4
 words: arranque lento inicio apps administrador de tareas windows tarda en arrancar inicio rápido
+checked: El 31 de diciembre de 2026 revisamos la lista de aplicaciones de inicio, desactivamos una y miramos la página de ajustes de Inicio en una máquina virtual con Windows 11 en inglés (compilación 26300). No medimos el tiempo de arranque ni revertimos un controlador. Los nombres en español no se comprobaron en pantalla.
 src: Ayuda y aprendizaje de Windows|https://support.microsoft.com/es-es/windows
 
 Windows arranca despacio cuando muchos programas se abren a la vez al iniciar sesión. La mayoría son actualizadores, apps de chat y lanzadores que no necesitas al encender. Desactivarlos no desinstala nada.
@@ -29,7 +30,7 @@ Windows arranca despacio cuando muchos programas se abren a la vez al iniciar se
 
 => Quita las recomendaciones al iniciar | 3 min
 1. Abre **Configuración > Personalización > Inicio**.
-2. Desactiva **Mostrar recomendaciones de consejos, accesos directos, nuevas aplicaciones y más**.
+2. Desactiva la opción de consejos y recomendaciones de aplicaciones (en inglés, **Show tips and app recommendations**), dentro de **Recent**. En versiones anteriores de Windows tiene otro texto.
 3. Abre **Configuración > Aplicaciones > Inicio** y revisa la lista otra vez por si aparecen apps nuevas.
 ? El menú Inicio se abre más rápido y no aparece ninguna app nueva al iniciar sesión.
 
@@ -50,6 +51,7 @@ desc: Arregla un PC que se bloquea porque el disco está al 100 %: encuentra el 
 time: 10 a 25 minutos
 admin: Para el arreglo 3
 words: disco 100 por ciento uso bloqueo lento disco duro ssd administrador de tareas windows update indexación
+checked: El 31 de diciembre de 2026 vimos el disco al 100 % en una máquina virtual con Windows 11 en inglés (compilación 26300), tras un reinicio con Windows Update y Defender en marcha. También ejecutamos chkdsk C: /scan: tardó 24 minutos y no encontró problemas. No ejecutamos chkdsk /f ni medimos si el uso del disco bajó después. Los nombres en español no se comprobaron en pantalla.
 src: Ayuda de Windows 11|https://support.microsoft.com/es-es/windows
 
 Un disco al 100 % significa que la unidad está ocupada y todo espera por ella. Las causas habituales son un programa o una actualización de Windows que lee y escribe muchos archivos, o una unidad casi llena. Primero busca la causa y luego decide qué pausar.
@@ -60,9 +62,9 @@ Un disco al 100 % significa que la unidad está ocupada y todo espera por ella. 
 
 => Encuentra el proceso que usa el disco | 5 min
 1. Pulsa [[Ctrl]] + [[Mayús]] + [[Esc]] y selecciona **Procesos**.
-~ task-manager-processes.png | Pestaña Procesos del Administrador de tareas con los porcentajes de CPU, memoria y disco en la parte superior de cada columna (captura en inglés)
+~ task-manager-disk-100.png | Pestaña Procesos del Administrador de tareas ordenada por disco, con la columna Disco al 100 % y cada proceso moviendo 0,1 MB/s (captura en inglés)
 2. Haz clic en el encabezado de la columna **Disco** para ordenar por uso del disco.
-3. Anota el nombre del proceso principal y si es un programa, una copia de seguridad o una actualización.
+3. Anota el nombre del proceso principal y si es un programa, una copia de seguridad o una actualización. Si la columna marca 100 % pero cada proceso mueve solo una fracción de 1 MB/s, lo lento es la propia unidad. Es típico de un disco duro mecánico, sobre todo recién reiniciado.
 ? Sabes qué proceso mantiene el disco ocupado.
 
 => Pausa el trabajo en segundo plano | 5 min
@@ -85,7 +87,7 @@ Un disco al 100 % significa que la unidad está ocupada y todo espera por ella. 
 ? El disco se mantiene por debajo del 50 % durante el uso normal.
 
 == Si sigue al 100 %
-Comprueba el disco. Abre **Terminal de Windows (Administrador)** y ejecuta `chkdsk C: /scan`. Si informa de errores, haz copia de tus archivos y ejecuta `chkdsk C: /f` y luego reinicia. En un disco duro antiguo, un disco que falla causa este problema, y cambiar la unidad es la única solución duradera.
+Comprueba el disco. Abre **Terminal de Windows (Administrador)** y ejecuta `chkdsk C: /scan`. Puede tardar 20 minutos o más. Si informa de errores, haz copia de tus archivos y ejecuta `chkdsk C: /f` y luego reinicia. En un disco duro antiguo, un disco que falla causa este problema, y cambiar la unidad es la única solución duradera.
 
 @@ slow-pc/high-memory-use
 short: El PC se bloquea con muchos programas abiertos
@@ -94,6 +96,7 @@ desc: Encuentra qué programas usan más memoria en Windows 11, ciérralos o lim
 time: 10 a 20 minutos
 admin: No
 words: memoria ram uso alto bloqueo lento muchas pestañas windows 11 administrador de tareas sin memoria paginación
+checked: El 31 de diciembre de 2026 revisamos la vista Rendimiento > Memoria y la lista de aplicaciones de inicio en una máquina virtual con Windows 11 en inglés (compilación 26300). No provocamos un bloqueo por memoria ni probamos el administrador de tareas del navegador. Los nombres en español no se comprobaron en pantalla.
 src: Ayuda de Windows 11|https://support.microsoft.com/es-es/windows
 
 Cuando el PC se queda sin memoria, mueve datos al disco y todo va lento. Un navegador con muchas pestañas, una videollamada y un documento grande pueden usarla toda. El administrador de tareas muestra qué programa es el que más consume.

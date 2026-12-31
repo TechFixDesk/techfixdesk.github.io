@@ -210,6 +210,7 @@ desc: Libera espacio en la unidad C de Windows 11 sin borrar nada importante: li
 time: De 15 a 40 minutos
 admin: Solo para borrar archivos antiguos de Windows
 words: poco espacio disco lleno sensor almacenamiento limpiar temporales windows.old ssd barra roja
+checked: El 31 de diciembre de 2026 probamos los pasos de limpieza, Archivos temporales y Sensor de almacenamiento en una máquina virtual con Windows 11 en inglés (compilación 26300). Quitar los temporales liberó 3,6 GB y no tocó Descargas. La búsqueda de archivos grandes no había terminado tras más de 10 minutos. No probamos la eliminación de una versión anterior de Windows ni los pasos de OneDrive. Los nombres de los botones en español no se comprobaron en pantalla.
 src: Administrar el espacio con el Sensor de almacenamiento|https://support.microsoft.com/es-es/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense
 src: Eliminar la versión anterior de Windows|https://support.microsoft.com/es-es/windows/deployment/install-upgrade/delete-your-previous-version-of-windows
 
@@ -223,9 +224,9 @@ Un disco de Windows lleno impide las actualizaciones, cierra programas y vuelve 
 => Usa la limpieza de Windows | 10 min
 1. En **Configuración > Sistema > Almacenamiento**, selecciona **Recomendaciones de limpieza**.
 2. Abre cada grupo. **Archivos temporales** es seguro para casi todo el mundo.
-3. Quita la marca de **Descargas** si no has revisado esa carpeta.
-4. Pulsa el botón de limpiar de cada grupo.
-5. Vuelve atrás y abre **Archivos temporales** para ver más categorías, como los de optimización de distribución y las miniaturas.
+3. Deja **Descargas** sin marcar si no has revisado esa carpeta. Viene sin marcar de forma predeterminada.
+4. Pulsa el botón de limpiar de cada grupo. Un grupo sin nada que ofrecer lo indica y no tiene botón.
+5. Vuelve atrás y abre **Archivos temporales** para ver más categorías, como los de optimización de distribución y las miniaturas. Pulsa **Quitar archivos** y confirma.
 ? Sube la cifra de espacio libre que aparece en la parte de arriba.
 
 => Quita la versión anterior de Windows | 10 min
@@ -244,7 +245,7 @@ Después de una actualización grande, Windows guarda la versión anterior por s
 ```
 System.Size:>4GB
 ```
-5. Windows muestra los archivos de más de 4 GB. Mira en qué carpeta está cada uno. Pasa a otro disco los vídeos, copias e imágenes de disco que reconozcas.
+5. Windows muestra los archivos de más de 4 GB. En un disco lento, la búsqueda puede tardar muchos minutos. Mira en qué carpeta está cada uno. Pasa a otro disco los vídeos, copias e imágenes de disco que reconozcas.
 ! No toques `pagefile.sys`, `hiberfil.sys` ni `swapfile.sys`. Los gestiona Windows.
 ? Has movido o quitado los pocos elementos que más ocupaban.
 

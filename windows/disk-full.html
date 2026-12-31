@@ -51,9 +51,9 @@
 <div class="fixes"><section class="fix" id="fix-1"><h2><span class="plug" aria-hidden="true">1</span><span class="sr">Fix 1: </span>Use the built-in cleanup</h2><p class="time">About 10 min</p><ol>
 <li>In <strong>Settings &gt; System &gt; Storage</strong>, select <strong>Cleanup recommendations</strong>.</li>
 <li>Open each group. <strong>Temporary files</strong> is safe for almost everyone.</li>
-<li>Untick <strong>Downloads</strong> unless you have checked that folder.</li>
-<li>Select <strong>Clean up</strong> under each group.</li>
-<li>Go back and select <strong>Temporary files</strong> in the list to see further categories, such as delivery optimisation files and thumbnails.</li>
+<li>Leave <strong>Downloads</strong> unticked unless you have checked that folder. It is unticked by default.</li>
+<li>Select <strong>Clean up</strong> under each group. A group with nothing to offer says so and has no button.</li>
+<li>Go back and select <strong>Temporary files</strong> in the list to see further categories, such as delivery optimisation files and thumbnails. Select <strong>Remove files</strong>, then <strong>Continue</strong>.</li>
 </ol>
 <div class="result"><strong>What you should see</strong><p>The free space figure at the top of the Storage page goes up.</p></div></section><section class="fix" id="fix-2"><h2><span class="plug" aria-hidden="true">2</span><span class="sr">Fix 2: </span>Remove the previous version of Windows</h2><p class="time">About 10 min</p><p>After a large upgrade, Windows keeps the old version so you can go back. It can take many gigabytes. Windows normally deletes it by itself 10 days after the upgrade.</p>
 <div class="warn"><strong>Careful</strong><p>After this you cannot go back to the previous version. Only do it if the PC has been working well since the upgrade.</p></div>
@@ -70,7 +70,7 @@
 </ol>
 <div class="cmd"><pre tabindex="0"><code>size:gigantic</code></pre><button type="button">Copy</button></div>
 <ol start="5">
-<li>Windows lists files larger than 4 GB. Look at the folder of each one. Move videos, backups and disc images you recognise to another drive.</li>
+<li>Windows lists files larger than 4 GB. This search can take many minutes on a slow drive. Look at the folder of each one. Move videos, backups and disc images you recognise to another drive.</li>
 </ol>
 <div class="warn"><strong>Careful</strong><p>Leave files such as <code>pagefile.sys</code>, <code>hiberfil.sys</code> and <code>swapfile.sys</code> alone. Windows manages them.</p></div>
 <div class="result"><strong>What you should see</strong><p>You have moved or removed the few items that take the most space.</p></div></section><section class="fix" id="fix-4"><h2><span class="plug" aria-hidden="true">4</span><span class="sr">Fix 4: </span>Keep OneDrive files in the cloud only</h2><p class="time">About 5 min</p><p>If you use OneDrive, files can stay visible on the PC without taking space.</p>
@@ -89,7 +89,7 @@
 <figure><a href="/assets/shots/storage-cleanup.png"><img src="/assets/shots/storage-cleanup.png" width="1024" height="768" loading="lazy" alt="Storage page in Windows 11 Settings, showing space used by each category"></a></figure></section></div>
 <div class="prose end"><h2>If the drive fills up again</h2>
 <p>Check the Storage page a week later and compare the categories. The one that grew tells you where to look. If your PC has a 128 GB drive or smaller, a larger SSD or an external drive for photos and videos is the lasting solution.</p></div>
-<aside class="proof"><h2>How this guide was checked</h2><p>The steps come from Microsoft's published instructions and common support practice. They have not yet been run from start to finish on a test PC.</p><ul><li><a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense">Manage drive space with Storage Sense</a></li><li><a href="https://support.microsoft.com/en-us/windows/deployment/install-upgrade/delete-your-previous-version-of-windows">Delete your previous version of Windows</a></li></ul>
+<aside class="proof"><h2>How this guide was checked</h2><p>On 31 December 2026 we ran the cleanup, Temporary files and Storage Sense steps on an English Windows 11 virtual machine (build 26300). Removing temporary files freed 3.6 GB and left Downloads untouched. The large-file search had not finished after more than 10 minutes. Removing an old Windows version and the OneDrive steps were not tested.</p><ul><li><a href="https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/manage-drive-space-with-storage-sense">Manage drive space with Storage Sense</a></li><li><a href="https://support.microsoft.com/en-us/windows/deployment/install-upgrade/delete-your-previous-version-of-windows">Delete your previous version of Windows</a></li></ul>
 <p>Did a step not match your screen? <a href="https://github.com/TechFixDesk/techfixdesk.github.io/issues">Tell us</a>.</p></aside>
 <section class="related"><h2>More Windows problems</h2><ul class="run"><li data-words="Printer shows Offline Printer shows Offline in Windows 11 print queue stuck job paper spooler port ip hp epson canon brother not printing windows"><a href="/windows/printer-offline-windows-11.html">Printer shows Offline</a></li><li data-words="Windows Update is stuck or fails Windows Update is stuck or keeps failing 0x80070005 0x800f081f 0x80073712 error code download installing percentage pending restart softwaredistribution windows"><a href="/windows/windows-update-stuck.html">Windows Update is stuck or fails</a></li><li data-words="PC is slow after signing in Windows 11 is slow after you sign in startup boot slow laggy 100% disk memory task manager lag freeze windows"><a href="/windows/windows-slow-startup-apps.html">PC is slow after signing in</a></li><li data-words="No sound from the PC No sound in Windows 11 audio speakers headphones mute volume realtek hdmi headset silent windows"><a href="/windows/no-sound.html">No sound from the PC</a></li></ul></section>
 </article></div>

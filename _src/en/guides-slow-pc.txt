@@ -5,6 +5,7 @@ desc: Speed up Windows 11 startup: disable startup apps you do not need, check t
 time: 10 to 20 minutes
 admin: For fix 4
 words: slow start boot startup apps task manager slow windows boot time fast startup
+checked: On 31 December 2026 we checked the Startup apps list, disabled one app and checked the Start settings page on an English Windows 11 virtual machine (build 26300). We did not measure the startup time or roll back a driver. The first restart after the changes was not timed.
 src: Windows help and learning|https://support.microsoft.com/windows
 src: Windows 11 help|https://support.microsoft.com/windows
 
@@ -30,7 +31,7 @@ Windows starts slowly when many programs launch at the same time when you log in
 
 => Turn off recent apps and tips at startup | 3 min
 1. Open **Settings > Personalization > Start**.
-2. Turn off **Show recommendations for tips, shortcuts, new apps, and more**.
+2. Turn off **Show tips and app recommendations**. It sits under **Recent**; older versions of Windows word it differently.
 3. Open **Settings > Apps > Startup** and check the list again for apps added after the first run.
 ? The Start menu opens faster, and no new app appears at login.
 
@@ -51,6 +52,7 @@ desc: Fix a PC that freezes because the disk is at 100 %: find the process that 
 time: 10 to 25 minutes
 admin: For fix 3
 words: disk 100 percent usage freeze slow hard drive ssd task manager high disk windows update search indexing
+checked: On 31 December 2026 we reproduced a disk at 100 % on an English Windows 11 virtual machine (build 26300), where it appeared after a restart with Windows Update and Defender running. We also ran chkdsk C: /scan: it took 24 minutes and found no problems. We did not run chkdsk /f or measure whether the disk use fell afterwards.
 src: Windows 11 help|https://support.microsoft.com/windows
 
 A disk at 100 % means the drive is busy and everything waits for it. The usual causes are a program or Windows update that reads and writes a lot of files, or a drive that is nearly full. Find the cause first, then decide what to pause.
@@ -61,13 +63,13 @@ A disk at 100 % means the drive is busy and everything waits for it. The usual c
 
 => Find the process that uses the disk | 5 min
 1. Press [[Ctrl]] + [[Shift]] + [[Esc]] and select **Processes**.
-~ task-manager-processes.png | Task Manager Processes tab with the CPU, Memory and Disk percentages at the top of each column
+~ task-manager-disk-100.png | Task Manager Processes tab sorted by disk use, with the Disk column at 100 % and each process moving 0.1 MB/s
 2. Select the **Disk** column header to sort by disk use.
-3. Note the name of the top process and whether it is a program, a backup or an update.
+3. Note the name of the top process and whether it is a program, a backup or an update. If the column shows 100 % but each process moves only a fraction of 1 MB/s, the drive itself is slow. This is typical of a mechanical hard drive, especially just after a restart.
 ? You know which process keeps the disk busy.
 
 => Pause the background work | 5 min
-1. If the top process is **Windows Update**, wait for it to finish or restart the PC after it completes.
+1. If the top process is **Windows Update** (it can appear as **Service Host: Windows Update**), wait for it to finish or restart the PC after it completes.
 2. If it is a backup or cloud sync app, pause that app from its own icon in the system tray.
 3. If it is a program you installed, close it and check its settings for scheduled tasks.
 ! Do not end system processes such as **Service Host** or **System**. Close only programs you recognise.
@@ -86,7 +88,7 @@ A disk at 100 % means the drive is busy and everything waits for it. The usual c
 ? The disk stays under 50 % during normal use.
 
 == If it still stays at 100 %
-Run a disk check. Open **Windows Terminal (Admin)** and run `chkdsk C: /scan`. If it reports errors, back up your files first, then run `chkdsk C: /f` and restart. On an old hard drive, a failing disk causes this problem, and a new drive is the only lasting fix.
+Run a disk check. Open **Windows Terminal (Admin)** and run `chkdsk C: /scan`. It can take 20 minutes or more. If it reports errors, back up your files first, then run `chkdsk C: /f` and restart. On an old hard drive, a failing disk causes this problem, and a new drive is the only lasting fix.
 
 @@ slow-pc/high-memory-use
 short: PC freezes when many programs are open
@@ -95,6 +97,7 @@ desc: Find which programs use the most memory in Windows 11, close or limit them
 time: 10 to 20 minutes
 admin: No
 words: memory ram high memory freeze slow many tabs windows 11 task manager out of memory paging
+checked: On 31 December 2026 we checked the Performance > Memory view and the Startup apps list on an English Windows 11 virtual machine (build 26300). We did not reproduce a memory freeze, and the browser task manager step was not tested.
 src: Windows 11 help|https://support.microsoft.com/windows
 
 When the PC runs out of memory, it moves data to the disk and everything feels slow. A browser with many tabs, a video call and a large document can use all of it. The Task Manager shows which program is the greedy one.

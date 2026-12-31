@@ -50,10 +50,10 @@
 <div class="fixes"><section class="fix" id="fix-1"><h2><span class="plug" aria-hidden="true">1</span><span class="sr">Arreglo 1: </span>Encuentra el proceso que usa el disco</h2><p class="time">Tiempo: 5 min</p><ol>
 <li>Pulsa <kbd>Ctrl</kbd> + <kbd>Mayús</kbd> + <kbd>Esc</kbd> y selecciona <strong>Procesos</strong>.</li>
 </ol>
-<figure><a href="/assets/shots/task-manager-processes.png"><img src="/assets/shots/task-manager-processes.png" width="730" height="555" loading="lazy" alt="Pestaña Procesos del Administrador de tareas con los porcentajes de CPU, memoria y disco en la parte superior de cada columna (captura en inglés)"></a></figure>
+<figure><a href="/assets/shots/task-manager-disk-100.png"><img src="/assets/shots/task-manager-disk-100.png" width="764" height="581" loading="lazy" alt="Pestaña Procesos del Administrador de tareas ordenada por disco, con la columna Disco al 100 % y cada proceso moviendo 0,1 MB/s (captura en inglés)"></a></figure>
 <ol start="2">
 <li>Haz clic en el encabezado de la columna <strong>Disco</strong> para ordenar por uso del disco.</li>
-<li>Anota el nombre del proceso principal y si es un programa, una copia de seguridad o una actualización.</li>
+<li>Anota el nombre del proceso principal y si es un programa, una copia de seguridad o una actualización. Si la columna marca 100 % pero cada proceso mueve solo una fracción de 1 MB/s, lo lento es la propia unidad. Es típico de un disco duro mecánico, sobre todo recién reiniciado.</li>
 </ol>
 <div class="result"><strong>Deberías ver</strong><p>Sabes qué proceso mantiene el disco ocupado.</p></div></section><section class="fix" id="fix-2"><h2><span class="plug" aria-hidden="true">2</span><span class="sr">Arreglo 2: </span>Pausa el trabajo en segundo plano</h2><p class="time">Tiempo: 5 min</p><ol>
 <li>Si el proceso principal es <strong>Windows Update</strong>, espera a que termine o reinicia el PC cuando acabe.</li>
@@ -73,8 +73,8 @@
 </ol>
 <div class="result"><strong>Deberías ver</strong><p>El disco se mantiene por debajo del 50 % durante el uso normal.</p></div></section></div>
 <div class="prose end"><h2>Si sigue al 100 %</h2>
-<p>Comprueba el disco. Abre <strong>Terminal de Windows (Administrador)</strong> y ejecuta <code>chkdsk C: /scan</code>. Si informa de errores, haz copia de tus archivos y ejecuta <code>chkdsk C: /f</code> y luego reinicia. En un disco duro antiguo, un disco que falla causa este problema, y cambiar la unidad es la única solución duradera.</p></div>
-<aside class="proof"><h2>Cómo se ha comprobado esta guía</h2><p>Los pasos vienen de las instrucciones publicadas por Microsoft y de la práctica habitual de soporte. Aún no se han ejecutado de principio a fin en un PC de prueba.</p><ul><li><a href="https://support.microsoft.com/es-es/windows">Ayuda de Windows 11</a></li></ul>
+<p>Comprueba el disco. Abre <strong>Terminal de Windows (Administrador)</strong> y ejecuta <code>chkdsk C: /scan</code>. Puede tardar 20 minutos o más. Si informa de errores, haz copia de tus archivos y ejecuta <code>chkdsk C: /f</code> y luego reinicia. En un disco duro antiguo, un disco que falla causa este problema, y cambiar la unidad es la única solución duradera.</p></div>
+<aside class="proof"><h2>Cómo se ha comprobado esta guía</h2><p>El 31 de diciembre de 2026 vimos el disco al 100 % en una máquina virtual con Windows 11 en inglés (compilación 26300), tras un reinicio con Windows Update y Defender en marcha. También ejecutamos chkdsk C: /scan: tardó 24 minutos y no encontró problemas. No ejecutamos chkdsk /f ni medimos si el uso del disco bajó después. Los nombres en español no se comprobaron en pantalla.</p><ul><li><a href="https://support.microsoft.com/es-es/windows">Ayuda de Windows 11</a></li></ul>
 <p>¿Un paso no coincide con tu pantalla? <a href="https://github.com/TechFixDesk/techfixdesk.github.io/issues">Avísanos</a>.</p></aside>
 <section class="related"><h2>Más problemas de PC lento</h2><ul class="run"><li data-words="El PC tarda mucho en arrancar Windows 11 tarda demasiado en arrancar arranque lento inicio apps administrador de tareas windows tarda en arrancar inicio rápido slow-pc"><a href="/es/slow-pc/slow-startup.html">El PC tarda mucho en arrancar</a></li><li data-words="El PC se bloquea con muchos programas abiertos Windows se bloquea cuando hay muchos programas abiertos memoria ram uso alto bloqueo lento muchas pestañas windows 11 administrador de tareas sin memoria paginación slow-pc"><a href="/es/slow-pc/high-memory-use.html">El PC se bloquea con muchos programas abiertos</a></li></ul></section>
 </article></div>
