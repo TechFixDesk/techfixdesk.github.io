@@ -5,6 +5,7 @@ desc: Speed up Chrome: find the tab or extension that uses the most memory, clea
 time: 10 to 20 minutes
 admin: No
 words: slow chrome freezes lag memory tabs extensions cache hardware acceleration reset
+checked: On 31 December 2026 we went through the Chrome task manager, extensions, browsing data, graphics acceleration, reset and new profile screens in a freshly installed Chrome on an English Windows 11 virtual machine (build 26300). We opened them to check the names and options, but we did not reset Chrome, delete data or end a task, and we did not reproduce a slow Chrome.
 src: Google Chrome Help|https://support.google.com/chrome/
 
 Chrome slows down when one tab, one extension or old data uses too much memory. The Chrome Task Manager shows which one it is, so you can fix that one first.
@@ -15,8 +16,9 @@ Chrome slows down when one tab, one extension or old data uses too much memory. 
 
 => Find the heavy tab or extension | 5 min
 1. Open Chrome and press [[Shift]] + [[Esc]] to open the Chrome Task Manager.
+~ chrome-task-manager.png | Chrome Task Manager with the Tabs and extensions view, the Memory footprint column and the End task button
 2. Click **Memory footprint** to sort the list. The biggest entries are at the top.
-3. Select any tab or extension that uses a lot of memory and click **End process**. Do not end the **Browser** entry.
+3. Select any tab or extension that uses a lot of memory and click **End task**. The browser itself is listed on a separate **Browser** view; leave it alone.
 ? The list shows less memory in use, and the browser responds faster.
 
 => Turn off extensions you do not need | 5 min
@@ -28,9 +30,10 @@ Chrome slows down when one tab, one extension or old data uses too much memory. 
 
 => Clear the cache | 5 min
 1. Press [[Ctrl]] + [[Shift]] + [[Delete]].
-2. Choose a time range such as **Last 7 days** or **All time**.
-3. Tick **Cached images and files** and leave the other boxes as they are unless you want to sign out of sites.
-4. Select **Clear data** and restart Chrome.
+2. Choose a time range such as **Last 7 days**, or **All time** under **More**.
+~ chrome-clear-data.png | Delete browsing data window with history, cookies, cached images and download history all ticked
+3. Leave only **Cached images and files** ticked. Untick **Browsing history**, **Cookies and other site data** and **Download history**: they come ticked.
+4. Select **Delete from this device** and restart Chrome.
 ? Chrome opens websites that were slow before, and it does not show a cache error.
 
 => Turn off hardware acceleration | 5 min
@@ -42,14 +45,14 @@ Hardware acceleration uses your graphics card. On some older graphics drivers it
 ? Scrolling and video playback are smoother on the sites where they were stuck.
 
 => Reset Chrome's settings | 10 min
-! This removes your custom search engine, startup pages, pinned tabs and all extensions. Bookmarks, saved passwords and history are kept.
+! This resets your search engine, startup page, new tab page and pinned tabs, turns off all extensions and deletes cookies, so websites sign you out. Bookmarks, saved passwords and history are kept.
 1. Open **Settings > Reset settings**.
 2. Select **Restore settings to their original defaults**, then **Reset settings**.
 3. Sign in again and turn back on only the extensions you need.
-? Chrome starts fast and runs a new profile, with the same bookmarks and passwords.
+? Chrome starts with default settings, with the same bookmarks and passwords.
 
 == If it is still slow
-Open a new profile with **Settings > You and Google > Add**. If the new profile is fast, the old one has a damaged setting or many extensions. Move your bookmarks to the new profile and use only that one.
+Open a new profile: select the profile icon at the top right, then **Add Chrome profile**. If the new profile is fast, the old one has a damaged setting or many extensions. Move your bookmarks to the new profile and use only that one.
 
 @@ browser/pop-ups-and-unwanted-pages
 short: Pop-ups and unwanted pages

@@ -96,7 +96,7 @@ desc: Encuentra qué programas usan más memoria en Windows 11, ciérralos o lim
 time: 10 a 20 minutos
 admin: No
 words: memoria ram uso alto bloqueo lento muchas pestañas windows 11 administrador de tareas sin memoria paginación
-checked: El 31 de diciembre de 2026 revisamos la vista Rendimiento > Memoria y la lista de aplicaciones de inicio en una máquina virtual con Windows 11 en inglés (compilación 26300). No provocamos un bloqueo por memoria ni probamos el administrador de tareas del navegador. Los nombres en español no se comprobaron en pantalla.
+checked: El 31 de diciembre de 2026 revisamos la vista Rendimiento > Memoria y la lista de aplicaciones de inicio en una máquina virtual con Windows 11 en inglés (compilación 26300). No provocamos un bloqueo por memoria y abrimos el administrador de tareas del navegador en Chrome. Los nombres en español no se comprobaron en pantalla.
 src: Ayuda de Windows 11|https://support.microsoft.com/es-es/windows
 
 Cuando el PC se queda sin memoria, mueve datos al disco y todo va lento. Un navegador con muchas pestañas, una videollamada y un documento grande pueden usarla toda. El administrador de tareas muestra qué programa es el que más consume.

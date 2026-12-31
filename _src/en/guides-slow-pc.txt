@@ -97,7 +97,7 @@ desc: Find which programs use the most memory in Windows 11, close or limit them
 time: 10 to 20 minutes
 admin: No
 words: memory ram high memory freeze slow many tabs windows 11 task manager out of memory paging
-checked: On 31 December 2026 we checked the Performance > Memory view and the Startup apps list on an English Windows 11 virtual machine (build 26300). We did not reproduce a memory freeze, and the browser task manager step was not tested.
+checked: On 31 December 2026 we checked the Performance > Memory view and the Startup apps list on an English Windows 11 virtual machine (build 26300). We did not reproduce a memory freeze, and we opened the browser task manager in Chrome.
 src: Windows 11 help|https://support.microsoft.com/windows
 
 When the PC runs out of memory, it moves data to the disk and everything feels slow. A browser with many tabs, a video call and a large document can use all of it. The Task Manager shows which program is the greedy one.

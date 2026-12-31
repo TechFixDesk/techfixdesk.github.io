@@ -5,6 +5,7 @@ desc: Acelera Chrome: encuentra la pestaña o extensión que más memoria usa, b
 time: 10 a 20 minutos
 admin: No
 words: chrome lento colgado memoria pestañas extensiones caché aceleración hardware restablecer va lento
+checked: El 31 de diciembre de 2026 recorrimos el administrador de tareas de Chrome y las pantallas de extensiones, borrado de datos, aceleración por hardware, restablecimiento y perfil nuevo, en un Chrome recién instalado en una máquina virtual con Windows 11 en inglés (compilación 26300). Las abrimos para comprobar nombres y opciones, pero no restablecimos Chrome, ni borramos datos, ni finalizamos tareas, ni reprodujimos un Chrome lento. Los nombres en español no se comprobaron en pantalla.
 src: Ayuda de Google Chrome|https://support.google.com/chrome/
 
 Chrome se vuelve lento cuando una pestaña, una extensión o datos antiguos usan demasiada memoria. El administrador de tareas de Chrome muestra cuál es, para arreglar primero ese.
@@ -15,8 +16,9 @@ Chrome se vuelve lento cuando una pestaña, una extensión o datos antiguos usan
 
 => Encuentra la pestaña o extensión pesada | 5 min
 1. Abre Chrome y pulsa [[Mayús]] + [[Esc]] para abrir el administrador de tareas de Chrome.
+~ chrome-task-manager.png | Administrador de tareas de Chrome con la vista de pestañas y extensiones, la columna de memoria y el botón para finalizar la tarea (captura en inglés)
 2. Haz clic en **Uso de memoria** para ordenar la lista. Lo más grande queda arriba.
-3. Selecciona una pestaña o extensión que use mucha memoria y haz clic en **Finalizar proceso**. No finalices la entrada **Navegador**.
+3. Selecciona una pestaña o extensión que use mucha memoria y haz clic en **Finalizar tarea** (en inglés, **End task**). El navegador aparece en una vista aparte, **Navegador**; no la toques.
 ? La lista muestra menos memoria en uso y el navegador responde más rápido.
 
 => Desactiva las extensiones que no necesitas | 5 min
@@ -28,9 +30,10 @@ Chrome se vuelve lento cuando una pestaña, una extensión o datos antiguos usan
 
 => Borra la caché | 5 min
 1. Pulsa [[Ctrl]] + [[Mayús]] + [[Supr]].
-2. Elige un intervalo como **Último 7 días** o **Desde siempre**.
-3. Marca **Imágenes y archivos almacenados en caché** y deja las demás casillas como están, salvo que quieras cerrar sesión en las webs.
-4. Pulsa **Borrar datos** y reinicia Chrome.
+2. Elige un intervalo como los últimos 7 días, o **Desde siempre** dentro de **Más**.
+~ chrome-clear-data.png | Ventana para borrar datos de navegación con historial, cookies, caché e historial de descargas marcados (captura en inglés)
+3. Deja marcada solo **Imágenes y archivos almacenados en caché**. Quita la marca del historial de navegación, de las cookies y del historial de descargas: vienen marcadas.
+4. Pulsa el botón de borrar (en inglés, **Delete from this device**) y reinicia Chrome.
 ? Chrome abre las webs que antes iban lentas y no muestra errores de caché.
 
 => Desactiva la aceleración por hardware | 5 min
@@ -42,14 +45,14 @@ La aceleración por hardware usa la tarjeta gráfica. En algunos controladores a
 ? El desplazamiento y los vídeos van más fluidos en las webs donde se atascaban.
 
 => Restablece la configuración de Chrome | 10 min
-! Esto borra tu buscador personalizado, las páginas de inicio, las pestañas fijadas y todas las extensiones. Los marcadores, las contraseñas guardadas y el historial se conservan.
+! Esto restablece el buscador, la página de inicio, la página de pestaña nueva y las pestañas fijadas, desactiva todas las extensiones y borra las cookies, así que las webs cerrarán tu sesión. Los marcadores, las contraseñas guardadas y el historial se conservan.
 1. Abre **Configuración > Restablecer configuración**.
 2. Selecciona **Restaurar la configuración a sus valores predeterminados originales** y luego **Restablecer configuración**.
 3. Inicia sesión otra vez y activa solo las extensiones que necesites.
-? Chrome arranca rápido, con los mismos marcadores y contraseñas.
+? Chrome arranca con la configuración predeterminada y los mismos marcadores y contraseñas.
 
 == Si sigue lento
-Crea un perfil nuevo con **Configuración > Tú y Google > Añadir**. Si el perfil nuevo va rápido, el antiguo tiene una opción dañada o muchas extensiones. Pasa tus marcadores al perfil nuevo y usa solo ese.
+Crea un perfil nuevo: pulsa el icono de perfil, arriba a la derecha, y añade un perfil de Chrome (en inglés, **Add Chrome profile**). Si el perfil nuevo va rápido, el antiguo tiene una opción dañada o muchas extensiones. Pasa tus marcadores al perfil nuevo y usa solo ese.
 
 @@ browser/pop-ups-and-unwanted-pages
 short: Ventanas emergentes y páginas no deseadas

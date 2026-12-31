@@ -49,8 +49,11 @@
 <nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">Fixes, in order</h2><ol><li><a href="#fix-1">Find the heavy tab or extension</a> <span>5 min</span></li><li><a href="#fix-2">Turn off extensions you do not need</a> <span>5 min</span></li><li><a href="#fix-3">Clear the cache</a> <span>5 min</span></li><li><a href="#fix-4">Turn off hardware acceleration</a> <span>5 min</span></li><li><a href="#fix-5">Reset Chrome's settings</a> <span>10 min</span></li></ol><p>Stop as soon as one works.</p></nav>
 <div class="fixes"><section class="fix" id="fix-1"><h2><span class="plug" aria-hidden="true">1</span><span class="sr">Fix 1: </span>Find the heavy tab or extension</h2><p class="time">About 5 min</p><ol>
 <li>Open Chrome and press <kbd>Shift</kbd> + <kbd>Esc</kbd> to open the Chrome Task Manager.</li>
+</ol>
+<figure><a href="/assets/shots/chrome-task-manager.png"><img src="/assets/shots/chrome-task-manager.png" width="642" height="360" loading="lazy" alt="Chrome Task Manager with the Tabs and extensions view, the Memory footprint column and the End task button"></a></figure>
+<ol start="2">
 <li>Click <strong>Memory footprint</strong> to sort the list. The biggest entries are at the top.</li>
-<li>Select any tab or extension that uses a lot of memory and click <strong>End process</strong>. Do not end the <strong>Browser</strong> entry.</li>
+<li>Select any tab or extension that uses a lot of memory and click <strong>End task</strong>. The browser itself is listed on a separate <strong>Browser</strong> view; leave it alone.</li>
 </ol>
 <div class="result"><strong>What you should see</strong><p>The list shows less memory in use, and the browser responds faster.</p></div></section><section class="fix" id="fix-2"><h2><span class="plug" aria-hidden="true">2</span><span class="sr">Fix 2: </span>Turn off extensions you do not need</h2><p class="time">About 5 min</p><ol>
 <li>Type <code>chrome://extensions</code> in the address bar and press Enter.</li>
@@ -60,9 +63,12 @@
 <div class="warn"><strong>Careful</strong><p>Some extensions, such as password managers and antivirus add-ons, are useful. Turn them off one at a time so you know which one caused the slowdown.</p></div>
 <div class="result"><strong>What you should see</strong><p>Pages load in a similar time to when Chrome was new.</p></div></section><section class="fix" id="fix-3"><h2><span class="plug" aria-hidden="true">3</span><span class="sr">Fix 3: </span>Clear the cache</h2><p class="time">About 5 min</p><ol>
 <li>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Delete</kbd>.</li>
-<li>Choose a time range such as <strong>Last 7 days</strong> or <strong>All time</strong>.</li>
-<li>Tick <strong>Cached images and files</strong> and leave the other boxes as they are unless you want to sign out of sites.</li>
-<li>Select <strong>Clear data</strong> and restart Chrome.</li>
+<li>Choose a time range such as <strong>Last 7 days</strong>, or <strong>All time</strong> under <strong>More</strong>.</li>
+</ol>
+<figure><a href="/assets/shots/chrome-clear-data.png"><img src="/assets/shots/chrome-clear-data.png" width="512" height="533" loading="lazy" alt="Delete browsing data window with history, cookies, cached images and download history all ticked"></a></figure>
+<ol start="3">
+<li>Leave only <strong>Cached images and files</strong> ticked. Untick <strong>Browsing history</strong>, <strong>Cookies and other site data</strong> and <strong>Download history</strong>: they come ticked.</li>
+<li>Select <strong>Delete from this device</strong> and restart Chrome.</li>
 </ol>
 <div class="result"><strong>What you should see</strong><p>Chrome opens websites that were slow before, and it does not show a cache error.</p></div></section><section class="fix" id="fix-4"><h2><span class="plug" aria-hidden="true">4</span><span class="sr">Fix 4: </span>Turn off hardware acceleration</h2><p class="time">About 5 min</p><p>Hardware acceleration uses your graphics card. On some older graphics drivers it makes pages freeze or flicker.</p>
 <ol>
@@ -71,16 +77,16 @@
 <li>Select <strong>Relaunch</strong>.</li>
 </ol>
 <div class="warn"><strong>Careful</strong><p>Turn it back on if videos become choppy after this change.</p></div>
-<div class="result"><strong>What you should see</strong><p>Scrolling and video playback are smoother on the sites where they were stuck.</p></div></section><section class="fix" id="fix-5"><h2><span class="plug" aria-hidden="true">5</span><span class="sr">Fix 5: </span>Reset Chrome's settings</h2><p class="time">About 10 min</p><div class="warn"><strong>Careful</strong><p>This removes your custom search engine, startup pages, pinned tabs and all extensions. Bookmarks, saved passwords and history are kept.</p></div>
+<div class="result"><strong>What you should see</strong><p>Scrolling and video playback are smoother on the sites where they were stuck.</p></div></section><section class="fix" id="fix-5"><h2><span class="plug" aria-hidden="true">5</span><span class="sr">Fix 5: </span>Reset Chrome's settings</h2><p class="time">About 10 min</p><div class="warn"><strong>Careful</strong><p>This resets your search engine, startup page, new tab page and pinned tabs, turns off all extensions and deletes cookies, so websites sign you out. Bookmarks, saved passwords and history are kept.</p></div>
 <ol>
 <li>Open <strong>Settings &gt; Reset settings</strong>.</li>
 <li>Select <strong>Restore settings to their original defaults</strong>, then <strong>Reset settings</strong>.</li>
 <li>Sign in again and turn back on only the extensions you need.</li>
 </ol>
-<div class="result"><strong>What you should see</strong><p>Chrome starts fast and runs a new profile, with the same bookmarks and passwords.</p></div></section></div>
+<div class="result"><strong>What you should see</strong><p>Chrome starts with default settings, with the same bookmarks and passwords.</p></div></section></div>
 <div class="prose end"><h2>If it is still slow</h2>
-<p>Open a new profile with <strong>Settings &gt; You and Google &gt; Add</strong>. If the new profile is fast, the old one has a damaged setting or many extensions. Move your bookmarks to the new profile and use only that one.</p></div>
-<aside class="proof"><h2>How this guide was checked</h2><p>The steps come from Microsoft's published instructions and common support practice. They have not yet been run from start to finish on a test PC.</p><ul><li><a href="https://support.google.com/chrome/">Google Chrome Help</a></li></ul>
+<p>Open a new profile: select the profile icon at the top right, then <strong>Add Chrome profile</strong>. If the new profile is fast, the old one has a damaged setting or many extensions. Move your bookmarks to the new profile and use only that one.</p></div>
+<aside class="proof"><h2>How this guide was checked</h2><p>On 31 December 2026 we went through the Chrome task manager, extensions, browsing data, graphics acceleration, reset and new profile screens in a freshly installed Chrome on an English Windows 11 virtual machine (build 26300). We opened them to check the names and options, but we did not reset Chrome, delete data or end a task, and we did not reproduce a slow Chrome.</p><ul><li><a href="https://support.google.com/chrome/">Google Chrome Help</a></li></ul>
 <p>Did a step not match your screen? <a href="https://github.com/TechFixDesk/techfixdesk.github.io/issues">Tell us</a>.</p></aside>
 <section class="related"><h2>More Browser problems</h2><ul class="run"><li data-words="Pop-ups and unwanted pages Pop-ups and pages open on their own pop-up popup redirect ads adware unwanted new tab homepage warning virus fake browser hijack browser"><a href="/browser/pop-ups-and-unwanted-pages.html">Pop-ups and unwanted pages</a></li><li data-words="Extensions break websites An extension makes websites fail to load extension add-on broken site blank page not loading login error adblock ad blocker chrome edge firefox private window browser"><a href="/browser/extensions-break-websites.html">Extensions break websites</a></li></ul></section>
 </article></div>

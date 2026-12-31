@@ -49,8 +49,11 @@
 <nav class="toc" aria-labelledby="toc-t"><h2 id="toc-t">Arreglos, en orden</h2><ol><li><a href="#fix-1">Encuentra la pestaña o extensión pesada</a> <span>5 min</span></li><li><a href="#fix-2">Desactiva las extensiones que no necesitas</a> <span>5 min</span></li><li><a href="#fix-3">Borra la caché</a> <span>5 min</span></li><li><a href="#fix-4">Desactiva la aceleración por hardware</a> <span>5 min</span></li><li><a href="#fix-5">Restablece la configuración de Chrome</a> <span>10 min</span></li></ol><p>Para en cuanto uno funcione.</p></nav>
 <div class="fixes"><section class="fix" id="fix-1"><h2><span class="plug" aria-hidden="true">1</span><span class="sr">Arreglo 1: </span>Encuentra la pestaña o extensión pesada</h2><p class="time">Tiempo: 5 min</p><ol>
 <li>Abre Chrome y pulsa <kbd>Mayús</kbd> + <kbd>Esc</kbd> para abrir el administrador de tareas de Chrome.</li>
+</ol>
+<figure><a href="/assets/shots/chrome-task-manager.png"><img src="/assets/shots/chrome-task-manager.png" width="642" height="360" loading="lazy" alt="Administrador de tareas de Chrome con la vista de pestañas y extensiones, la columna de memoria y el botón para finalizar la tarea (captura en inglés)"></a></figure>
+<ol start="2">
 <li>Haz clic en <strong>Uso de memoria</strong> para ordenar la lista. Lo más grande queda arriba.</li>
-<li>Selecciona una pestaña o extensión que use mucha memoria y haz clic en <strong>Finalizar proceso</strong>. No finalices la entrada <strong>Navegador</strong>.</li>
+<li>Selecciona una pestaña o extensión que use mucha memoria y haz clic en <strong>Finalizar tarea</strong> (en inglés, <strong>End task</strong>). El navegador aparece en una vista aparte, <strong>Navegador</strong>; no la toques.</li>
 </ol>
 <div class="result"><strong>Deberías ver</strong><p>La lista muestra menos memoria en uso y el navegador responde más rápido.</p></div></section><section class="fix" id="fix-2"><h2><span class="plug" aria-hidden="true">2</span><span class="sr">Arreglo 2: </span>Desactiva las extensiones que no necesitas</h2><p class="time">Tiempo: 5 min</p><ol>
 <li>Escribe <code>chrome://extensions</code> en la barra de direcciones y pulsa Intro.</li>
@@ -60,9 +63,12 @@
 <div class="warn"><strong>Cuidado</strong><p>Algunas extensiones, como los gestores de contraseñas o los antivirus, son útiles. Desactívalas una a una para saber cuál causa la lentitud.</p></div>
 <div class="result"><strong>Deberías ver</strong><p>Las páginas cargan en un tiempo parecido al de cuando Chrome era nuevo.</p></div></section><section class="fix" id="fix-3"><h2><span class="plug" aria-hidden="true">3</span><span class="sr">Arreglo 3: </span>Borra la caché</h2><p class="time">Tiempo: 5 min</p><ol>
 <li>Pulsa <kbd>Ctrl</kbd> + <kbd>Mayús</kbd> + <kbd>Supr</kbd>.</li>
-<li>Elige un intervalo como <strong>Último 7 días</strong> o <strong>Desde siempre</strong>.</li>
-<li>Marca <strong>Imágenes y archivos almacenados en caché</strong> y deja las demás casillas como están, salvo que quieras cerrar sesión en las webs.</li>
-<li>Pulsa <strong>Borrar datos</strong> y reinicia Chrome.</li>
+<li>Elige un intervalo como los últimos 7 días, o <strong>Desde siempre</strong> dentro de <strong>Más</strong>.</li>
+</ol>
+<figure><a href="/assets/shots/chrome-clear-data.png"><img src="/assets/shots/chrome-clear-data.png" width="512" height="533" loading="lazy" alt="Ventana para borrar datos de navegación con historial, cookies, caché e historial de descargas marcados (captura en inglés)"></a></figure>
+<ol start="3">
+<li>Deja marcada solo <strong>Imágenes y archivos almacenados en caché</strong>. Quita la marca del historial de navegación, de las cookies y del historial de descargas: vienen marcadas.</li>
+<li>Pulsa el botón de borrar (en inglés, <strong>Delete from this device</strong>) y reinicia Chrome.</li>
 </ol>
 <div class="result"><strong>Deberías ver</strong><p>Chrome abre las webs que antes iban lentas y no muestra errores de caché.</p></div></section><section class="fix" id="fix-4"><h2><span class="plug" aria-hidden="true">4</span><span class="sr">Arreglo 4: </span>Desactiva la aceleración por hardware</h2><p class="time">Tiempo: 5 min</p><p>La aceleración por hardware usa la tarjeta gráfica. En algunos controladores antiguos hace que las páginas se bloqueen o parpadeen.</p>
 <ol>
@@ -71,16 +77,16 @@
 <li>Pulsa <strong>Reiniciar</strong>.</li>
 </ol>
 <div class="warn"><strong>Cuidado</strong><p>Vuelve a activarla si los vídeos se entrecortan después de este cambio.</p></div>
-<div class="result"><strong>Deberías ver</strong><p>El desplazamiento y los vídeos van más fluidos en las webs donde se atascaban.</p></div></section><section class="fix" id="fix-5"><h2><span class="plug" aria-hidden="true">5</span><span class="sr">Arreglo 5: </span>Restablece la configuración de Chrome</h2><p class="time">Tiempo: 10 min</p><div class="warn"><strong>Cuidado</strong><p>Esto borra tu buscador personalizado, las páginas de inicio, las pestañas fijadas y todas las extensiones. Los marcadores, las contraseñas guardadas y el historial se conservan.</p></div>
+<div class="result"><strong>Deberías ver</strong><p>El desplazamiento y los vídeos van más fluidos en las webs donde se atascaban.</p></div></section><section class="fix" id="fix-5"><h2><span class="plug" aria-hidden="true">5</span><span class="sr">Arreglo 5: </span>Restablece la configuración de Chrome</h2><p class="time">Tiempo: 10 min</p><div class="warn"><strong>Cuidado</strong><p>Esto restablece el buscador, la página de inicio, la página de pestaña nueva y las pestañas fijadas, desactiva todas las extensiones y borra las cookies, así que las webs cerrarán tu sesión. Los marcadores, las contraseñas guardadas y el historial se conservan.</p></div>
 <ol>
 <li>Abre <strong>Configuración &gt; Restablecer configuración</strong>.</li>
 <li>Selecciona <strong>Restaurar la configuración a sus valores predeterminados originales</strong> y luego <strong>Restablecer configuración</strong>.</li>
 <li>Inicia sesión otra vez y activa solo las extensiones que necesites.</li>
 </ol>
-<div class="result"><strong>Deberías ver</strong><p>Chrome arranca rápido, con los mismos marcadores y contraseñas.</p></div></section></div>
+<div class="result"><strong>Deberías ver</strong><p>Chrome arranca con la configuración predeterminada y los mismos marcadores y contraseñas.</p></div></section></div>
 <div class="prose end"><h2>Si sigue lento</h2>
-<p>Crea un perfil nuevo con <strong>Configuración &gt; Tú y Google &gt; Añadir</strong>. Si el perfil nuevo va rápido, el antiguo tiene una opción dañada o muchas extensiones. Pasa tus marcadores al perfil nuevo y usa solo ese.</p></div>
-<aside class="proof"><h2>Cómo se ha comprobado esta guía</h2><p>Los pasos vienen de las instrucciones publicadas por Microsoft y de la práctica habitual de soporte. Aún no se han ejecutado de principio a fin en un PC de prueba.</p><ul><li><a href="https://support.google.com/chrome/">Ayuda de Google Chrome</a></li></ul>
+<p>Crea un perfil nuevo: pulsa el icono de perfil, arriba a la derecha, y añade un perfil de Chrome (en inglés, <strong>Add Chrome profile</strong>). Si el perfil nuevo va rápido, el antiguo tiene una opción dañada o muchas extensiones. Pasa tus marcadores al perfil nuevo y usa solo ese.</p></div>
+<aside class="proof"><h2>Cómo se ha comprobado esta guía</h2><p>El 31 de diciembre de 2026 recorrimos el administrador de tareas de Chrome y las pantallas de extensiones, borrado de datos, aceleración por hardware, restablecimiento y perfil nuevo, en un Chrome recién instalado en una máquina virtual con Windows 11 en inglés (compilación 26300). Las abrimos para comprobar nombres y opciones, pero no restablecimos Chrome, ni borramos datos, ni finalizamos tareas, ni reprodujimos un Chrome lento. Los nombres en español no se comprobaron en pantalla.</p><ul><li><a href="https://support.google.com/chrome/">Ayuda de Google Chrome</a></li></ul>
 <p>¿Un paso no coincide con tu pantalla? <a href="https://github.com/TechFixDesk/techfixdesk.github.io/issues">Avísanos</a>.</p></aside>
 <section class="related"><h2>Más problemas de Navegador</h2><ul class="run"><li data-words="Ventanas emergentes y páginas no deseadas Se abren ventanas emergentes o páginas solas ventana emergente pop-up redirección anuncios adware página no deseada inicio nueva pestaña aviso virus falso secuestro navegador browser"><a href="/es/browser/pop-ups-and-unwanted-pages.html">Ventanas emergentes y páginas no deseadas</a></li><li data-words="Las extensiones rompen webs Una extensión hace que las webs no carguen extensión complemento web rota página en blanco no carga error inicio de sesión bloqueador anuncios chrome edge firefox ventana privada browser"><a href="/es/browser/extensions-break-websites.html">Las extensiones rompen webs</a></li></ul></section>
 </article></div>
